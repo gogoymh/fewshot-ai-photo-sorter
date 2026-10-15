@@ -1,0 +1,651 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "Privacy - permission prompt",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم لعرض الصور ومقاطع الفيديو في مكتبتك وتصنيفها. لا تغادر صورك جهازك أبدًا."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'utilitza per mostrar i classificar les fotos i els vídeos de la teva fototeca. Les teves fotos no surten mai del dispositiu."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slouží k zobrazení a třídění fotek a videí ve vaší knihovně. Vaše fotky nikdy neopustí zařízení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruges til at vise og sortere fotos og videoer i dit bibliotek. Dine fotos forlader aldrig din enhed."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verwendet, um die Fotos und Videos in deiner Mediathek anzuzeigen und zu sortieren. Deine Fotos verlassen nie dein Gerät."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιείται για την εμφάνιση και ταξινόμηση των φωτογραφιών και βίντεο της βιβλιοθήκης σας. Οι φωτογραφίες σας δεν φεύγουν ποτέ από τη συσκευή σας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to show and sort the photos and videos in your library. Your photos never leave your device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para mostrar y clasificar las fotos y vídeos de tu fototeca. Tus fotos nunca salen de tu dispositivo."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para mostrar y clasificar las fotos y videos de tu fototeca. Tus fotos nunca salen de tu dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytetään kirjastosi kuvien ja videoiden näyttämiseen ja lajitteluun. Kuvasi eivät koskaan poistu laitteeltasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet d’afficher et de trier les photos et vidéos de votre photothèque. Vos photos ne quittent jamais votre appareil."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משמש להצגה ולמיון של התמונות והסרטונים בספרייה שלך. התמונות שלך אף פעם לא יוצאות מהמכשיר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी लाइब्रेरी की फ़ोटो और वीडियो दिखाने और छाँटने के लिए इस्तेमाल होता है। आपकी फ़ोटो कभी आपके डिवाइस से बाहर नहीं जातीं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koristi se za prikaz i razvrstavanje vaših fotografija i videozapisa. Vaše fotografije nikada ne napuštaju uređaj."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fotókönyvtárában lévő fotók és videók megjelenítéséhez és besorolásához szükséges. A fotói soha nem hagyják el az eszközét."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menampilkan dan memilah foto serta video di perpustakaan Anda. Foto Anda tidak pernah keluar dari perangkat Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serve per mostrare e smistare le foto e i video della tua libreria. Le tue foto non lasciano mai il dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリの写真やビデオを表示して仕分けるために使用します。写真がデバイスの外に送信されることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관함의 사진과 동영상을 보여 주고 분류하는 데 사용해요. 사진은 기기 밖으로 전송되지 않아요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menunjukkan dan mengisih foto dan video dalam pustaka anda. Foto anda tidak pernah keluar dari peranti anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brukes til å vise og sortere bildene og videoene i biblioteket ditt. Bildene dine forlater aldri enheten din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt gebruikt om de foto's en video's in je bibliotheek te tonen en te sorteren. Je foto's verlaten nooit je apparaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Służy do wyświetlania i sortowania zdjęć oraz wideo z Twojej biblioteki. Twoje zdjęcia nigdy nie opuszczają urządzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para mostrar e classificar as fotos e vídeos da sua fototeca. Suas fotos nunca saem do seu dispositivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para mostrar e classificar as fotos e vídeos da tua fototeca. As tuas fotos nunca saem do teu dispositivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosit pentru a afișa și sorta pozele și videoclipurile din biblioteca ta. Pozele tale nu părăsesc niciodată dispozitivul."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется, чтобы показывать и сортировать фото и видео из вашей медиатеки. Ваши фото никогда не покидают устройство."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slúži na zobrazenie a triedenie fotiek a videí vo vašej knižnici. Vaše fotky nikdy neopustia zariadenie."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Används för att visa och sortera bilderna och videorna i ditt bibliotek. Dina bilder lämnar aldrig din enhet."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เพื่อแสดงและคัดแยกรูปภาพและวิดีโอในคลังของคุณ รูปภาพของคุณจะไม่ถูกส่งออกจากอุปกรณ์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşivinizdeki fotoğrafları ve videoları göstermek ve sınıflandırmak için kullanılır. Fotoğraflarınız asla aygıtınızdan çıkmaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовується, щоб показувати й сортувати фото та відео з вашої медіатеки. Ваші фото ніколи не залишають пристрій."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng để hiển thị và phân loại ảnh, video trong thư viện của bạn. Ảnh của bạn không bao giờ rời khỏi thiết bị."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于显示和分类图库中的照片和视频。你的照片绝不会离开你的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於顯示和分類圖庫中的照片和影片。你的照片絕不會離開你的裝置。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Privacy - permission prompt",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم لإضافة صورك المصنّفة إلى ألبوم لكل فئة."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'utilitza per afegir les fotos classificades a un àlbum per a cada categoria."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slouží k přidávání roztříděných fotek do alba každé kategorie."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruges til at tilføje dine sorterede fotos til et album for hver kategori."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verwendet, um deine sortierten Fotos in ein Album pro Kategorie zu legen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιείται για την προσθήκη των ταξινομημένων φωτογραφιών σας σε ένα άλμπουμ για κάθε κατηγορία."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to add your sorted photos to an album for each class."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para añadir tus fotos clasificadas a un álbum de cada categoría."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para agregar tus fotos clasificadas a un álbum de cada categoría."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytetään lajittelemiesi kuvien lisäämiseen kunkin kategorian albumiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet d’ajouter vos photos triées à un album pour chaque catégorie."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משמש להוספת התמונות שמיינת לאלבום של כל קטגוריה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी छाँटी गई फ़ोटो को हर श्रेणी के एल्बम में जोड़ने के लिए इस्तेमाल होता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koristi se za dodavanje razvrstanih fotografija u album svake kategorije."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A besorolt fotók kategóriánkénti albumokba helyezéséhez szükséges."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menambahkan foto yang sudah Anda pilah ke album untuk setiap kategori."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serve per aggiungere le foto smistate a un album per ogni categoria."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仕分けた写真をカテゴリごとのアルバムに追加するために使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분류한 사진을 클래스별 앨범에 추가하는 데 사용해요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menambah foto yang telah anda isih ke album bagi setiap kategori."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brukes til å legge de sorterte bildene dine i et album for hver kategori."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt gebruikt om je gesorteerde foto's toe te voegen aan een album per categorie."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Służy do dodawania posortowanych zdjęć do albumu każdej kategorii."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para adicionar suas fotos classificadas a um álbum de cada categoria."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para adicionar as tuas fotos classificadas a um álbum de cada categoria."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosit pentru a adăuga pozele sortate într-un album pentru fiecare categorie."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется, чтобы добавлять отсортированные фото в альбом каждой категории."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slúži na pridávanie roztriedených fotiek do albumu každej kategórie."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Används för att lägga till dina sorterade bilder i ett album för varje kategori."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เพื่อเพิ่มรูปภาพที่คัดแยกแล้วลงในอัลบั้มของแต่ละหมวดหมู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıflandırdığınız fotoğrafları her kategori için bir albüme eklemek için kullanılır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовується, щоб додавати відсортовані фото в альбом кожної категорії."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng để thêm ảnh đã phân loại vào album của từng danh mục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于将已分类的照片添加到各类别对应的相簿。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於將已分類的照片加入各類別對應的相簿。"
+          }
+        }
+      }
+    },
+    "NSUserTrackingUsageDescription": {
+      "comment": "Privacy - permission prompt",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم لعرض إعلانات تناسب اهتماماتك بشكل أفضل. تعمل كل الميزات حتى إن لم تسمح بذلك."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'utilitza per mostrar-te anuncis més adequats als teus interessos. Totes les funcions estan disponibles encara que no ho permetis."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slouží k zobrazování reklam, které lépe odpovídají vašim zájmům. Všechny funkce fungují i bez tohoto povolení."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruges til at vise annoncer, der passer bedre til dine interesser. Alle funktioner virker, også selvom du ikke tillader dette."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verwendet, um dir Werbung zu zeigen, die besser zu deinen Interessen passt. Alle Funktionen bleiben verfügbar, auch wenn du das nicht erlaubst."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιείται για την εμφάνιση διαφημίσεων που ταιριάζουν καλύτερα στα ενδιαφέροντά σας. Όλες οι δυνατότητες είναι διαθέσιμες ακόμη κι αν δεν το επιτρέψετε."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to show ads that better match your interests. Every feature works even if you don't allow this."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para mostrarte anuncios más acordes con tus intereses. Todas las funciones están disponibles aunque no lo permitas."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para mostrarte anuncios más acordes con tus intereses. Todas las funciones están disponibles aunque no lo permitas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytetään, jotta voimme näyttää kiinnostuksen kohteitasi paremmin vastaavia mainoksia. Kaikki ominaisuudet toimivat, vaikka et salli tätä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet d’afficher des publicités plus adaptées à vos centres d’intérêt. Toutes les fonctionnalités restent disponibles même si vous refusez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משמש להצגת מודעות שמתאימות יותר לתחומי העניין שלך. כל התכונות פועלות גם אם לא תאשרו זאת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी रुचियों से बेहतर मेल खाने वाले विज्ञापन दिखाने के लिए इस्तेमाल होता है। अनुमति न देने पर भी हर सुविधा काम करती है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koristi se za prikaz oglasa koji bolje odgovaraju vašim interesima. Sve značajke rade i ako to ne dopustite."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az érdeklődési körének jobban megfelelő hirdetések megjelenítéséhez használjuk. Minden funkció akkor is működik, ha ezt nem engedélyezi."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menampilkan iklan yang lebih sesuai dengan minat Anda. Semua fitur tetap berfungsi meskipun Anda tidak mengizinkannya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serve per mostrarti annunci più in linea con i tuoi interessi. Tutte le funzioni sono disponibili anche se non lo consenti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "興味に合った広告を表示するために使用します。許可しなくてもすべての機能を利用できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "관심사에 더 잘 맞는 광고를 보여 주는 데 사용해요. 허용하지 않아도 모든 기능을 사용할 수 있어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digunakan untuk menunjukkan iklan yang lebih sesuai dengan minat anda. Semua ciri tetap berfungsi walaupun anda tidak membenarkannya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brukes til å vise annonser som passer bedre til interessene dine. Alle funksjoner virker selv om du ikke tillater dette."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt gebruikt om advertenties te tonen die beter aansluiten bij je interesses. Alle functies werken ook als je dit niet toestaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Służy do wyświetlania reklam lepiej dopasowanych do Twoich zainteresowań. Wszystkie funkcje działają także bez tej zgody."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para mostrar anúncios mais relevantes para os seus interesses. Todos os recursos funcionam mesmo se você não permitir."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para mostrar anúncios mais adequados aos teus interesses. Todas as funcionalidades estão disponíveis mesmo que não o permitas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosit pentru a afișa reclame mai potrivite intereselor tale. Toate funcțiile merg chiar dacă nu permiți acest lucru."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется, чтобы показывать рекламу, которая лучше соответствует вашим интересам. Все функции работают и без этого разрешения."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slúži na zobrazovanie reklám, ktoré lepšie zodpovedajú vašim záujmom. Všetky funkcie fungujú aj bez tohto povolenia."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Används för att visa annonser som bättre matchar dina intressen. Alla funktioner fungerar även om du inte tillåter detta."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เพื่อแสดงโฆษณาที่ตรงกับความสนใจของคุณมากขึ้น ทุกฟีเจอร์ยังใช้งานได้แม้คุณจะไม่อนุญาต"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlgi alanlarınıza daha uygun reklamlar göstermek için kullanılır. İzin vermeseniz de tüm özellikler çalışır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовується, щоб показувати рекламу, яка краще відповідає вашим інтересам. Усі функції працюють і без цього дозволу."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng để hiển thị quảng cáo phù hợp hơn với sở thích của bạn. Mọi tính năng vẫn hoạt động ngay cả khi bạn không cho phép."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于展示更符合你兴趣的广告。即使不允许，所有功能仍可正常使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於顯示更符合你興趣的廣告。即使不允許，所有功能仍可正常使用。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

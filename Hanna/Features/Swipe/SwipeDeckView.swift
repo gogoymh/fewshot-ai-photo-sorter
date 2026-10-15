@@ -1,0 +1,557 @@
+import Photos
+import SwiftData
+import SwiftUI
+
+/// 틴더처럼 한 장씩 넘기는 덱 화면. 분류 탭과 검수 탭이 함께 쓴다.
+struct SwipeDeckView: View {
+    let mode: DeckMode
+
+    @Environment(PhotoLibrary.self) private var library
+    @Environment(LabelStore.self) private var labels
+    @Environment(AdManager.self) private var ads
+    @Environment(PurchaseManager.self) private var purchases
+    @Environment(ClassificationEngine.self) private var engine
+    @Environment(EmbeddingModelStore.self) private var modelStore
+    @Environment(AppSettings.self) private var settings
+
+    @Query(sort: \PhotoClass.sortOrder) private var classes: [PhotoClass]
+
+    @State private var deck: DeckModel?
+    @State private var dragOffset: CGFloat = 0
+    @State private var stamp: Stamp?
+    @State private var isAnimating = false
+    @State private var cardHeight: CGFloat = 500
+    @State private var showClassEditor = false
+    @State private var showPaywall = false
+    @State private var showSorted = false
+    @State private var showJump = false
+    @State private var counts: [UUID: Int] = [:]
+    @State private var reviewStats: LabelStore.ReviewStats?
+
+    private enum Stamp: Equatable {
+        case photoClass(PhotoClass)
+        case skip
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 14) {
+                statusHeader
+                cardArea
+                controls
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 12)
+            .navigationTitle(mode == .labeling ? Text("Sort") : Text("Review"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbarContent }
+        }
+        .task {
+            if deck == nil {
+                let model = DeckModel(mode: mode, library: library, labels: labels, ads: ads, purchases: purchases)
+                model.reload()
+                deck = model
+            }
+            refreshStats()
+        }
+        .onChange(of: library.changeToken) { deck?.libraryChanged() }
+        .onChange(of: engine.predictionsVersion) {
+            deck?.predictionsChanged()
+            if deck?.isExhausted == true { deck?.fill() }
+        }
+        .onChange(of: engine.labelsVersion) { refreshStats() }
+        .onChange(of: deck?.sessionCount) { _, count in
+            // 첫 실행에서는 몇 장 분류해 본 뒤에 광고 동의/추적 허용을 묻는다. (광고는 12장마다)
+            if let count, count >= 3, !settings.hasIntroducedAds {
+                settings.hasIntroducedAds = true
+            }
+        }
+        .onChange(of: settings.minSamplesPerClass) { refreshStats() }
+        .sheet(isPresented: $showClassEditor) { ClassEditorView(photoClass: nil) }
+        .sheet(isPresented: $showPaywall) { PaywallView() }
+        .sheet(isPresented: $showSorted) { GalleryView(initialFilter: .sorted, isSheet: true) }
+        .sheet(isPresented: $showJump) {
+            JumpToDateView(current: deck?.top?.asset?.creationDate) { date in
+                // 고른 날의 끝까지 포함해서, 그날 또는 그 이전에 찍은 사진부터 보여 준다.
+                let dayEnd = Calendar.current.dateInterval(of: .day, for: date)?.end ?? date
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                    deck?.jump(to: library.index(ofFirstAssetOnOrBefore: dayEnd))
+                }
+            }
+        }
+    }
+
+    // MARK: - 상단 상태
+
+    @ViewBuilder
+    private var statusHeader: some View {
+        let activation = engine.activationStatus()
+        switch mode {
+        case .labeling:
+            if !modelStore.isReady {
+                ModelDownloadCard(compact: true)
+            } else if !activation.isReady {
+                ActivationBanner(activation: activation)
+            } else {
+                EngineStatusBanner()
+            }
+        case .review:
+            if activation.isReady, modelStore.isReady {
+                EngineStatusBanner(stats: reviewStats)
+            }
+        }
+    }
+
+    // MARK: - 카드
+
+    private var cardArea: some View {
+        GeometryReader { geometry in
+            ZStack {
+                if let deck {
+                    if deck.cards.isEmpty {
+                        emptyState
+                    } else {
+                        ForEach(Array(deck.cards.prefix(2).enumerated()).reversed(), id: \.element.id) { index, card in
+                            cardView(card, isTop: index == 0)
+                                .frame(width: geometry.size.width, height: geometry.size.height)
+                                .scaleEffect(index == 0 ? 1 : 0.94)
+                                .offset(y: index == 0 ? dragOffset : 14)
+                                .opacity(index == 0 ? 1 : 0.9)
+                                .overlay { if index == 0 { stampOverlay(for: card) } }
+                                // 광고 카드는 UIKit 뷰라 드래그를 광고 뷰 안에서 받는다. (NativeAdCardView)
+                                .gesture(index == 0 && !card.isAd ? dragGesture(for: card) : nil)
+                                .accessibilityIdentifier(index == 0 ? "deck.top" : "deck.next")
+                                .zIndex(index == 0 ? 1 : 0)
+                                .allowsHitTesting(index == 0)
+                        }
+                    }
+                } else {
+                    ProgressView()
+                }
+            }
+            .onAppear { cardHeight = geometry.size.height }
+            .onChange(of: geometry.size.height) { _, height in cardHeight = height }
+        }
+    }
+
+    @ViewBuilder
+    private func cardView(_ card: DeckCard, isTop: Bool) -> some View {
+        switch card {
+        case .photo(let asset, _):
+            PhotoCardView(asset: asset, isTop: isTop)
+        case .ad(_, let ad):
+            NativeAdCardView(
+                ad: ad,
+                isActive: isTop,
+                onDragChanged: dragChanged,
+                onDragEnded: { dragEnded(card, translation: $0, predictedEnd: $1) }
+            )
+        }
+    }
+
+    @ViewBuilder
+    private func stampOverlay(for card: DeckCard) -> some View {
+        let dragProgress = min(1, max(0, -dragOffset / 110))
+        ZStack {
+            if let stamp {
+                stampLabel(stamp, prediction: card.prediction)
+                    .transition(.scale(scale: 1.4).combined(with: .opacity))
+            } else if dragProgress > 0.05, !card.isAd {
+                stampLabel(mode == .review ? reviewStamp(card) : .skip, prediction: card.prediction)
+                    .opacity(dragProgress)
+                    .scaleEffect(0.85 + 0.15 * dragProgress)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func reviewStamp(_ card: DeckCard) -> Stamp {
+        guard let id = card.prediction?.classID, let photoClass = classes.first(where: { $0.id == id }) else { return .skip }
+        return .photoClass(photoClass)
+    }
+
+    /// 분류가 정해지는 순간 카드 위에 찍히는 표시. 사진 위에 올라가므로 화면 모드와 상관없이 검은 판에 흰 글자로 쓴다.
+    private func stampLabel(_ stamp: Stamp, prediction: DeckPrediction?) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return HStack(spacing: 10) {
+            switch stamp {
+            case .photoClass(let photoClass):
+                ClassGlyph(photoClass)
+                Text(verbatim: photoClass.name)
+            case .skip:
+                Image(systemName: "arrow.up")
+                Text("Skip", comment: "Stamp shown on a card being skipped")
+            }
+        }
+        .font(.display(.title2))
+        .lineLimit(1)
+        .foregroundStyle(.white)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 14)
+        .background(shape.fill(.black.opacity(0.82)))
+        .overlay(shape.strokeBorder(.white.opacity(0.35), lineWidth: 1))
+        .environment(\.colorScheme, .dark)
+    }
+
+    private func dragGesture(for card: DeckCard) -> some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { dragChanged($0.translation.height) }
+            .onEnded { dragEnded(card, translation: $0.translation.height, predictedEnd: $0.predictedEndTranslation.height) }
+    }
+
+    private func dragChanged(_ dy: CGFloat) {
+        guard !isAnimating else { return }
+        dragOffset = dy < 0 ? dy : dy * 0.25
+    }
+
+    private func dragEnded(_ card: DeckCard, translation: CGFloat, predictedEnd: CGFloat) {
+        guard !isAnimating else { return }
+        if translation < -110 || predictedEnd < -320 {
+            swipeUp(card)
+        } else {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { dragOffset = 0 }
+        }
+    }
+
+    // MARK: - 하단 컨트롤
+
+    @ViewBuilder
+    private var controls: some View {
+        if let deck, let top = deck.top {
+            if top.isAd {
+                // 스와이프가 안 될 때도 광고에 갇히지 않도록 눌러서 넘길 수 있게 한다.
+                Button {
+                    guard !isAnimating else { return }
+                    swipeUp(top)
+                } label: {
+                    Label("Swipe up to continue", systemImage: "chevron.up")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 92)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("deck.adContinue")
+            } else {
+                VStack(spacing: 10) {
+                    hint(for: top)
+                    ClassChipBar(
+                        classes: classes,
+                        prediction: mode == .review ? top.prediction : nil,
+                        sampleProgress: sampleProgress,
+                        isDisabled: isAnimating,
+                        onSelect: { select($0, card: top) },
+                        onAdd: addClass
+                    )
+                }
+            }
+        }
+    }
+
+    private var sampleProgress: (counts: [UUID: Int], required: Int)? {
+        guard mode == .labeling else { return nil }
+        let required = settings.minSamplesPerClass
+        let ready = classes.count >= 2 && classes.allSatisfy { (counts[$0.id] ?? 0) >= required }
+        return ready ? nil : (counts, required)
+    }
+
+    private func hint(for card: DeckCard) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "chevron.up")
+            switch mode {
+            case .labeling:
+                Text("Swipe up to skip · Tap a class to sort")
+            case .review:
+                if let id = card.prediction?.classID, let photoClass = classes.first(where: { $0.id == id }) {
+                    Text("Swipe up to accept “\(photoClass.name)” · Tap another class to fix")
+                } else {
+                    Text("Tap a class to sort")
+                }
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+    }
+
+    // MARK: - 빈 상태
+
+    @ViewBuilder
+    private var emptyState: some View {
+        switch mode {
+        case .labeling:
+            if !library.canRead {
+                EmptyStateView(
+                    symbol: "photo.badge.exclamationmark",
+                    title: "Photo access needed",
+                    message: "Allow photo access in Settings to sort the photos in your library.",
+                    actionTitle: "Open Settings",
+                    action: openSettings
+                )
+            } else if engine.pendingReviewCount > 0 {
+                EmptyStateView(
+                    symbol: "checkmark.circle",
+                    title: "You've seen every photo",
+                    message: "\(engine.pendingReviewCount) photos sorted by AI are waiting for review."
+                )
+            } else {
+                EmptyStateView(
+                    symbol: "checkmark.circle",
+                    title: "You've seen every photo",
+                    message: "New photos you take will show up here."
+                )
+            }
+        case .review:
+            ReviewEmptyState(onUpgrade: { showPaywall = true })
+        }
+    }
+
+    // MARK: - 툴바
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { deck?.undo() }
+            } label: {
+                Image(systemName: "arrow.uturn.backward")
+            }
+            .disabled(deck?.canUndo != true || isAnimating)
+            .accessibilityLabel("Undo")
+        }
+        if mode == .labeling {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    showJump = true
+                } label: {
+                    Image(systemName: "calendar")
+                }
+                .disabled(isAnimating || library.assets.count == 0)
+                .accessibilityLabel("Jump to date")
+                .accessibilityIdentifier("deck.jump")
+            }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            // 지금까지 분류한 사진 수. 누르면 분류한 사진을 최근 순/클래스별로 보고 고칠 수 있다.
+            let total = counts.values.reduce(0, +)
+            if total > 0 {
+                Button {
+                    showSorted = true
+                } label: {
+                    HStack(spacing: 4) {
+                        Text("\(total) sorted")
+                            .contentTransition(.numericText())
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .font(.subheadline.monospacedDigit())
+                }
+                .accessibilityIdentifier("deck.sorted")
+            }
+        }
+    }
+
+    // MARK: - 동작
+
+    private func select(_ photoClass: PhotoClass, card: DeckCard) {
+        guard !isAnimating else { return }
+        withAnimation(.spring(response: 0.25, dampingFraction: 0.6)) { stamp = .photoClass(photoClass) }
+        flyAway(delay: 0.18) { deck?.label(photoClass.id) }
+    }
+
+    private func swipeUp(_ card: DeckCard) {
+        switch card {
+        case .ad:
+            flyAway { deck?.dismissAd() }
+        case .photo:
+            if mode == .review, card.prediction != nil {
+                flyAway { deck?.accept() }
+            } else {
+                flyAway { deck?.skip() }
+            }
+        }
+    }
+
+    private func flyAway(delay: Double = 0, perform action: @escaping () -> Void) {
+        isAnimating = true
+        Task {
+            if delay > 0 { try? await Task.sleep(for: .seconds(delay)) }
+            withAnimation(.easeIn(duration: 0.22)) { dragOffset = -(cardHeight + 200) }
+            try? await Task.sleep(for: .seconds(0.22))
+            var reset = Transaction()
+            reset.disablesAnimations = true
+            withTransaction(reset) {
+                dragOffset = 0
+                stamp = nil
+            }
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { action() }
+            isAnimating = false
+        }
+    }
+
+    private func addClass() {
+        if !purchases.isPro, classes.count >= AppConfig.Free.maxClasses {
+            showPaywall = true
+        } else {
+            showClassEditor = true
+        }
+    }
+
+    private func refreshStats() {
+        counts = engine.labeledCounts()
+        if mode == .review { reviewStats = labels.recentReviewStats() }
+    }
+
+    private func openSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+    }
+}
+
+// MARK: - 상태 배너
+
+/// 자동 분류가 켜지기 전: 클래스별 샘플 진행률
+private struct ActivationBanner: View {
+    let activation: ActivationStatus
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Group {
+                    if activation.progress.count < 2 {
+                        Text("Create at least 2 classes")
+                    } else {
+                        Text("Sort \(activation.remaining) more photos to start AI auto-sorting")
+                    }
+                }
+                .font(.subheadline.weight(.semibold))
+                Spacer(minLength: 8)
+                Text(activation.fraction, format: .percent.precision(.fractionLength(0)))
+                    .font(.display(.subheadline))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.muted)
+            }
+            GraduatedScale(value: activation.fraction)
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
+    }
+}
+
+/// 자동 분류 진행 상태 + 검수 대기 수
+private struct EngineStatusBanner: View {
+    var stats: LabelStore.ReviewStats?
+
+    @Environment(ClassificationEngine.self) private var engine
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(.semibold))
+                    if let subtitle {
+                        Text(subtitle).font(.caption).foregroundStyle(Theme.muted)
+                    }
+                }
+                Spacer(minLength: 0)
+                if engine.pendingReviewCount > 0 {
+                    Text("\(engine.pendingReviewCount) to review")
+                        .font(.caption.weight(.semibold))
+                        .monospacedDigit()
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Theme.rule, lineWidth: 1))
+                }
+            }
+            if let progress {
+                GraduatedScale(value: progress)
+            }
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
+    }
+
+    /// 학습·분류 중일 때의 진행률
+    private var progress: Double? {
+        switch engine.phase {
+        case .learning(let done, let total), .classifying(let done, let total):
+            total > 0 ? Double(done) / Double(total) : nil
+        default:
+            nil
+        }
+    }
+
+    private var title: String {
+        switch engine.phase {
+        case .idle: String(localized: "AI auto-sorting is on")
+        case .preparing: String(localized: "Preparing AI…")
+        case .learning(let done, let total): String(localized: "Learning from samples \(done)/\(total)")
+        case .classifying(let done, let total): String(localized: "AI is sorting \(done)/\(total)")
+        }
+    }
+
+    private var subtitle: String? {
+        if let accuracy = stats?.accuracy, let reviewed = stats?.reviewed, reviewed >= 5 {
+            let percent = accuracy.formatted(.percent.precision(.fractionLength(0)))
+            return String(localized: "Recent accuracy: \(percent)")
+        }
+        return String(localized: "Gets more accurate the more you sort")
+    }
+}
+
+/// 검수할 사진이 없을 때 이유와 할 일을 보여 준다.
+private struct ReviewEmptyState: View {
+    let onUpgrade: () -> Void
+
+    @Environment(ClassificationEngine.self) private var engine
+    @Environment(EmbeddingModelStore.self) private var modelStore
+    @Environment(AppSettings.self) private var settings
+    @Environment(PurchaseManager.self) private var purchases
+
+    var body: some View {
+        let activation = engine.activationStatus()
+        if !activation.isReady {
+            EmptyStateView(
+                symbol: "square.stack.3d.up",
+                title: "Not enough samples yet",
+                message: "Sort \(settings.minSamplesPerClass) photos into each class in the Sort tab, and the AI will sort the rest for you."
+            )
+        } else if !modelStore.isReady {
+            VStack(spacing: 16) {
+                EmptyStateView(
+                    symbol: "cpu",
+                    title: "AI model needed",
+                    message: "Auto-sorting starts as soon as the model is downloaded."
+                )
+                ModelDownloadCard()
+            }
+        } else if engine.isRunning {
+            VStack(spacing: 12) {
+                ProgressView()
+                Text("AI is sorting your photos")
+                    .font(.headline)
+                Text("Photos to review will appear in a moment.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        } else if !purchases.isPro, settings.remainingFreeAutoClassifications() == 0 {
+            EmptyStateView(
+                symbol: "hourglass",
+                title: "You've used today's free auto-sorting",
+                message: "The free plan auto-sorts up to \(AppConfig.Free.dailyAutoClassifyLimit) photos a day. Pro sorts everything at once, with no limits.",
+                actionTitle: "Learn about Pro",
+                action: onUpgrade
+            )
+        } else {
+            EmptyStateView(
+                symbol: "checkmark.seal",
+                title: "Nothing to review",
+                message: "Photos the AI wasn't sure about stay in the Sort tab.",
+                actionTitle: "Auto-sort again",
+                action: { engine.start() }
+            )
+        }
+    }
+}

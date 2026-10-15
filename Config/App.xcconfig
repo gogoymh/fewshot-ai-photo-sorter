@@ -1,0 +1,18 @@
+// 앱 정체성 설정. 출시 전에 이 파일만 바꾸면 된다.
+// (xcconfig에서는 "//" 뒤가 주석이므로 URL은 넣지 않는다.)
+
+// 홈 화면에 보이는 앱 이름
+APP_DISPLAY_NAME = Hanna
+
+// 번들 ID. 인앱 결제 상품 ID도 이 값을 접두어로 쓴다. (예: com.minhyeong.hanna.pro.monthly)
+APP_BUNDLE_ID = com.minhyeong.hanna
+
+// AdMob 앱 ID. 아래 값은 Google 공식 테스트 ID이며 실제 수익이 발생하지 않는다.
+// AdMob 콘솔에서 앱을 등록한 뒤 발급받은 ID로 교체할 것.
+GAD_APPLICATION_ID = ca-app-pub-3940256099942544~1458002511
+
+// AdMob 네이티브 광고 단위 ID (테스트 ID). 실제 단위 ID로 교체할 것.
+GAD_NATIVE_AD_UNIT_ID = ca-app-pub-3940256099942544/3986624511
+
+// 코드 서명 팀 (Apple Developer 계정: MINHYEONG YU)
+DEVELOPMENT_TEAM = PS484654LQ

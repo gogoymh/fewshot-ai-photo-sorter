@@ -1,0 +1,123 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "ko_KR",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "6A1F1C0E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "39000",
+      "familyShareable" : true,
+      "internalID" : "6A1F1C10",
+      "localizations" : [
+        {
+          "description" : "한 번 결제로 Pro 기능을 평생 사용해요.",
+          "displayName" : "Pro 평생 이용권",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.minhyeong.hanna.pro.lifetime",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6A1F1C00",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "ko",
+    "_storefront" : "KOR",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "6A1F1C20",
+      "localizations" : [
+        {
+          "description" : "광고 없이, 제한 없이 사진을 분류해요.",
+          "displayName" : "Hanna Pro",
+          "locale" : "ko"
+        }
+      ],
+      "name" : "Hanna Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "2900",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "6A1F1C21",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "매달 자동 갱신돼요.",
+              "displayName" : "Pro 월간",
+              "locale" : "ko"
+            }
+          ],
+          "productID" : "com.minhyeong.hanna.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Pro Monthly",
+          "subscriptionGroupID" : "6A1F1C20",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "19000",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "6A1F1C22",
+          "introductoryOffer" : {
+            "internalID" : "6A1F1C23",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "1년마다 자동 갱신돼요. 7일 무료 체험 포함.",
+              "displayName" : "Pro 연간",
+              "locale" : "ko"
+            }
+          ],
+          "productID" : "com.minhyeong.hanna.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Yearly",
+          "subscriptionGroupID" : "6A1F1C20",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

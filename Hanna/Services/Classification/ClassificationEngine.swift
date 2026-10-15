@@ -1,0 +1,372 @@
+import Foundation
+import Observation
+import OSLog
+import Photos
+import SwiftData
+
+/// 자동 분류 파이프라인.
+///
+/// 1. 라벨링된 샘플의 임베딩을 계산해 분류기를 만든다.
+/// 2. 아직 손대지 않은 사진/동영상의 임베딩을 계산해 클래스를 예측한다.
+/// 3. 신뢰도가 기준 이상이면 검수 대기열에 올리고, 아니면 분류 덱에 남긴다.
+/// 4. 라벨이 쌓일 때마다 분류기를 다시 만들어 예측을 갱신한다. (샘플이 늘수록 정확해진다)
+@Observable
+final class ClassificationEngine {
+    enum Phase: Equatable {
+        case idle
+        case preparing
+        case learning(done: Int, total: Int)
+        case classifying(done: Int, total: Int)
+    }
+
+    enum StopReason: Equatable {
+        case finished
+        case dailyLimitReached
+        case cancelled
+        case failed(String)
+    }
+
+    private(set) var phase: Phase = .idle
+    private(set) var lastStopReason: StopReason?
+    /// 검수 대기 장수
+    private(set) var pendingReviewCount = 0
+    /// 예측이 갱신될 때마다 올라간다. 검수 덱이 이 값을 보고 다시 채운다.
+    private(set) var predictionsVersion = 0
+    /// 라벨이 바뀔 때마다 올라간다. 활성화 상태 표시용.
+    private(set) var labelsVersion = 0
+
+    @ObservationIgnored private let context: ModelContext
+    @ObservationIgnored private let library: PhotoLibrary
+    @ObservationIgnored private let modelStore: EmbeddingModelStore
+    @ObservationIgnored private let runtime: EmbeddingRuntime
+    @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored private let purchases: PurchaseManager
+    @ObservationIgnored private let logger = Logger(subsystem: AppConfig.bundleID, category: "Engine")
+
+    @ObservationIgnored private var runTask: Task<Void, Never>?
+    @ObservationIgnored private var sampleTask: Task<Void, Never>?
+    @ObservationIgnored private var labelsSinceRefresh = 0
+    @ObservationIgnored private var pendingSampleIDs: [String] = []
+
+    init(
+        context: ModelContext, library: PhotoLibrary, modelStore: EmbeddingModelStore,
+        runtime: EmbeddingRuntime, settings: AppSettings, purchases: PurchaseManager
+    ) {
+        self.context = context
+        self.library = library
+        self.modelStore = modelStore
+        self.runtime = runtime
+        self.settings = settings
+        self.purchases = purchases
+        updatePendingCount()
+    }
+
+    var isRunning: Bool { runTask != nil }
+
+    // MARK: - 상태
+
+    func activationStatus() -> ActivationStatus {
+        let classes = (try? context.fetch(FetchDescriptor<PhotoClass>(sortBy: [SortDescriptor(\.sortOrder)]))) ?? []
+        let counts = labeledCounts()
+        return ActivationStatus(
+            required: settings.minSamplesPerClass,
+            progress: classes.map { .init(classID: $0.id, count: counts[$0.id] ?? 0) }
+        )
+    }
+
+    func labeledCounts() -> [UUID: Int] {
+        let descriptor = FetchDescriptor<AssetRecord>(predicate: #Predicate { $0.labelClassID != nil })
+        let labeled = (try? context.fetch(descriptor)) ?? []
+        var counts: [UUID: Int] = [:]
+        for record in labeled {
+            if let id = record.labelClassID { counts[id, default: 0] += 1 }
+        }
+        return counts
+    }
+
+    func updatePendingCount() {
+        let descriptor = FetchDescriptor<AssetRecord>(
+            predicate: #Predicate { $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped }
+        )
+        pendingReviewCount = (try? context.fetchCount(descriptor)) ?? 0
+    }
+
+    /// 지금 자동 분류를 돌릴 수 있는 조건인지
+    var canRun: Bool {
+        modelStore.isReady && library.canRead && activationStatus().isReady
+    }
+
+    // MARK: - 실행
+
+    /// 자동 분류를 시작한다. 무료 사용자는 하루 한도까지만 처리한다.
+    func start() {
+        guard runTask == nil, canRun else { return }
+        let limit: Int
+        if purchases.isPro {
+            limit = .max
+        } else {
+            let remaining = settings.remainingFreeAutoClassifications()
+            guard remaining > 0 else {
+                lastStopReason = .dailyLimitReached
+                return
+            }
+            limit = min(remaining, AppConfig.Classification.foregroundBatchSize)
+        }
+        runTask = Task { [weak self] in
+            guard let self else { return }
+            let reason = await self.run(limit: limit)
+            self.finish(reason)
+        }
+    }
+
+    func stop() {
+        runTask?.cancel()
+    }
+
+    /// 백그라운드 작업(BGProcessingTask)용. 끝날 때까지 기다린다.
+    func runToCompletion() async {
+        guard runTask == nil, canRun, purchases.isPro else { return }
+        let task = Task { [weak self] in
+            guard let self else { return }
+            let reason = await self.run(limit: .max)
+            self.finish(reason)
+        }
+        runTask = task
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func finish(_ reason: StopReason) {
+        runTask = nil
+        phase = .idle
+        lastStopReason = reason
+        updatePendingCount()
+    }
+
+    private func run(limit: Int) async -> StopReason {
+        phase = .preparing
+
+        // 1. 학습 샘플 임베딩
+        let labeled = fetchRecords(#Predicate { $0.labelClassID != nil })
+        let missing = labeled.filter { $0.embeddingVector == nil && !$0.embeddingFailed }
+        for (index, record) in missing.enumerated() {
+            if Task.isCancelled { return .cancelled }
+            phase = .learning(done: index, total: missing.count)
+            do {
+                try await embed(record)
+            } catch EmbeddingRuntime.RuntimeError.modelMissing {
+                return .failed(String(localized: "The AI model file is missing."))
+            } catch {
+                logger.error("샘플 임베딩 실패: \(error.localizedDescription)")
+            }
+        }
+        save()
+
+        // 2. 분류기 만들고 캐시된 임베딩의 예측부터 갱신
+        guard let classifier = buildClassifier() else { return .finished }
+        refreshPredictions(using: classifier)
+
+        // 3. 새 사진 임베딩 + 예측
+        let records = fetchRecords(nil)
+        var byID: [String: AssetRecord] = [:]
+        for record in records { byID[record.assetID] = record }
+
+        let assets = library.assets
+        var candidates: [PHAsset] = []
+        assets.enumerateObjects { asset, _, stop in
+            if let record = byID[asset.localIdentifier],
+               record.isLabeled || record.isSkipped || record.embeddingFailed || record.embeddingVector != nil {
+                return
+            }
+            candidates.append(asset)
+            if candidates.count >= limit { stop.pointee = true }
+        }
+
+        var processed = 0
+        var reason: StopReason = .finished
+        let threshold = settings.strictness.threshold
+        for asset in candidates {
+            if Task.isCancelled {
+                reason = .cancelled
+                break
+            }
+            phase = .classifying(done: processed, total: candidates.count)
+
+            let record = byID[asset.localIdentifier] ?? insertRecord(for: asset)
+            // 사용자가 그 사이 직접 분류했을 수 있다.
+            if record.isLabeled || record.isSkipped { continue }
+
+            let inputs = await library.embeddingInputs(for: asset)
+            do {
+                guard !inputs.isEmpty else { throw EmbeddingRuntime.RuntimeError.emptyInput }
+                let vector = try await runtime.embed(images: inputs)
+                record.embeddingVector = vector
+                if !record.isLabeled, !record.isSkipped,
+                   let prediction = classifier.predict(vector), prediction.confidence >= threshold {
+                    record.predictedClassID = prediction.classID
+                    record.predictionConfidence = prediction.confidence
+                    record.predictedAt = .now
+                }
+            } catch {
+                record.embeddingFailed = true
+                logger.error("임베딩 실패 \(asset.localIdentifier): \(error.localizedDescription)")
+            }
+
+            processed += 1
+            if processed % 5 == 0 {
+                save()
+                updatePendingCount()
+                predictionsVersion += 1
+            }
+        }
+
+        if !purchases.isPro {
+            settings.recordAutoClassified(processed)
+            if reason == .finished, settings.remainingFreeAutoClassifications() == 0, candidates.count >= limit {
+                reason = .dailyLimitReached
+            }
+        }
+        save()
+        predictionsVersion += 1
+        return reason
+    }
+
+    // MARK: - 라벨 변경 알림
+
+    /// 사용자가 라벨을 붙이거나 고쳤을 때 부른다. 새 샘플의 임베딩을 계산하고 주기적으로 예측을 갱신한다.
+    func noteLabelChanged(assetID: String) {
+        labelsVersion += 1
+        labelsSinceRefresh += 1
+        updatePendingCount()
+
+        guard modelStore.isReady else { return }
+        pendingSampleIDs.append(assetID)
+        processSampleQueue()
+    }
+
+    func noteLabelsReset() {
+        labelsVersion += 1
+        labelsSinceRefresh = 0
+        updatePendingCount()
+        predictionsVersion += 1
+    }
+
+    private func processSampleQueue() {
+        guard sampleTask == nil else { return }
+        sampleTask = Task { [weak self] in
+            guard let self else { return }
+            while !self.pendingSampleIDs.isEmpty {
+                let id = self.pendingSampleIDs.removeFirst()
+                guard let record = self.record(for: id), record.isLabeled, record.embeddingVector == nil else { continue }
+                try? await self.embed(record)
+            }
+            self.save()
+            self.sampleTask = nil
+
+            let activation = self.activationStatus()
+            if activation.isReady, self.labelsSinceRefresh >= AppConfig.Classification.refreshEveryNewLabels,
+               let classifier = self.buildClassifier() {
+                self.labelsSinceRefresh = 0
+                self.refreshPredictions(using: classifier)
+            }
+            // 샘플이 다 모였으면 자동 분류를 이어서 돌린다.
+            if activation.isReady, !self.isRunning {
+                self.start()
+            }
+        }
+    }
+
+    // MARK: - 내부
+
+    private func embed(_ record: AssetRecord) async throws {
+        guard let asset = library.asset(id: record.assetID) else {
+            record.embeddingFailed = true
+            return
+        }
+        let inputs = await library.embeddingInputs(for: asset)
+        guard !inputs.isEmpty else {
+            record.embeddingFailed = true
+            return
+        }
+        record.embeddingVector = try await runtime.embed(images: inputs)
+    }
+
+    /// 클래스당 최근 샘플 최대 300개로 분류기를 만든다.
+    private func buildClassifier() -> Classifier? {
+        let labeled = fetchRecords(#Predicate { $0.labelClassID != nil })
+            .sorted { ($0.labeledAt ?? .distantPast) > ($1.labeledAt ?? .distantPast) }
+        var perClass: [UUID: Int] = [:]
+        var samples: [Classifier.Sample] = []
+        for record in labeled {
+            guard let classID = record.labelClassID, let vector = record.embeddingVector else { continue }
+            guard perClass[classID, default: 0] < 300 else { continue }
+            perClass[classID, default: 0] += 1
+            samples.append(.init(classID: classID, vector: vector))
+        }
+        let classifier = Classifier(samples: samples)
+        return classifier.canPredict ? classifier : nil
+    }
+
+    /// 임베딩이 있는 미분류 에셋의 예측을 다시 계산한다.
+    private func refreshPredictions(using classifier: Classifier) {
+        let candidates = fetchRecords(#Predicate { $0.labelClassID == nil && !$0.isSkipped && $0.embedding != nil })
+            .filter { $0.embeddingVector != nil }
+        guard !candidates.isEmpty else { return }
+
+        let threshold = settings.strictness.threshold
+        let predictions = classifier.predict(batch: candidates.map { $0.embeddingVector ?? [] })
+        for (record, prediction) in zip(candidates, predictions) {
+            if let prediction, prediction.confidence >= threshold {
+                if record.predictedClassID != prediction.classID {
+                    record.predictedAt = .now
+                }
+                record.predictedClassID = prediction.classID
+                record.predictionConfidence = prediction.confidence
+            } else {
+                record.predictedClassID = nil
+                record.predictionConfidence = prediction?.confidence ?? 0
+                record.predictedAt = nil
+            }
+        }
+        save()
+        updatePendingCount()
+        predictionsVersion += 1
+    }
+
+    /// 설정(엄격도)이 바뀌었을 때 예측을 다시 계산한다.
+    func recomputePredictions() {
+        guard let classifier = buildClassifier() else { return }
+        refreshPredictions(using: classifier)
+    }
+
+    private func insertRecord(for asset: PHAsset) -> AssetRecord {
+        let record = AssetRecord(
+            assetID: asset.localIdentifier,
+            isVideo: asset.mediaType == .video,
+            assetCreationDate: asset.creationDate
+        )
+        context.insert(record)
+        return record
+    }
+
+    private func record(for assetID: String) -> AssetRecord? {
+        var descriptor = FetchDescriptor<AssetRecord>(predicate: #Predicate { $0.assetID == assetID })
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
+    }
+
+    private func fetchRecords(_ predicate: Predicate<AssetRecord>?) -> [AssetRecord] {
+        (try? context.fetch(FetchDescriptor<AssetRecord>(predicate: predicate))) ?? []
+    }
+
+    private func save() {
+        do {
+            try context.save()
+        } catch {
+            logger.error("저장 실패: \(error.localizedDescription)")
+        }
+    }
+}

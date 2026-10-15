@@ -1,0 +1,172 @@
+import Photos
+import SwiftData
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(AppSettings.self) private var settings
+    @Environment(PurchaseManager.self) private var purchases
+    @Environment(ClassificationEngine.self) private var engine
+    @Environment(EmbeddingModelStore.self) private var modelStore
+    @Environment(LabelStore.self) private var labels
+    @Environment(AdManager.self) private var ads
+    @Environment(PhotoLibrary.self) private var library
+    @Query private var classes: [PhotoClass]
+
+    @State private var showPaywall = false
+    @State private var confirmReset = false
+    @State private var confirmDeleteModel = false
+    @State private var stats: LabelStore.ReviewStats?
+    @State private var labeledTotal = 0
+
+    var body: some View {
+        @Bindable var settings = settings
+        NavigationStack {
+            Form {
+                proSection
+
+                Section {
+                    NavigationLink {
+                        ClassListView()
+                    } label: {
+                        LabeledContent("Classes", value: classes.count.formatted())
+                    }
+                    Stepper(value: $settings.minSamplesPerClass, in: AppConfig.Classification.minSamplesRange) {
+                        LabeledContent("Samples to start auto-sorting", value: String(localized: "\(settings.minSamplesPerClass) per class"))
+                    }
+                    Picker("Auto-sorting strictness", selection: $settings.strictness) {
+                        ForEach(Strictness.allCases) { Text(verbatim: $0.title).tag($0) }
+                    }
+                    .onChange(of: settings.strictness) { engine.recomputePredictions() }
+                } header: {
+                    Text("Sorting")
+                } footer: {
+                    Text(verbatim: settings.strictness.detail)
+                }
+
+                Section {
+                    ModelDownloadCard()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                    if modelStore.isReady {
+                        Button {
+                            engine.isRunning ? engine.stop() : engine.start()
+                        } label: {
+                            if engine.isRunning {
+                                Label("Stop auto-sorting", systemImage: "stop.circle")
+                            } else {
+                                Label("Auto-sort now", systemImage: "sparkles")
+                            }
+                        }
+                        .disabled(!engine.isRunning && !engine.canRun)
+                        if !purchases.isPro {
+                            LabeledContent("Free auto-sorts left today", value: settings.remainingFreeAutoClassifications().formatted())
+                        }
+                        Button("Delete Model", role: .destructive) { confirmDeleteModel = true }
+                    }
+                } header: {
+                    Text("AI Model")
+                } footer: {
+                    Text("The google/embeddinggemma-2 model turns each photo into an embedding and compares it with the samples you sorted. Everything runs on your device.")
+                }
+
+                Section {
+                    Toggle("Sync to Photos albums", isOn: $settings.albumSyncEnabled)
+                        .tint(Theme.toggleOn)
+                        .onChange(of: settings.albumSyncEnabled) { _, enabled in
+                            if enabled { Task { await labels.syncAllAlbums() } }
+                        }
+                } header: {
+                    Text("Photos App")
+                } footer: {
+                    Text("Creates an album for each class and adds your sorted photos to it. Original photos are never moved or deleted.")
+                }
+
+                Section("Statistics") {
+                    LabeledContent("Sorted photos", value: labeledTotal.formatted())
+                    LabeledContent("Waiting for review", value: engine.pendingReviewCount.formatted())
+                    if let accuracy = stats?.accuracy {
+                        LabeledContent("Recent review accuracy", value: accuracy.formatted(.percent.precision(.fractionLength(0))))
+                    }
+                }
+
+                Section("Privacy") {
+                    if library.isLimited {
+                        Button("Change Selected Photos") { presentLimitedPicker() }
+                    }
+                    if ads.privacyOptionsRequired {
+                        Button("Ad Privacy Settings") { Task { await ads.presentPrivacyOptions() } }
+                    }
+                    Button("Erase All Sorting Data", role: .destructive) { confirmReset = true }
+                }
+
+                Section {
+                    LabeledContent("Version", value: Bundle.main.appVersion)
+                    LabeledContent("Embedding model", value: "EmbeddingGemma 2 · Apache 2.0")
+                }
+            }
+            .navigationTitle("Settings")
+            .onAppear(perform: refreshStats)
+            .onChange(of: engine.labelsVersion) { refreshStats() }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .confirmationDialog("Erase all sorting data?", isPresented: $confirmReset, titleVisibility: .visible) {
+                Button("Erase", role: .destructive) { labels.resetAllRecords() }
+            } message: {
+                Text("Your sorted samples, AI suggestions, and embedding cache will be erased. Your classes and Photos albums stay.")
+            }
+            .confirmationDialog("Delete the AI model?", isPresented: $confirmDeleteModel, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) {
+                    engine.stop()
+                    modelStore.deleteModel()
+                }
+            } message: {
+                Text("Frees up \(ModelDownloadCard.sizeText). You'll need to download it again to use auto-sorting.")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var proSection: some View {
+        Section {
+            if purchases.isPro {
+                Label("Pro is active", systemImage: "checkmark.seal.fill")
+            } else {
+                Button {
+                    showPaywall = true
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "rectangle.stack")
+                            .font(.title3.weight(.light))
+                            .frame(width: 28)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Upgrade to Pro").font(.display(.subheadline))
+                            Text("No ads · Unlimited classes · Unlimited auto-sorting")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("settings.upgrade")
+            }
+            Button("Restore Purchases") { Task { await purchases.restore() } }
+        }
+    }
+
+    private func refreshStats() {
+        stats = labels.recentReviewStats()
+        labeledTotal = engine.labeledCounts().values.reduce(0, +)
+    }
+
+    private func presentLimitedPicker() {
+        guard let controller = AdManager.topViewController() else { return }
+        PHPhotoLibraryLimitedPicker.present(from: controller)
+    }
+}
+
+private extension Bundle {
+    var appVersion: String {
+        let version = infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
+    }
+}

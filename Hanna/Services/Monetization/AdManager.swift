@@ -1,0 +1,120 @@
+import AppTrackingTransparency
+import Foundation
+import GoogleMobileAds
+import Observation
+import OSLog
+import UIKit
+import UserMessagingPlatform
+
+/// Google AdMob 네이티브 광고 관리.
+///
+/// 순서: UMP 동의(유럽 등) → ATT 권한 → SDK 시작 → 네이티브 광고 미리 로드.
+/// Pro 사용자는 아무것도 하지 않는다.
+@Observable
+final class AdManager: NSObject {
+    private(set) var isStarted = false
+    private(set) var loadedAdCount = 0
+    private(set) var privacyOptionsRequired = false
+
+    @ObservationIgnored private var queue: [NativeAd] = []
+    @ObservationIgnored private var loader: AdLoader?
+    @ObservationIgnored private var isStarting = false
+    @ObservationIgnored private let logger = Logger(subsystem: AppConfig.bundleID, category: "Ads")
+
+    var hasAd: Bool { loadedAdCount > 0 }
+
+    func startIfNeeded(isPro: Bool) async {
+        guard !isPro, !isStarted, !isStarting else { return }
+        isStarting = true
+        defer { isStarting = false }
+
+        await gatherConsent()
+        guard ConsentInformation.shared.canRequestAds else {
+            logger.info("광고 동의가 없어 광고를 요청하지 않아요.")
+            return
+        }
+
+        if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
+            _ = await ATTrackingManager.requestTrackingAuthorization()
+        }
+
+        _ = await MobileAds.shared.start()
+        isStarted = true
+        preload()
+    }
+
+    /// 광고 카드 하나를 꺼낸다. 꺼낸 뒤 다음 광고를 미리 로드한다.
+    func takeAd() -> NativeAd? {
+        guard !queue.isEmpty else { return nil }
+        let ad = queue.removeFirst()
+        loadedAdCount = queue.count
+        preload()
+        return ad
+    }
+
+    func presentPrivacyOptions() async {
+        do {
+            try await ConsentForm.presentPrivacyOptionsForm(from: Self.topViewController())
+        } catch {
+            logger.error("개인정보 옵션 표시 실패: \(error.localizedDescription)")
+        }
+    }
+
+    /// Pro가 되면 들고 있던 광고를 버린다.
+    func discardAll() {
+        queue.removeAll()
+        loadedAdCount = 0
+    }
+
+    private func gatherConsent() async {
+        let parameters = RequestParameters()
+        do {
+            try await ConsentInformation.shared.requestConsentInfoUpdate(with: parameters)
+            try await ConsentForm.loadAndPresentIfRequired(from: Self.topViewController())
+        } catch {
+            logger.error("광고 동의 처리 실패: \(error.localizedDescription)")
+        }
+        privacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
+    }
+
+    private func preload() {
+        guard isStarted, queue.count < AppConfig.Ads.preloadCount, loader?.isLoading != true else { return }
+        let mediaOptions = NativeAdMediaAdLoaderOptions()
+        mediaOptions.mediaAspectRatio = .any
+        let loader = AdLoader(
+            adUnitID: AppConfig.Ads.nativeAdUnitID,
+            rootViewController: Self.topViewController(),
+            adTypes: [.native],
+            options: [mediaOptions]
+        )
+        loader.delegate = self
+        loader.load(Request())
+        self.loader = loader
+    }
+
+    static func topViewController() -> UIViewController? {
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive } ?? UIApplication.shared.connectedScenes.first as? UIWindowScene
+        var top = scene?.keyWindow?.rootViewController
+        while let presented = top?.presentedViewController { top = presented }
+        return top
+    }
+}
+
+extension AdManager: NativeAdLoaderDelegate {
+    func adLoader(_ adLoader: AdLoader, didReceive nativeAd: NativeAd) {
+        queue.append(nativeAd)
+        loadedAdCount = queue.count
+    }
+
+    func adLoader(_ adLoader: AdLoader, didFailToReceiveAdWithError error: any Error) {
+        logger.error("광고 로드 실패: \(error.localizedDescription)")
+    }
+
+    func adLoaderDidFinishLoading(_ adLoader: AdLoader) {
+        if queue.count < AppConfig.Ads.preloadCount, !queue.isEmpty {
+            preload()
+        }
+    }
+}
