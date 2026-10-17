@@ -7,6 +7,7 @@ Albumate: AI Photo Sorter (번들 ID `com.minhyeong.albumate`, 이전 이름 Han
 | --- | --- | --- |
 | 스토어 문구 35개 언어 (이름·부제·설명·키워드·프로모션) | `fastlane/metadata/<언어>/` | en-US·ko를 원문으로 에이전트가 현지화, `scripts/check_metadata.py`로 검사 |
 | 심사 메모·연락처 | `fastlane/metadata/review_information/` | 직접 작성 |
+| 인앱 결제 상품 (ID·가격·현지화 문구) | [in-app-purchases.md](in-app-purchases.md) | App Store Connect에 그대로 입력 |
 | 스크린샷 (6.9인치) | `fastlane/screenshots/<언어>/` | `scripts/screenshots.sh` (git에 넣지 않음) |
 | 스크린샷용 사진 (CC0·PD) | `release/screenshots/photos/` | `scripts/fetch_screenshot_photos.py` 후보 → 눈으로 골라 assemble (git에 넣지 않음) |
 | 소개·개인정보처리방침·지원 페이지 | `release/site/` → `goyo-drive/goyo-drive.github.io`의 `albumate/` (GitHub Pages, `scripts/publish_site.sh`) | 직접 작성, 공개 저장소로 배포 |

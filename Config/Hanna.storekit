@@ -47,11 +47,11 @@
       "localizations" : [
         {
           "description" : "광고 없이, 제한 없이 사진을 분류해요.",
-          "displayName" : "Hanna Pro",
+          "displayName" : "Albumate Pro",
           "locale" : "ko"
         }
       ],
-      "name" : "Hanna Pro",
+      "name" : "Albumate Pro",
       "subscriptions" : [
         {
           "adHocOffers" : [
