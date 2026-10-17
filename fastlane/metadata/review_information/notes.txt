@@ -1,0 +1,7 @@
+No account or login is needed.
+
+1. Allow photo access on the onboarding screen, pick 2 or more classes, and tap through.
+2. In the Sort tab, tap a class for each photo. The AI starts once each class has 5 photos (Settings > Samples to start auto-sorting can lower this to 3).
+3. Auto-sorting needs the on-device AI model (about 388 MB), downloaded once from Hugging Face (Settings > AI Model, or the banner in the Sort tab). Photos are processed on the device and never uploaded.
+4. The Review tab shows the AI's picks. The Camera tab saves new photos straight into a chosen class.
+5. Pro (Settings > Upgrade to Pro) unlocks unlimited classes, sorting the whole library at once, background sorting while charging, and removes the native ads shown every 12 photos.

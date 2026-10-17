@@ -1,0 +1,25 @@
+Albumate phân loại thư viện ảnh của bạn vào các danh mục bạn chọn, sau khi bạn tự phân loại chỉ vài tấm ảnh.
+
+Cách hoạt động
+• Vuốt qua từng tấm ảnh và chạm vào một danh mục: Đồ ăn, Thú cưng, Du lịch, Tài liệu hoặc bất kỳ danh mục nào bạn tạo.
+• Khi mỗi danh mục có vài mẫu, AI trên iPhone sẽ học đặc điểm của từng danh mục và phân loại phần còn lại của thư viện.
+• Duyệt các lựa chọn của AI bằng cách vuốt. Vuốt lên nếu đúng, hoặc chạm vào danh mục khác để sửa. Mỗi lần duyệt giúp AI chính xác hơn.
+
+Chụp thẳng vào danh mục
+Chọn một danh mục trong tab Camera và chụp bằng camera tích hợp. Ảnh được lưu vào thư viện và đã được phân loại sẵn.
+
+Luôn ở trên thiết bị của bạn
+Albumate chạy mô hình EmbeddingGemma 2 của Google ngay trên iPhone. Ảnh của bạn không bao giờ được tải lên. Mô hình (khoảng 388 MB) chỉ cần tải về một lần.
+
+Hoạt động cùng ứng dụng Ảnh
+Mỗi danh mục có một album tương ứng trong ứng dụng Ảnh. Ảnh gốc của bạn không bao giờ bị di chuyển hay xóa.
+
+Miễn phí và Pro
+• Miễn phí: tối đa 4 danh mục và tối đa 100 lựa chọn của AI chờ duyệt cùng lúc. Sẽ có thêm khi bạn duyệt. Quảng cáo xuất hiện giữa các ảnh.
+• Pro: không giới hạn danh mục, phân loại toàn bộ thư viện một lần, phân loại trong nền khi iPhone đang sạc và không có quảng cáo. Chọn gói tháng, gói năm với 7 ngày dùng thử miễn phí hoặc mua một lần dùng trọn đời.
+
+Gói đăng ký tự động gia hạn trừ khi bị hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc. Khoản thanh toán sẽ được tính vào Tài khoản Apple của bạn. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong cài đặt tài khoản App Store.
+Điều khoản sử dụng: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Chính sách quyền riêng tư: https://goyo-drive.github.io/albumate/privacy/
+
+Được tạo ra trong khuôn khổ nhóm No-More-Slops của Pseudo Lab.

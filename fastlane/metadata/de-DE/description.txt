@@ -1,0 +1,25 @@
+Albumate sortiert deine Mediathek in die Kategorien, die du festlegst. Du musst nur ein paar Fotos selbst sortieren.
+
+So funktioniert’s
+• Wische durch deine Fotos, eins nach dem anderen, und tippe auf eine Kategorie: Essen, Haustiere, Reisen, Dokumente oder jede Kategorie, die du selbst anlegst.
+• Sobald jede Kategorie ein paar Beispiele hat, lernt die KI auf deinem iPhone, wie jede Kategorie aussieht, und sortiert den Rest deiner Mediathek.
+• Prüfe die Vorschläge der KI per Wischen. Wische nach oben, wenn es stimmt, oder tippe auf eine andere Kategorie, um es zu korrigieren. Mit jeder Prüfung wird sie genauer.
+
+Direkt in eine Kategorie fotografieren
+Wähle im Tab „Kamera“ eine Kategorie und fotografiere mit der integrierten Kamera. Deine Fotos werden bereits sortiert in deiner Mediathek gesichert.
+
+Bleibt auf deinem Gerät
+Albumate führt das Modell EmbeddingGemma 2 von Google direkt auf deinem iPhone aus. Deine Fotos werden nie hochgeladen. Das Modell (ca. 388 MB) wird nur einmal heruntergeladen.
+
+Funktioniert mit der Fotos-App
+Für jede Kategorie wird ein passendes Album in der Fotos-App angelegt. Deine Originalfotos werden nie verschoben oder gelöscht.
+
+Kostenlos und Pro
+• Kostenlos: bis zu 4 Kategorien und bis zu 100 KI-Vorschläge gleichzeitig, die auf deine Prüfung warten. Neue kommen hinzu, sobald du sie prüfst. Zwischen den Fotos wird Werbung angezeigt.
+• Pro: unbegrenzt viele Kategorien, deine gesamte Mediathek auf einmal sortiert, Sortieren im Hintergrund, während dein iPhone lädt, und keine Werbung. Wähle ein Monatsabo, ein Jahresabo mit 7 Tagen kostenlosem Test oder einen einmaligen Kauf auf Lebenszeit.
+
+Abos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt werden. Die Zahlung wird über deinen Apple Account abgerechnet. Du kannst Abos jederzeit in den Einstellungen deines App Store-Accounts verwalten oder kündigen.
+Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzrichtlinie: https://goyo-drive.github.io/albumate/privacy/
+
+Entstanden im Rahmen der Gruppe No-More-Slops von Pseudo Lab.

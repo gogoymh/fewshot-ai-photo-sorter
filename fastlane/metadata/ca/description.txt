@@ -1,0 +1,25 @@
+Albumate classifica la teva fototeca en les categories que triïs. Només cal que classifiquis tu unes quantes fotos.
+
+Com funciona
+• Passa les fotos d'una en una i toca una categoria: Menjar, Mascotes, Viatges, Documents o qualsevol categoria que creïs.
+• Quan cada categoria té unes quantes mostres, la IA del teu iPhone aprèn com és cadascuna i classifica la resta de la teva fototeca.
+• Revisa les tries de la IA lliscant. Llisca cap amunt si és correcte o toca una altra categoria per corregir-ho. Cada revisió la fa més precisa.
+
+Fes fotos directament en una categoria
+Tria una categoria a la pestanya Càmera i fes fotos amb la càmera integrada. Les fotos es desen a la fototeca ja classificades.
+
+Es queda al teu dispositiu
+Albumate executa el model EmbeddingGemma 2 de Google al teu iPhone. Les teves fotos no es pugen mai enlloc. El model (uns 388 MB) es baixa una sola vegada.
+
+Funciona amb l'app Fotos
+Cada categoria té un àlbum corresponent a l'app Fotos. Les fotos originals mai no es mouen ni s'eliminen.
+
+Gratis i Pro
+• Gratis: fins a 4 categories i fins a 100 tries de la IA pendents de revisió alhora. N'arriben més a mesura que les revises. Apareixen anuncis entre les fotos.
+• Pro: categories il·limitades, tota la fototeca classificada de cop, classificació en segon pla mentre l'iPhone es carrega i sense anuncis. Tria mensual, anual amb 7 dies de prova gratuïta o una compra única vitalícia.
+
+Les subscripcions es renoven automàticament tret que es cancel·lin com a mínim 24 hores abans que acabi el període actual. El pagament es carrega al teu compte d'Apple. Pots gestionar-les o cancel·lar-les en qualsevol moment a la configuració del teu compte de l'App Store.
+Condicions d'ús: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privadesa: https://goyo-drive.github.io/albumate/privacy/
+
+Fet com a part del grup No-More-Slops de Pseudo Lab.

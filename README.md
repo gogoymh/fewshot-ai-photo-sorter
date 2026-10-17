@@ -25,14 +25,17 @@
 ## 동작
 | 화면 | 동작 |
 |---|---|
-| 분류 | 사진/동영상을 한 장씩 본다. 칩 탭 = 분류 후 다음 장, 위로 스와이프 = 건너뛰기, ↶ = 되돌리기 |
+| 분류 | 사진/동영상을 한 장씩 본다. 칩 탭 = 분류 후 다음 장, 위로 스와이프 = 건너뛰기, ↶ = 되돌리기, 📅 = 날짜로 이동, "N장 분류됨" = 분류한 사진 보기·고치기 |
 | 검수 | AI가 예측한 칩이 강조된다. 위로 스와이프 = 승인, 다른 칩 탭 = 수정 |
-| 갤러리 | 전체 / 클래스별 / 검수 대기 / 건너뜀. 사진을 누르면 분류를 바꿀 수 있다 |
-| 설정 | 클래스 관리, 자동 분류 기준(클래스당 샘플 수), 엄격도, AI 모델, 앨범 동기화, Pro |
+| 카메라 | 클래스를 고르면 기본 카메라가 열린다. 찍은 사진·동영상은 보관함에 저장되면서 그 클래스로 바로 분류된다. 저장 후 카메라가 다시 열려 계속 찍을 수 있다 |
+| 갤러리 | 전체 / 분류된 사진 / 클래스별 / 검수 대기 / 건너뜀. 핀치로 한 줄 1~7장. 사진을 누르면 분류를 바꿀 수 있다. "선택"으로 여러 장을 골라 한 클래스로 분류하거나 분류 탭으로 되돌린다 |
+| 설정 | 튜토리얼 다시 보기, 클래스 관리, 자동 분류 기준(클래스당 샘플 수), 엄격도, AI 모델, 앨범 동기화, Pro |
 
 - **임베딩**: `google/embeddinggemma-2`의 Google 공식 LiteRT 변환본(텍스트+비전 440M, int4, 388MB)을 처음 한 번 내려받아 **기기 안에서** 실행한다. 사진은 기기 밖으로 나가지 않는다. 동영상은 최대 4프레임을 한 입력으로 넣는다.
 - **분류기**: 클래스별로 가장 비슷한 샘플 5개의 코사인 유사도 평균 → softmax 신뢰도. 신뢰도가 기준(느슨 0.5 / 보통 0.65 / 엄격 0.8) 이상이면 검수 대기로, 아니면 분류 덱에 남는다. 라벨이 5개 쌓일 때마다 예측을 다시 계산해서 분류할수록 정확해진다.
 - **사진 앱 연동**: 클래스마다 같은 이름의 앨범을 만들고 분류 결과를 넣는다. 원본은 옮기거나 지우지 않는다.
+- **튜토리얼**: 처음 켜면 실제 화면을 비추며 8단계로 안내한다 (`Hanna/Features/Tutorial`). 설정에서 다시 볼 수 있다.
+- **디자인**: 흑백 '측정 기기' 톤. 색·글꼴·버튼·눈금자는 `Hanna/Shared/Theme.swift` 한 곳에 있다.
 - **다국어**: 영어(기본) + App Store가 지원하는 34개 언어. `Hanna/Localizable.xcstrings`, `Hanna/InfoPlist.xcstrings`.
 
 ## 수익 모델 (README 9번 제안)
@@ -40,7 +43,7 @@
 |---|---|---|
 | 광고 | 사진 12장마다 네이티브 광고 카드 (AdMob) | 없음 |
 | 클래스 | 최대 4개 | 무제한 |
-| 자동 분류 | 하루 100장 | 무제한 + 충전 중 백그라운드 분류 |
+| 자동 분류 | 검토 대기 최대 100장. 검토해서 10장이 빠지면 AI가 다시 채운다 (하루 한도 없음) | 모든 사진을 한 번에 + 충전 중 백그라운드 분류 |
 
 - Pro 상품: 월 ₩2,900 / 연 ₩19,000 (7일 무료 체험) / **평생 ₩39,000** (가격은 App Store Connect에서 조정)
 - 모델이 기기에서 돌아 **서버 비용이 0원**이므로 평생 이용권을 팔아도 손해가 없다. 구독을 꺼리는 사용자는 평생권으로, 가볍게 써 보려는 사용자는 월간으로 받는다.
@@ -57,9 +60,14 @@ TEST_RUNNER_HANNA_SAMPLES_DIR=/path/samples \
 xcodebuild test -scheme Hanna -destination '...' -only-testing:HannaTests/EmbeddingIntegrationTests
 ```
 
-## 출시 전 할 일
-- [ ] `Config/App.xcconfig`의 번들 ID, AdMob 앱 ID, 네이티브 광고 단위 ID를 실제 값으로 교체
-- [ ] App Store Connect에 Pro 상품 3개 등록 (`<번들ID>.pro.monthly`, `.pro.yearly`, `.pro.lifetime`)
-- [ ] AdMob 콘솔에서 GDPR/IDFA 동의 메시지 설정
-- [ ] 실기기에서 GPU 백엔드 속도와 메모리 확인, AdMob Ad Inspector로 네이티브 광고 검사 (시뮬레이터 테스트 모드에서 "asset outside native ad view" 경고 1건 남음)
-- [ ] App Store 개인정보 라벨 작성 (광고 SDK가 수집하는 항목)
+## 출시
+앱 이름은 **Albumate: AI Photo Sorter** (번들 ID `com.minhyeong.albumate`). 출시 자료와 순서는 [release/README.md](release/README.md)에 있다.
+
+```bash
+scripts/release_preflight.sh --archive   # 출시 전 점검 + Release 아카이브
+scripts/publish_site.sh                  # 공개 페이지 게시 (goyo-drive.github.io/albumate/)
+ALBUMATE_MODEL_PATH=… scripts/screenshots.sh   # 35개 언어 스토어 스크린샷
+```
+
+- AdMob: 개발(Debug) 빌드는 Google 테스트 ID, 출시(Release) 빌드는 `Config/App.xcconfig`의 실제 ID를 쓴다.
+- 남은 수동 작업: App Store Connect 앱 등록·계약·인앱 결제 상품, AdMob 개인정보 메시지, 빌드 업로드와 심사 제출.

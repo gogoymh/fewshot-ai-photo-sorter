@@ -25,7 +25,7 @@
           "locale" : "ko"
         }
       ],
-      "productID" : "com.minhyeong.hanna.pro.lifetime",
+      "productID" : "com.minhyeong.albumate.pro.lifetime",
       "referenceName" : "Pro Lifetime",
       "type" : "NonConsumable"
     }
@@ -72,7 +72,7 @@
               "locale" : "ko"
             }
           ],
-          "productID" : "com.minhyeong.hanna.pro.monthly",
+          "productID" : "com.minhyeong.albumate.pro.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Pro Monthly",
           "subscriptionGroupID" : "6A1F1C20",
@@ -104,7 +104,7 @@
               "locale" : "ko"
             }
           ],
-          "productID" : "com.minhyeong.hanna.pro.yearly",
+          "productID" : "com.minhyeong.albumate.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Pro Yearly",
           "subscriptionGroupID" : "6A1F1C20",

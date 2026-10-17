@@ -1,0 +1,25 @@
+Albumate sorts your photo library into the classes you choose, after you sort just a few photos yourself.
+
+How it works
+• Swipe through your photos one at a time and tap a class: Food, Pets, Travel, Documents, or any class you create.
+• Once each class has a few samples, the AI on your iPhone learns what each class looks like and sorts the rest of your library.
+• Review the AI's picks by swiping. Swipe up if it's right, or tap another class to fix it. Every review makes it more accurate.
+
+Shoot straight into a class
+Pick a class in the Camera tab and shoot with the built-in camera. Your photos are saved to your library already sorted.
+
+Stays on your device
+Albumate runs Google's EmbeddingGemma 2 model on your iPhone. Your photos are never uploaded. The model (about 388 MB) downloads once.
+
+Works with the Photos app
+Each class gets a matching album in the Photos app. Your original photos are never moved or deleted.
+
+Free and Pro
+• Free: up to 4 classes and up to 100 AI picks waiting for review at a time. More arrive as you review them. Ads appear between photos.
+• Pro: unlimited classes, your whole library sorted at once, background sorting while your iPhone charges, and no ads. Choose monthly, yearly with a 7-day free trial, or a one-time lifetime purchase.
+
+Subscriptions renew automatically unless canceled at least 24 hours before the current period ends. Payment is charged to your Apple Account. You can manage or cancel anytime in your App Store account settings.
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://goyo-drive.github.io/albumate/privacy/
+
+Made as part of the Pseudo Lab No-More-Slops group.

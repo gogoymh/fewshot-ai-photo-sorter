@@ -1,0 +1,25 @@
+Albumate roztriedi vašu knižnicu fotiek do kategórií, ktoré si zvolíte. Stačí, keď sami roztriedite len pár fotiek.
+
+Ako to funguje
+• Prechádzajte fotky jednu po druhej a ťuknite na kategóriu: Jedlo, Miláčikovia, Cestovanie, Dokumenty alebo akúkoľvek kategóriu, ktorú si vytvoríte.
+• Keď má každá kategória pár ukážok, AI vo vašom iPhone sa naučí, ako ktorá kategória vyzerá, a roztriedi zvyšok vašej knižnice.
+• Kontrolujte návrhy AI potiahnutím prstom. Ak je návrh správny, potiahnite nahor, alebo ho opravte ťuknutím na inú kategóriu. Každá kontrola AI spresní.
+
+Fotografujte priamo do kategórie
+Na karte Fotoaparát vyberte kategóriu a fotografujte vstavaným fotoaparátom. Fotky sa uložia do knižnice už roztriedené.
+
+Zostáva vo vašom zariadení
+Albumate spúšťa model EmbeddingGemma 2 od spoločnosti Google priamo vo vašom iPhone. Vaše fotky sa nikdy nenahrávajú. Model (asi 388 MB) sa stiahne iba raz.
+
+Funguje s aplikáciou Fotky
+Každá kategória dostane zodpovedajúci album v aplikácii Fotky. Vaše pôvodné fotky sa nikdy nepresúvajú ani nemažú.
+
+Zadarmo a Pro
+• Zadarmo: až 4 kategórie a až 100 návrhov AI naraz čakajúcich na kontrolu. Ďalšie pribúdajú, ako ich kontrolujete. Medzi fotkami sa zobrazujú reklamy.
+• Pro: neobmedzený počet kategórií, celá knižnica roztriedená naraz, triedenie na pozadí počas nabíjania iPhonu a žiadne reklamy. Vyberte si mesačné predplatné, ročné so 7-dňovou skúšobnou verziou zadarmo alebo jednorazový doživotný nákup.
+
+Predplatné sa automaticky obnovuje, ak ho nezrušíte aspoň 24 hodín pred koncom aktuálneho obdobia. Platba bude stiahnutá z vášho Apple účtu. Predplatné môžete kedykoľvek spravovať alebo zrušiť v nastaveniach účtu App Store.
+Podmienky používania: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Zásady ochrany osobných údajov: https://goyo-drive.github.io/albumate/privacy/
+
+Vytvorené v rámci skupiny No-More-Slops komunity Pseudo Lab.

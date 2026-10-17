@@ -1,0 +1,25 @@
+Albumate îți sortează biblioteca de poze în categoriile pe care le alegi, după ce sortezi tu doar câteva poze.
+
+Cum funcționează
+• Glisează prin poze una câte una și atinge o categorie: Mâncare, Animale de companie, Călătorii, Documente sau orice categorie creezi.
+• Când fiecare categorie are câteva exemple, AI-ul de pe iPhone învață cum arată fiecare categorie și sortează restul bibliotecii.
+• Verifică alegerile AI-ului glisând. Glisează în sus dacă e corect sau atinge altă categorie ca să corectezi. Fiecare verificare îl face mai precis.
+
+Fotografiază direct într-o categorie
+Alege o categorie în fila Cameră și fotografiază cu camera integrată. Pozele se salvează în bibliotecă deja sortate.
+
+Rămâne pe dispozitivul tău
+Albumate rulează modelul EmbeddingGemma 2 de la Google pe iPhone-ul tău. Pozele tale nu sunt încărcate niciodată. Modelul (circa 388 MB) se descarcă o singură dată.
+
+Funcționează cu aplicația Poze
+Fiecare categorie primește un album corespunzător în aplicația Poze. Pozele originale nu sunt niciodată mutate sau șterse.
+
+Gratuit și Pro
+• Gratuit: până la 4 categorii și până la 100 de alegeri ale AI-ului care așteaptă verificarea în același timp. Apar altele pe măsură ce le verifici. Între poze apar reclame.
+• Pro: categorii nelimitate, toată biblioteca sortată dintr-odată, sortare în fundal cât timp iPhone-ul se încarcă și fără reclame. Alege abonament lunar, anual cu 7 zile de probă gratuită sau o achiziție unică pe viață.
+
+Abonamentele se reînnoiesc automat dacă nu sunt anulate cu cel puțin 24 de ore înainte de sfârșitul perioadei curente. Plata se încasează din contul tău Apple. Le poți gestiona sau anula oricând din configurările contului App Store.
+Termeni de utilizare: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politica de confidențialitate: https://goyo-drive.github.io/albumate/privacy/
+
+Realizat în cadrul grupului No-More-Slops din Pseudo Lab.

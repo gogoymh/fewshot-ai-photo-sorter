@@ -1,0 +1,25 @@
+Albumate sorterer bildebiblioteket ditt i kategoriene du velger, etter at du selv har sortert bare noen få bilder.
+
+Slik fungerer det
+• Sveip gjennom bildene dine ett om gangen, og trykk på en kategori: Mat, Kjæledyr, Reiser, Dokumenter eller en hvilken som helst kategori du lager selv.
+• Når hver kategori har noen få eksempler, lærer KI-en på iPhonen hvordan hver kategori ser ut, og sorterer resten av biblioteket ditt.
+• Gå gjennom KI-ens forslag ved å sveipe. Sveip opp hvis det stemmer, eller trykk på en annen kategori for å rette det. Hver gjennomgang gjør den mer nøyaktig.
+
+Ta bilder rett inn i en kategori
+Velg en kategori i Kamera-fanen, og ta bilder med det innebygde kameraet. Bildene lagres i biblioteket ditt, allerede sortert.
+
+Blir på enheten din
+Albumate kjører Googles modell EmbeddingGemma 2 på iPhonen din. Bildene dine lastes aldri opp. Modellen (ca. 388 MB) lastes ned én gang.
+
+Fungerer med Bilder-appen
+Hver kategori får et tilsvarende album i Bilder-appen. Originalbildene dine blir aldri flyttet eller slettet.
+
+Gratis og Pro
+• Gratis: opptil 4 kategorier og opptil 100 KI-forslag om gangen som venter på gjennomgang. Flere kommer etter hvert som du går gjennom dem. Det vises reklame mellom bildene.
+• Pro: ubegrensede kategorier, hele biblioteket sortert på én gang, sortering i bakgrunnen mens iPhonen lader, og ingen reklame. Velg månedlig, årlig med 7 dagers gratis prøveperiode eller et engangskjøp for livstid.
+
+Abonnementer fornyes automatisk med mindre de sies opp minst 24 timer før gjeldende periode utløper. Betalingen belastes Apple-kontoen din. Du kan når som helst administrere eller si opp abonnementer i kontoinnstillingene for App Store.
+Bruksvilkår: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Personvernerklæring: https://goyo-drive.github.io/albumate/privacy/
+
+Laget som en del av gruppen No-More-Slops i Pseudo Lab.

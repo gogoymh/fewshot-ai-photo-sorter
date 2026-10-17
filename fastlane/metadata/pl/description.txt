@@ -1,0 +1,25 @@
+Albumate sortuje Twoją bibliotekę zdjęć według wybranych przez Ciebie kategorii. Wystarczy samodzielnie posortować kilka zdjęć.
+
+Jak to działa
+• Przeglądaj zdjęcia jedno po drugim i stuknij kategorię: Jedzenie, Zwierzaki, Podróże, Dokumenty lub dowolną kategorię, którą utworzysz.
+• Gdy każda kategoria ma kilka przykładów, AI na Twoim iPhonie uczy się, jak wygląda każda z nich, i sortuje resztę biblioteki.
+• Sprawdzaj propozycje AI przesunięciem palca. Przesuń w górę, jeśli są trafne, albo stuknij inną kategorię, aby je poprawić. Każde sprawdzenie zwiększa dokładność.
+
+Rób zdjęcia od razu do kategorii
+Wybierz kategorię na karcie Aparat i rób zdjęcia wbudowanym aparatem. Zdjęcia zapisują się w bibliotece już posortowane.
+
+Zostaje na Twoim urządzeniu
+Albumate uruchamia model EmbeddingGemma 2 od Google na Twoim iPhonie. Twoje zdjęcia nigdy nie są wysyłane. Model (ok. 388 MB) pobiera się tylko raz.
+
+Działa z aplikacją Zdjęcia
+Każda kategoria ma odpowiadający jej album w aplikacji Zdjęcia. Twoje oryginalne zdjęcia nigdy nie są przenoszone ani usuwane.
+
+Wersja bezpłatna i Pro
+• Bezpłatnie: do 4 kategorii i do 100 propozycji AI naraz czekających na sprawdzenie. Kolejne pojawiają się w miarę ich sprawdzania. Między zdjęciami wyświetlane są reklamy.
+• Pro: nieograniczona liczba kategorii, cała biblioteka posortowana od razu, sortowanie w tle podczas ładowania iPhone’a i brak reklam. Wybierz plan miesięczny, roczny z 7-dniowym bezpłatnym okresem próbnym lub jednorazowy zakup dożywotni.
+
+Subskrypcje odnawiają się automatycznie, jeśli nie zostaną anulowane co najmniej 24 godziny przed końcem bieżącego okresu. Płatność jest pobierana z Twojego Konta Apple. Subskrypcjami możesz zarządzać lub anulować je w dowolnej chwili w ustawieniach konta App Store.
+Warunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Polityka prywatności: https://goyo-drive.github.io/albumate/privacy/
+
+Powstało w ramach grupy No-More-Slops w Pseudo Lab.

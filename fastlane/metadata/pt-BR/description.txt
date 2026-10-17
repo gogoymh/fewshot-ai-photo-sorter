@@ -1,0 +1,25 @@
+O Albumate classifica sua fototeca nas categorias que você escolher. Basta classificar algumas fotos você mesmo.
+
+Como funciona
+• Passe pelas fotos uma de cada vez e toque em uma categoria: Comida, Animais, Viagens, Documentos ou qualquer categoria que você criar.
+• Quando cada categoria tiver algumas amostras, a IA do seu iPhone aprende como cada uma é e classifica o resto da sua fototeca.
+• Revise as escolhas da IA deslizando. Deslize para cima se estiver certo ou toque em outra categoria para corrigir. Cada revisão deixa a IA mais precisa.
+
+Fotografe direto em uma categoria
+Escolha uma categoria na aba Câmera e fotografe com a câmera integrada. Suas fotos são salvas na fototeca já classificadas.
+
+Fica no seu dispositivo
+O Albumate executa o modelo EmbeddingGemma 2 do Google no seu iPhone. Suas fotos nunca são enviadas para lugar nenhum. O modelo (cerca de 388 MB) é baixado uma única vez.
+
+Funciona com o app Fotos
+Cada categoria ganha um álbum correspondente no app Fotos. Suas fotos originais nunca são movidas nem apagadas.
+
+Grátis e Pro
+• Grátis: até 4 categorias e até 100 escolhas da IA aguardando revisão por vez. Chegam mais conforme você revisa. Anúncios aparecem entre as fotos.
+• Pro: categorias ilimitadas, toda a fototeca classificada de uma vez, classificação em segundo plano enquanto o iPhone carrega e sem anúncios. Escolha mensal, anual com 7 dias de teste grátis ou uma compra única vitalícia.
+
+As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período atual. O pagamento é cobrado na sua Conta Apple. Você pode gerenciar ou cancelar a qualquer momento nos ajustes da sua conta da App Store.
+Termos de Uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de Privacidade: https://goyo-drive.github.io/albumate/privacy/
+
+Feito como parte do grupo No-More-Slops do Pseudo Lab.
