@@ -116,6 +116,17 @@ final class DeckModel {
         fill()
     }
 
+    /// 갤러리에서 분류·건너뜀을 취소한 사진이 덱에 다시 나오도록, 이미 본 목록에서 아직 처리되지 않은 사진을 뺀다.
+    func returnUnhandledToDeck() {
+        guard mode == .labeling, !seen.isEmpty else { return }
+        let showing = Set(cards.compactMap { $0.asset?.localIdentifier })
+        let records = labels.records(for: Array(seen.subtracting(showing)))
+        seen = seen.filter { showing.contains($0) || records[$0]?.isHandledForLabeling == true }
+        cursor = 0
+        isExhausted = false
+        fill()
+    }
+
     /// 자동 분류 예측이 갱신됐을 때 (검수 덱)
     func predictionsChanged() {
         guard mode == .review else { return }

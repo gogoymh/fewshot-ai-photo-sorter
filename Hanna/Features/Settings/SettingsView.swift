@@ -10,6 +10,7 @@ struct SettingsView: View {
     @Environment(LabelStore.self) private var labels
     @Environment(AdManager.self) private var ads
     @Environment(PhotoLibrary.self) private var library
+    @Environment(TutorialCenter.self) private var tutorial
     @Query private var classes: [PhotoClass]
 
     @State private var showPaywall = false
@@ -23,6 +24,18 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 proSection
+
+                Section {
+                    Button {
+                        tutorial.start()
+                    } label: {
+                        Label("Show Tutorial", systemImage: "questionmark.circle")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .tutorialTarget(.tutorialRow)
+                    .accessibilityIdentifier("settings.tutorial")
+                }
 
                 Section {
                     NavigationLink {
@@ -58,9 +71,6 @@ struct SettingsView: View {
                             }
                         }
                         .disabled(!engine.isRunning && !engine.canRun)
-                        if !purchases.isPro {
-                            LabeledContent("Free auto-sorts left today", value: settings.remainingFreeAutoClassifications().formatted())
-                        }
                         Button("Delete Model", role: .destructive) { confirmDeleteModel = true }
                     }
                 } header: {
@@ -83,7 +93,13 @@ struct SettingsView: View {
 
                 Section("Statistics") {
                     LabeledContent("Sorted photos", value: labeledTotal.formatted())
-                    LabeledContent("Waiting for review", value: engine.pendingReviewCount.formatted())
+                    // 무료 플랜은 검토 대기 한도를 함께 보여 준다.
+                    LabeledContent(
+                        "Waiting for review",
+                        value: purchases.isPro
+                            ? engine.pendingReviewCount.formatted()
+                            : "\(engine.pendingReviewCount.formatted()) / \(AppConfig.Free.maxPendingReview.formatted())"
+                    )
                     if let accuracy = stats?.accuracy {
                         LabeledContent("Recent review accuracy", value: accuracy.formatted(.percent.precision(.fractionLength(0))))
                     }
@@ -100,8 +116,20 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Link(destination: AppConfig.Links.support) {
+                        Label("Help & Support", systemImage: "questionmark.bubble")
+                    }
+                    Link(destination: AppConfig.Links.privacyPolicy) {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
+                    Link(destination: AppConfig.Links.termsOfUse) {
+                        Label("Terms of Use", systemImage: "doc.text")
+                    }
                     LabeledContent("Version", value: Bundle.main.appVersion)
                     LabeledContent("Embedding model", value: "EmbeddingGemma 2 · Apache 2.0")
+                } footer: {
+                    // 가짜연구소 No-More-Slops 활동 결과물 표시 (Acknowledgement)
+                    Text("This app was made as part of the Pseudo Lab No-More-Slops group.")
                 }
             }
             .navigationTitle("Settings")

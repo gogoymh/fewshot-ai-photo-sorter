@@ -33,10 +33,12 @@ struct RootView: View {
 
 struct MainTabView: View {
     @Environment(ClassificationEngine.self) private var engine
+    @Environment(AppSettings.self) private var settings
     @State private var tab = Tab.labeling
+    @State private var tutorial = TutorialCenter()
 
     enum Tab: Hashable {
-        case labeling, review, gallery, settings
+        case labeling, review, camera, gallery, settings
     }
 
     var body: some View {
@@ -48,6 +50,9 @@ struct MainTabView: View {
                 .tabItem { Label("Review", systemImage: "checkmark.seal.fill") }
                 .badge(engine.pendingReviewCount)
                 .tag(Tab.review)
+            CameraTabView()
+                .tabItem { Label("Camera", systemImage: "camera.fill") }
+                .tag(Tab.camera)
             GalleryView()
                 .tabItem { Label("Gallery", systemImage: "photo.on.rectangle") }
                 .tag(Tab.gallery)
@@ -55,10 +60,35 @@ struct MainTabView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
                 .tag(Tab.settings)
         }
+        .environment(tutorial)
+        .overlay {
+            if tutorial.isRunning {
+                TutorialOverlay(onFinish: finishTutorial)
+                    .environment(tutorial)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: tutorial.isRunning)
         .onChange(of: tab) { _, newTab in
             if newTab == .review, engine.pendingReviewCount < 10 {
                 engine.start()
             }
         }
+        // 단계마다 설명할 화면이 있는 탭으로 넘어간다.
+        .onChange(of: tutorial.index) { _, _ in
+            if let step = tutorial.step { tab = step.tab }
+        }
+        .task {
+            // 처음(또는 안내가 바뀐 뒤 처음) 한 번은 화면이 자리 잡은 뒤 자동으로 안내한다.
+            guard settings.seenTutorialVersion < TutorialCenter.version else { return }
+            try? await Task.sleep(for: .seconds(0.6))
+            tutorial.start()
+        }
+    }
+
+    private func finishTutorial() {
+        settings.seenTutorialVersion = TutorialCenter.version
+        tutorial.stop()
+        tab = .labeling
     }
 }

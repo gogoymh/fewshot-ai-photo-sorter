@@ -30,10 +30,11 @@ final class AppSettings {
         didSet { defaults.set(hasIntroducedAds, forKey: Keys.adsIntroduced) }
     }
 
-    /// 무료 사용자의 오늘 자동 분류 사용량
-    private(set) var autoClassifiedToday: Int
-
-    @ObservationIgnored private var autoClassifiedDay: String
+    /// 끝까지 봤거나 건너뛴 튜토리얼의 버전. `TutorialCenter.version`보다 낮으면 자동으로 띄운다.
+    /// (튜토리얼이 바뀌면 이미 본 사용자에게도 한 번 더 보여 준다)
+    var seenTutorialVersion: Int {
+        didSet { defaults.set(seenTutorialVersion, forKey: Keys.tutorialVersion) }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -43,34 +44,10 @@ final class AppSettings {
         strictness = defaults.string(forKey: Keys.strictness).flatMap(Strictness.init(rawValue:)) ?? .normal
         albumSyncEnabled = defaults.object(forKey: Keys.albumSync) as? Bool ?? true
         hasIntroducedAds = defaults.bool(forKey: Keys.adsIntroduced)
-        autoClassifiedDay = defaults.string(forKey: Keys.usageDay) ?? ""
-        autoClassifiedToday = defaults.integer(forKey: Keys.usageCount)
-        rollOverUsageIfNeeded()
-    }
-
-    func recordAutoClassified(_ count: Int) {
-        rollOverUsageIfNeeded()
-        autoClassifiedToday += count
-        defaults.set(autoClassifiedToday, forKey: Keys.usageCount)
-    }
-
-    func remainingFreeAutoClassifications() -> Int {
-        rollOverUsageIfNeeded()
-        return max(0, AppConfig.Free.dailyAutoClassifyLimit - autoClassifiedToday)
-    }
-
-    private func rollOverUsageIfNeeded() {
-        let today = Self.dayKey(.now)
-        guard autoClassifiedDay != today else { return }
-        autoClassifiedDay = today
-        autoClassifiedToday = 0
-        defaults.set(today, forKey: Keys.usageDay)
-        defaults.set(0, forKey: Keys.usageCount)
-    }
-
-    private static func dayKey(_ date: Date) -> String {
-        let components = Calendar.current.dateComponents([.year, .month, .day], from: date)
-        return "\(components.year ?? 0)-\(components.month ?? 0)-\(components.day ?? 0)"
+        seenTutorialVersion = defaults.integer(forKey: Keys.tutorialVersion)
+        // 예전 버전의 하루 자동 분류 사용량 기록은 더 이상 쓰지 않는다.
+        defaults.removeObject(forKey: "autoClassifiedDay")
+        defaults.removeObject(forKey: "autoClassifiedCount")
     }
 
     private enum Keys {
@@ -79,7 +56,6 @@ final class AppSettings {
         static let strictness = "strictness"
         static let albumSync = "albumSyncEnabled"
         static let adsIntroduced = "hasIntroducedAds"
-        static let usageDay = "autoClassifiedDay"
-        static let usageCount = "autoClassifiedCount"
+        static let tutorialVersion = "seenTutorialVersion"
     }
 }

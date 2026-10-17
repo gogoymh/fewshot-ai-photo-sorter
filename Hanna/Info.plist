@@ -12,6 +12,10 @@
 	<string>$(GAD_NATIVE_AD_UNIT_ID)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Used to take photos that go straight into the class you pick.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Used to record sound when you shoot videos into a class.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Used to add your sorted photos to an album for each class.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

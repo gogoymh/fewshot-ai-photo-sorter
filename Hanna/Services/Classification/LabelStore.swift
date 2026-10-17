@@ -150,6 +150,41 @@ final class LabelStore {
         save()
         Task { await albumSync.move(assetID: assetID, from: oldClass, to: nil) }
         engine.noteLabelsReset()
+        engine.noteReturnedToSort()
+    }
+
+    // MARK: - 여러 장 한 번에 (갤러리 선택)
+
+    /// 고른 사진을 모두 이 클래스로 분류한다. 건너뛴 사진·AI 예측·다른 클래스 사진 모두 덮어쓴다.
+    func setLabel(assets: [PHAsset], classID: UUID) {
+        guard !assets.isEmpty else { return }
+        let existing = records(for: assets.map(\.localIdentifier))
+        var moves: [(assetID: String, from: PhotoClass?)] = []
+        for asset in assets {
+            let record = existing[asset.localIdentifier] ?? insertRecord(for: asset)
+            moves.append((asset.localIdentifier, photoClass(id: record.labelClassID)))
+            record.applyLabel(classID, source: .manual)
+        }
+        save()
+        let newClass = photoClass(id: classID)
+        Task { await albumSync.moveAll(moves, to: newClass) }
+        engine.noteLabelsChanged(assetIDs: assets.map(\.localIdentifier))
+    }
+
+    /// 고른 사진의 분류와 건너뜀을 모두 지워 분류 탭에 다시 나오게 한다.
+    func clearLabels(assetIDs: [String]) {
+        let records = records(for: assetIDs)
+        guard !records.isEmpty else { return }
+        var moves: [(assetID: String, from: PhotoClass?)] = []
+        for (assetID, record) in records {
+            moves.append((assetID, photoClass(id: record.labelClassID)))
+            record.clearLabel()
+            record.isSkipped = false
+        }
+        save()
+        Task { await albumSync.moveAll(moves, to: nil) }
+        engine.noteLabelsReset()
+        engine.noteReturnedToSort()
     }
 
     func restore(_ snapshot: AssetRecordSnapshot) {

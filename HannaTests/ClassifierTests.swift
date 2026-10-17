@@ -121,14 +121,17 @@ struct UtilityTests {
         #expect(PhotoLibrary.frameTimes(duration: 0, maxFrames: 4) == [0])
     }
 
-    @Test func freeUsageResetsAndCounts() {
+    @Test func settingsDefaultsAndFreePendingLimit() {
         let defaults = UserDefaults(suiteName: "test-\(UUID().uuidString)")!
+        // 예전 버전의 하루 사용량 기록은 읽을 때 지운다.
+        defaults.set(42, forKey: "autoClassifiedCount")
         let settings = AppSettings(defaults: defaults)
-        #expect(settings.remainingFreeAutoClassifications() == AppConfig.Free.dailyAutoClassifyLimit)
-        settings.recordAutoClassified(30)
-        #expect(settings.remainingFreeAutoClassifications() == AppConfig.Free.dailyAutoClassifyLimit - 30)
+        #expect(defaults.object(forKey: "autoClassifiedCount") == nil)
         #expect(settings.minSamplesPerClass == AppConfig.Classification.defaultMinSamplesPerClass)
         #expect(settings.albumSyncEnabled)
+        #expect(settings.seenTutorialVersion < TutorialCenter.version)
+        #expect(AppConfig.Free.pendingRefillBatch > 0)
+        #expect(AppConfig.Free.pendingRefillBatch < AppConfig.Free.maxPendingReview)
     }
 
     @Test func strictnessThresholdsAreOrdered() {

@@ -21,7 +21,8 @@ final class ClassificationEngine {
 
     enum StopReason: Equatable {
         case finished
-        case dailyLimitReached
+        /// 무료 플랜: 검토 대기가 한도만큼 찼다. 검토해서 줄어들면 다시 채운다.
+        case pendingLimitReached
         case cancelled
         case failed(String)
     }
@@ -34,6 +35,8 @@ final class ClassificationEngine {
     private(set) var predictionsVersion = 0
     /// 라벨이 바뀔 때마다 올라간다. 활성화 상태 표시용.
     private(set) var labelsVersion = 0
+    /// 갤러리에서 분류·건너뜀을 취소해 분류 탭으로 되돌린 사진이 생길 때마다 올라간다.
+    private(set) var returnedToSortVersion = 0
 
     @ObservationIgnored private let context: ModelContext
     @ObservationIgnored private let library: PhotoLibrary
@@ -98,23 +101,18 @@ final class ClassificationEngine {
 
     // MARK: - 실행
 
-    /// 자동 분류를 시작한다. 무료 사용자는 하루 한도까지만 처리한다.
+    /// 자동 분류를 시작한다.
+    /// 무료 사용자는 검토 대기가 `AppConfig.Free.maxPendingReview`장이 될 때까지만 분류하고 멈춘다.
     func start() {
         guard runTask == nil, canRun else { return }
-        let limit: Int
-        if purchases.isPro {
-            limit = .max
-        } else {
-            let remaining = settings.remainingFreeAutoClassifications()
-            guard remaining > 0 else {
-                lastStopReason = .dailyLimitReached
-                return
-            }
-            limit = min(remaining, AppConfig.Classification.foregroundBatchSize)
+        let room = purchases.isPro ? Int.max : AppConfig.Free.maxPendingReview - pendingReviewCount
+        guard room > 0 else {
+            lastStopReason = .pendingLimitReached
+            return
         }
         runTask = Task { [weak self] in
             guard let self else { return }
-            let reason = await self.run(limit: limit)
+            let reason = await self.run(pendingRoom: room)
             self.finish(reason)
         }
     }
@@ -128,7 +126,7 @@ final class ClassificationEngine {
         guard runTask == nil, canRun, purchases.isPro else { return }
         let task = Task { [weak self] in
             guard let self else { return }
-            let reason = await self.run(limit: .max)
+            let reason = await self.run(pendingRoom: .max)
             self.finish(reason)
         }
         runTask = task
@@ -146,7 +144,8 @@ final class ClassificationEngine {
         updatePendingCount()
     }
 
-    private func run(limit: Int) async -> StopReason {
+    /// - Parameter pendingRoom: 이번에 새로 검토 대기에 올릴 수 있는 장수 (Pro는 무제한)
+    private func run(pendingRoom: Int) async -> StopReason {
         phase = .preparing
 
         // 1. 학습 샘플 임베딩
@@ -182,18 +181,27 @@ final class ClassificationEngine {
                 return
             }
             candidates.append(asset)
-            if candidates.count >= limit { stop.pointee = true }
         }
 
         var processed = 0
+        /// 이번 실행에서 새로 검토 대기에 올린 장수
+        var added = 0
         var reason: StopReason = .finished
         let threshold = settings.strictness.threshold
+        let isLimited = pendingRoom != .max
         for asset in candidates {
             if Task.isCancelled {
                 reason = .cancelled
                 break
             }
-            phase = .classifying(done: processed, total: candidates.count)
+            if isLimited, added >= pendingRoom {
+                reason = .pendingLimitReached
+                break
+            }
+            // 무료는 검토 대기 한도까지 얼마나 찼는지, Pro는 전체 중 몇 장을 처리했는지 보여 준다.
+            phase = isLimited
+                ? .classifying(done: added, total: pendingRoom)
+                : .classifying(done: processed, total: candidates.count)
 
             let record = byID[asset.localIdentifier] ?? insertRecord(for: asset)
             // 사용자가 그 사이 직접 분류했을 수 있다.
@@ -209,6 +217,7 @@ final class ClassificationEngine {
                     record.predictedClassID = prediction.classID
                     record.predictionConfidence = prediction.confidence
                     record.predictedAt = .now
+                    added += 1
                 }
             } catch {
                 record.embeddingFailed = true
@@ -223,12 +232,6 @@ final class ClassificationEngine {
             }
         }
 
-        if !purchases.isPro {
-            settings.recordAutoClassified(processed)
-            if reason == .finished, settings.remainingFreeAutoClassifications() == 0, candidates.count >= limit {
-                reason = .dailyLimitReached
-            }
-        }
         save()
         predictionsVersion += 1
         return reason
@@ -238,13 +241,31 @@ final class ClassificationEngine {
 
     /// 사용자가 라벨을 붙이거나 고쳤을 때 부른다. 새 샘플의 임베딩을 계산하고 주기적으로 예측을 갱신한다.
     func noteLabelChanged(assetID: String) {
+        noteLabelsChanged(assetIDs: [assetID])
+    }
+
+    /// 여러 장의 라벨이 한 번에 바뀌었을 때 (갤러리 여러 장 선택)
+    func noteLabelsChanged(assetIDs: [String]) {
+        guard !assetIDs.isEmpty else { return }
         labelsVersion += 1
-        labelsSinceRefresh += 1
+        labelsSinceRefresh += assetIDs.count
         updatePendingCount()
+        refillPendingIfNeeded()
 
         guard modelStore.isReady else { return }
-        pendingSampleIDs.append(assetID)
+        pendingSampleIDs.append(contentsOf: assetIDs)
         processSampleQueue()
+    }
+
+    func noteReturnedToSort() {
+        returnedToSortVersion += 1
+    }
+
+    /// 무료 플랜: 검토 대기가 한도에서 몇 장 빠지면 다시 채운다. (한 장마다 돌리면 매번 준비 비용이 들어 묶어서 채운다)
+    private func refillPendingIfNeeded() {
+        guard !purchases.isPro, lastStopReason == .pendingLimitReached,
+              pendingReviewCount <= AppConfig.Free.maxPendingReview - AppConfig.Free.pendingRefillBatch else { return }
+        start()
     }
 
     func noteLabelsReset() {

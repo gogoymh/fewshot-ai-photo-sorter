@@ -44,6 +44,43 @@ final class AlbumSync {
     }
 
     /// 이미 분류된 사진들을 한꺼번에 앨범에 넣는다. (동기화를 켰을 때)
+    /// 여러 장을 한 번의 사진 앱 변경으로 옮긴다 (갤러리 여러 장 선택). 원래 클래스는 제각각일 수 있다.
+    /// - Parameter newClass: nil이면 원래 앨범에서 빼기만 한다.
+    func moveAll(_ items: [(assetID: String, from: PhotoClass?)], to newClass: PhotoClass?) async {
+        let moving = items.filter { $0.from?.id != newClass?.id }
+        guard isEnabled, !moving.isEmpty else { return }
+        do {
+            var target: PHAssetCollection?
+            if let newClass {
+                target = try await ensureAlbum(for: newClass)
+            }
+            var byID: [String: PHAsset] = [:]
+            PHAsset.fetchAssets(withLocalIdentifiers: moving.map(\.assetID), options: nil).enumerateObjects { asset, _, _ in
+                byID[asset.localIdentifier] = asset
+            }
+            // 원래 앨범별로 묶어서 뺀다.
+            var removals: [(album: PHAssetCollection, assets: [PHAsset])] = []
+            let grouped = Dictionary(grouping: moving.filter { $0.from != nil }, by: { $0.from!.id })
+            for entries in grouped.values {
+                guard let photoClass = entries.first?.from, let album = album(for: photoClass) else { continue }
+                removals.append((album, entries.compactMap { byID[$0.assetID] }))
+            }
+            let additions = moving.compactMap { byID[$0.assetID] }
+            let finalTarget = target
+            guard finalTarget != nil || !removals.isEmpty else { return }
+            try await PHPhotoLibrary.shared().performChanges { @Sendable in
+                for removal in removals {
+                    PHAssetCollectionChangeRequest(for: removal.album)?.removeAssets(removal.assets as NSArray)
+                }
+                if let finalTarget {
+                    PHAssetCollectionChangeRequest(for: finalTarget)?.addAssets(additions as NSArray)
+                }
+            }
+        } catch {
+            logger.error("앨범 일괄 반영 실패: \(error.localizedDescription)")
+        }
+    }
+
     func syncAll(labels: [(assetID: String, photoClass: PhotoClass)]) async {
         guard isEnabled else { return }
         let grouped = Dictionary(grouping: labels, by: { $0.photoClass.id })

@@ -5,9 +5,11 @@ import XCTest
 /// 언어와 상관없이 돌도록 접근성 식별자와 탭 순서로만 조작한다.
 /// 환경 변수 (xcodebuild에서는 TEST_RUNNER_ 접두어를 붙여 넘긴다):
 /// - HANNA_UI_LANG: 앱 언어 (기본 en)
-/// - HANNA_UI_LABEL=1: 분류 덱에서 카드 9장을 풍경/스크린샷/문서 순서로 분류한다
-///   (보관함에 이 순서로 사진을 넣어 둔 경우에만 의미가 있다)
+/// - HANNA_UI_CLASSES: 온보딩에서 고를 추천 클래스 번호, 쉼표로 구분 (기본 "3,6,7" = 풍경, 스크린샷, 문서)
+/// - HANNA_UI_LABEL=1: 분류 덱에서 카드 9장을 고른 클래스 순서대로 돌아가며 분류한다
+///   (보관함에 최신 사진부터 이 순서로 사진을 넣어 둔 경우에만 의미가 있다. scripts/screenshots.sh 참고)
 /// - HANNA_SCREENSHOT_DIR: 스크린샷 PNG를 저장할 폴더
+/// - HANNA_UI_NO_ADS=1: 광고와 광고 동의 창을 띄우지 않는다 (스토어 스크린샷용, 개발 빌드에서만 동작)
 final class WalkthroughUITests: XCTestCase {
     private let environment = ProcessInfo.processInfo.environment
     private var app: XCUIApplication!
@@ -15,6 +17,9 @@ final class WalkthroughUITests: XCTestCase {
     private var consentHandled = false
 
     private var language: String { environment["HANNA_UI_LANG"] ?? "en" }
+    private var classIndices: [Int] {
+        (environment["HANNA_UI_CLASSES"] ?? "3,6,7").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+    }
 
     override func setUp() {
         continueAfterFailure = true
@@ -23,7 +28,12 @@ final class WalkthroughUITests: XCTestCase {
             "-AppleLanguages", "(\(language))",
             "-AppleLocale", language.replacingOccurrences(of: "-", with: "_"),
             "-minSamplesPerClass", "3",
+            // 튜토리얼 오버레이가 화면을 가리지 않게 본 것으로 둔다.
+            "-seenTutorialVersion", "999",
         ]
+        if environment["HANNA_UI_NO_ADS"] == "1" {
+            app.launchArguments.append("-disableAds")
+        }
     }
 
     func testWalkthrough() throws {
@@ -38,13 +48,13 @@ final class WalkthroughUITests: XCTestCase {
             primary.tap()
             dismissSystemAlerts(wait: 3)
             // 권한을 막 허용했다면 '다음' 버튼이 한 번 더 필요할 수 있다.
-            if !app.buttons["suggestion.3"].waitForExistence(timeout: 3), primary.exists {
+            let firstSuggestion = app.buttons["suggestion.\(classIndices[0])"]
+            if !firstSuggestion.waitForExistence(timeout: 3), primary.exists {
                 primary.tap()
             }
 
-            // 추천 클래스 중 풍경(3), 스크린샷(6), 문서(7)
-            XCTAssertTrue(app.buttons["suggestion.3"].waitForExistence(timeout: 5))
-            for index in [3, 6, 7] {
+            XCTAssertTrue(firstSuggestion.waitForExistence(timeout: 5))
+            for index in classIndices {
                 app.buttons["suggestion.\(index)"].tap()
             }
             screenshot("onboarding-classes")
@@ -60,7 +70,7 @@ final class WalkthroughUITests: XCTestCase {
         if environment["HANNA_UI_LABEL"] == "1" {
             for step in 0..<9 {
                 dismissInterruptions()
-                let chip = app.buttons["chip.\(step % 3)"]
+                let chip = app.buttons["chip.\(step % classIndices.count)"]
                 XCTAssertTrue(chip.waitForExistence(timeout: 5))
                 chip.tap()
                 Thread.sleep(forTimeInterval: 0.7)
@@ -99,10 +109,14 @@ final class WalkthroughUITests: XCTestCase {
         }
 
         tab(2)
+        Thread.sleep(forTimeInterval: 1)
+        screenshot("camera")
+
+        tab(3)
         Thread.sleep(forTimeInterval: 1.5)
         screenshot("gallery")
 
-        tab(3)
+        tab(4)
         Thread.sleep(forTimeInterval: 1)
         screenshot("settings")
         let upgrade = app.descendants(matching: .any)["settings.upgrade"]

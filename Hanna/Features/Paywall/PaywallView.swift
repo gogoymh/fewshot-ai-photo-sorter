@@ -13,7 +13,7 @@ struct PaywallView: View {
         [
             ("nosign", String(localized: "No ads"), String(localized: "Swipe through your photos without interruptions.")),
             ("square.grid.3x3.fill", String(localized: "Unlimited classes"), String(localized: "The free plan includes up to \(AppConfig.Free.maxClasses) classes.")),
-            ("sparkles", String(localized: "Unlimited auto-sorting"), String(localized: "The free plan auto-sorts up to \(AppConfig.Free.dailyAutoClassifyLimit) photos a day. Pro sorts everything at once.")),
+            ("sparkles", String(localized: "Unlimited auto-sorting"), String(localized: "The free plan keeps up to \(AppConfig.Free.maxPendingReview) AI picks waiting for review, and adds more as you review them. Pro sorts all your photos at once.")),
             ("bolt.batteryblock.fill", String(localized: "Background sorting while charging"), String(localized: "Your remaining photos get sorted overnight while your phone charges.")),
         ]
     }
@@ -29,6 +29,7 @@ struct PaywallView: View {
                             .font(.headline)
                     } else {
                         productList
+                        legalNotice
                     }
                 }
                 .padding(24)
@@ -165,6 +166,22 @@ struct PaywallView: View {
             .background(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(Theme.ink.opacity(0.4), lineWidth: 1))
     }
 
+    /// 자동 갱신 구독 고지와 이용약관·개인정보처리방침 링크 (App Store 심사 필수)
+    private var legalNotice: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Subscriptions renew automatically unless canceled at least 24 hours before the current period ends. Payment is charged to your Apple Account. You can manage or cancel anytime in your App Store account settings.")
+                .font(.caption2)
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 18) {
+                Link("Terms of Use", destination: AppConfig.Links.termsOfUse)
+                Link("Privacy Policy", destination: AppConfig.Links.privacyPolicy)
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Theme.ink)
+        }
+    }
+
     private var purchaseBar: some View {
         VStack(spacing: 10) {
             Button {
@@ -216,6 +233,6 @@ extension Bundle {
     var displayName: String {
         object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
             ?? object(forInfoDictionaryKey: "CFBundleName") as? String
-            ?? "Hanna"
+            ?? "Albumate"
     }
 }

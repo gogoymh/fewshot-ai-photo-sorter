@@ -25,6 +25,10 @@ final class AdManager: NSObject {
 
     func startIfNeeded(isPro: Bool) async {
         guard !isPro, !isStarted, !isStarting else { return }
+        #if DEBUG
+        // 스토어 스크린샷·UI 테스트: 광고 카드와 동의 창이 화면을 가리지 않게 한다. (개발 빌드에서만)
+        if ProcessInfo.processInfo.arguments.contains("-disableAds") { return }
+        #endif
         isStarting = true
         defer { isStarting = false }
 

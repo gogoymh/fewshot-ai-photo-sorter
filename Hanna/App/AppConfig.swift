@@ -2,7 +2,7 @@ import Foundation
 
 /// 앱 전역 상수. 앱 이름/번들 ID/AdMob ID는 `Config/App.xcconfig`에서 바꾼다.
 nonisolated enum AppConfig {
-    static var bundleID: String { Bundle.main.bundleIdentifier ?? "com.minhyeong.hanna" }
+    static var bundleID: String { Bundle.main.bundleIdentifier ?? "com.minhyeong.albumate" }
 
     static var backgroundTaskID: String { "\(bundleID).classify" }
 
@@ -11,6 +11,16 @@ nonisolated enum AppConfig {
         static var yearly: String { "\(AppConfig.bundleID).pro.yearly" }
         static var lifetime: String { "\(AppConfig.bundleID).pro.lifetime" }
         static var all: [String] { [monthly, yearly, lifetime] }
+    }
+
+    /// 앱 밖 문서. 개인정보처리방침·지원 페이지는 `release/site`를 GitHub Pages로 올린 것이다.
+    enum Links {
+        static let site = URL(string: "https://goyo-drive.github.io/albumate/")!
+        static let privacyPolicy = URL(string: "https://goyo-drive.github.io/albumate/privacy/")!
+        static let support = URL(string: "https://goyo-drive.github.io/albumate/support/")!
+        /// 구독 이용약관은 Apple 표준 EULA를 쓴다.
+        static let termsOfUse = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+        static let contactEmail = "12ymh12@gmail.com"
     }
 
     enum Ads {
@@ -32,7 +42,10 @@ nonisolated enum AppConfig {
     /// 무료 사용자 제한
     enum Free {
         static let maxClasses = 4
-        static let dailyAutoClassifyLimit = 100
+        /// AI가 분류해 검토를 기다리는 사진을 최대 몇 장까지 쌓아 두는지. 검토하면 다시 채운다.
+        static let maxPendingReview = 100
+        /// 검토 대기가 이만큼 줄면 다시 채운다.
+        static let pendingRefillBatch = 10
     }
 
     enum Model {
@@ -53,7 +66,5 @@ nonisolated enum AppConfig {
         static let minSamplesRange = 3...20
         /// 새 라벨이 이만큼 쌓이면 대기 중인 예측을 다시 계산한다.
         static let refreshEveryNewLabels = 5
-        /// 무료 사용자가 한 번 실행할 때 처리하는 최대 장수
-        static let foregroundBatchSize = 40
     }
 }

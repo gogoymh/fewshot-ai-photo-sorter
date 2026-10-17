@@ -37,16 +37,37 @@ struct GalleryView: View {
     @State private var filtered: [PHAsset] = []
     @State private var badges: [String: Badge] = [:]
     @State private var selected: PHAsset?
+    /// 여러 장 선택: 건너뛴 사진 등을 한꺼번에 분류하거나 분류 탭으로 되돌린다.
+    @State private var isSelecting = false
+    @State private var selection: Set<String> = []
+    @State private var confirmReturn = false
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 2), count: 3)
+    /// 한 줄에 보이는 사진 수. 두 손가락으로 벌리면 줄고(크게) 오므리면 는다(작게).
+    @AppStorage("galleryColumns") private var columnCount = 3
+    /// 핀치 중 마지막으로 열 수를 바꾼 시점의 배율
+    @State private var pinchAnchor: CGFloat = 1
+    private static let columnRange = 1...7
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 2), count: columnCount)
+    }
+
+    /// 열 수에 맞춘 썸네일 요청 크기(pt). 크게 볼수록 선명한 이미지를 받는다.
+    private var thumbnailSide: CGFloat {
+        max(110, 420 / CGFloat(columnCount))
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 filterBar
                     .padding(.vertical, 8)
+                    .tutorialTarget(isSheet ? nil : .galleryFilters)
                 grid
+                    .tutorialTarget(isSheet ? nil : .galleryGrid)
             }
+            .simultaneousGesture(pinchToZoom)
+            .sensoryFeedback(.selection, trigger: columnCount)
             .navigationTitle(isSheet ? Text("Sorted photos") : Text("Gallery"))
             // 큰 제목은 맨 위에서 펼쳐질 때 그리드를 다시 배치하게 만들어 화면이 떨릴 수 있다. 다른 탭처럼 작은 제목을 쓴다.
             .navigationBarTitleDisplayMode(.inline)
@@ -56,6 +77,29 @@ struct GalleryView: View {
                         Button("Done") { dismiss() }
                     }
                 }
+                ToolbarItem(placement: isSheet ? .topBarLeading : .topBarTrailing) {
+                    Button(isSelecting ? "Cancel" : "Select") {
+                        withAnimation(.snappy) {
+                            isSelecting.toggle()
+                            selection.removeAll()
+                        }
+                    }
+                    .accessibilityIdentifier("gallery.select")
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if isSelecting { selectionBar }
+            }
+            .onChange(of: filter) { selection.removeAll() }
+            .confirmationDialog(
+                Text("Return \(selection.count) photos to the Sort tab?"),
+                isPresented: $confirmReturn,
+                titleVisibility: .visible
+            ) {
+                Button("Return to Sort") { returnSelectionToSort() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Their sorting is removed and they show up in the Sort tab again.")
             }
             .overlay {
                 if !library.canRead {
@@ -116,6 +160,17 @@ struct GalleryView: View {
             .overlay(shape.strokeBorder(Theme.rule, lineWidth: isSelected ? 0 : 1))
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(filterIdentifier(value))
+    }
+
+    private func filterIdentifier(_ value: Filter) -> String {
+        switch value {
+        case .all: "filter.all"
+        case .sorted: "filter.sorted"
+        case .photoClass(let id): "filter.class.\(classes.firstIndex { $0.id == id } ?? -1)"
+        case .pending: "filter.pending"
+        case .skipped: "filter.skipped"
+        }
     }
 
     private func count(for classID: UUID) -> Int {
@@ -127,6 +182,28 @@ struct GalleryView: View {
     }
 
     // MARK: - 그리드
+
+    /// 사진 앱처럼 벌리면 크게(열 수 감소), 오므리면 작게(열 수 증가). 한 번 핀치하는 동안 여러 단계 바뀔 수 있다.
+    private var pinchToZoom: some Gesture {
+        MagnifyGesture()
+            .onChanged { value in
+                let ratio = value.magnification / pinchAnchor
+                if ratio > 1.3 {
+                    changeColumns(by: -1)
+                    pinchAnchor = value.magnification
+                } else if ratio < 0.77 {
+                    changeColumns(by: 1)
+                    pinchAnchor = value.magnification
+                }
+            }
+            .onEnded { _ in pinchAnchor = 1 }
+    }
+
+    private func changeColumns(by delta: Int) {
+        let next = min(max(columnCount + delta, Self.columnRange.lowerBound), Self.columnRange.upperBound)
+        guard next != columnCount else { return }
+        withAnimation(.snappy(duration: 0.3)) { columnCount = next }
+    }
 
     @ViewBuilder
     private var grid: some View {
@@ -147,12 +224,109 @@ struct GalleryView: View {
     private func cell(_ asset: PHAsset) -> some View {
         let badge = badges[asset.localIdentifier]
         let photoClass = badge.flatMap { badge in classes.first { $0.id == badge.classID } }
+        let isChosen = selection.contains(asset.localIdentifier)
         return Button {
-            selected = asset
+            if isSelecting {
+                if isChosen {
+                    selection.remove(asset.localIdentifier)
+                } else {
+                    selection.insert(asset.localIdentifier)
+                }
+            } else {
+                selected = asset
+            }
         } label: {
-            AssetThumbnail(asset: asset, photoClass: photoClass, isPrediction: badge?.isPrediction ?? false)
+            AssetThumbnail(asset: asset, photoClass: photoClass, isPrediction: badge?.isPrediction ?? false, side: thumbnailSide)
+                .overlay {
+                    if isSelecting, isChosen {
+                        Color.black.opacity(0.28)
+                    }
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    if isSelecting {
+                        Image(systemName: isChosen ? "checkmark.circle.fill" : "circle")
+                            .font(.title3)
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(.white, isChosen ? Color.black : Color.black.opacity(0.25))
+                            .shadow(color: .black.opacity(0.4), radius: 2)
+                            .padding(6)
+                    }
+                }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("gallery.cell")
+        .accessibilityAddTraits(isSelecting && isChosen ? .isSelected : [])
+    }
+
+    // MARK: - 여러 장 선택
+
+    /// 선택한 사진을 한꺼번에 처리하는 아래쪽 막대
+    private var selectionBar: some View {
+        VStack(spacing: 10) {
+            HStack {
+                // 전체 보기는 보관함 전체라 모두 선택을 두지 않는다.
+                if filter != .all {
+                    let allChosen = !filtered.isEmpty && selection.count == filtered.count
+                    Button(allChosen ? "Deselect All" : "Select All") {
+                        selection = allChosen ? [] : Set(filtered.map(\.localIdentifier))
+                    }
+                    .accessibilityIdentifier("gallery.selectAll")
+                }
+                Spacer()
+                Text("\(selection.count) selected")
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.muted)
+            }
+            .font(.subheadline.weight(.semibold))
+            HStack(spacing: 10) {
+                Menu {
+                    ForEach(classes) { photoClass in
+                        Button {
+                            sortSelection(into: photoClass)
+                        } label: {
+                            if let symbol = PhotoClass.symbolName(for: photoClass.emoji) {
+                                Label(photoClass.name, systemImage: symbol)
+                            } else {
+                                Text(verbatim: "\(photoClass.emoji) \(photoClass.name)")
+                            }
+                        }
+                    }
+                } label: {
+                    Label("Sort into", systemImage: "arrow.down.to.line")
+                }
+                .buttonStyle(.ink)
+                .accessibilityIdentifier("gallery.sortInto")
+                Button {
+                    confirmReturn = true
+                } label: {
+                    Label("Return to Sort", systemImage: "arrow.uturn.backward")
+                }
+                .buttonStyle(.rule)
+                .accessibilityIdentifier("gallery.returnToSort")
+            }
+            .disabled(selection.isEmpty)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(.bar)
+    }
+
+    private func sortSelection(into photoClass: PhotoClass) {
+        let assets = library.assets(ids: Array(selection))
+        labels.setLabel(assets: Array(assets.values), classID: photoClass.id)
+        finishSelecting()
+    }
+
+    private func returnSelectionToSort() {
+        labels.clearLabels(assetIDs: Array(selection))
+        finishSelecting()
+    }
+
+    private func finishSelecting() {
+        withAnimation(.snappy) {
+            selection.removeAll()
+            isSelecting = false
+        }
     }
 
     private var emptyMessage: LocalizedStringKey {

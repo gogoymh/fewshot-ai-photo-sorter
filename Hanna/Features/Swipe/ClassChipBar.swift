@@ -10,12 +10,15 @@ struct ClassChipBar: View {
     var isDisabled = false
     let onSelect: (PhotoClass) -> Void
     var onAdd: (() -> Void)?
+    /// 분류 덱에서만 true: 튜토리얼이 첫 칩을 누르는 모습을 보여 줄 수 있게 위치를 알린다.
+    var marksTutorialTarget = false
 
     var body: some View {
         FlowLayout(spacing: 8, lineSpacing: 8) {
             ForEach(Array(classes.enumerated()), id: \.element.id) { index, photoClass in
                 chip(for: photoClass)
                     .accessibilityIdentifier("chip.\(index)")
+                    .tutorialTarget(marksTutorialTarget && index == 0 ? .firstChip : nil)
             }
             if let onAdd {
                 Button(action: onAdd) {

@@ -37,7 +37,9 @@ struct SwipeDeckView: View {
         NavigationStack {
             VStack(spacing: 14) {
                 statusHeader
+                    .tutorialTarget(mode == .labeling ? .status : nil)
                 cardArea
+                    .tutorialTarget(mode == .labeling ? .card : .reviewDeck)
                 controls
             }
             .padding(.horizontal, 16)
@@ -60,6 +62,7 @@ struct SwipeDeckView: View {
             if deck?.isExhausted == true { deck?.fill() }
         }
         .onChange(of: engine.labelsVersion) { refreshStats() }
+        .onChange(of: engine.returnedToSortVersion) { deck?.returnUnhandledToDeck() }
         .onChange(of: deck?.sessionCount) { _, count in
             // 첫 실행에서는 몇 장 분류해 본 뒤에 광고 동의/추적 허용을 묻는다. (광고는 12장마다)
             if let count, count >= 3, !settings.hasIntroducedAds {
@@ -97,7 +100,7 @@ struct SwipeDeckView: View {
             }
         case .review:
             if activation.isReady, modelStore.isReady {
-                EngineStatusBanner(stats: reviewStats)
+                EngineStatusBanner(stats: reviewStats, showsFreeLimit: true)
             }
         }
     }
@@ -241,8 +244,10 @@ struct SwipeDeckView: View {
                         sampleProgress: sampleProgress,
                         isDisabled: isAnimating,
                         onSelect: { select($0, card: top) },
-                        onAdd: addClass
+                        onAdd: addClass,
+                        marksTutorialTarget: mode == .labeling
                     )
+                    .tutorialTarget(mode == .labeling ? .chips : nil)
                 }
             }
         }
@@ -303,7 +308,7 @@ struct SwipeDeckView: View {
                 )
             }
         case .review:
-            ReviewEmptyState(onUpgrade: { showPaywall = true })
+            ReviewEmptyState()
         }
     }
 
@@ -443,8 +448,11 @@ private struct ActivationBanner: View {
 /// 자동 분류 진행 상태 + 검수 대기 수
 private struct EngineStatusBanner: View {
     var stats: LabelStore.ReviewStats?
+    /// 검토 탭: 무료 플랜의 검토 대기 한도가 찼으면 알려 준다.
+    var showsFreeLimit = false
 
     @Environment(ClassificationEngine.self) private var engine
+    @Environment(PurchaseManager.self) private var purchases
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -493,6 +501,10 @@ private struct EngineStatusBanner: View {
     }
 
     private var subtitle: String? {
+        if showsFreeLimit, !purchases.isPro, !engine.isRunning,
+           engine.pendingReviewCount >= AppConfig.Free.maxPendingReview {
+            return String(localized: "Free plan: up to \(AppConfig.Free.maxPendingReview) AI picks at a time. Review these to get more.")
+        }
         if let accuracy = stats?.accuracy, let reviewed = stats?.reviewed, reviewed >= 5 {
             let percent = accuracy.formatted(.percent.precision(.fractionLength(0)))
             return String(localized: "Recent accuracy: \(percent)")
@@ -503,12 +515,9 @@ private struct EngineStatusBanner: View {
 
 /// 검수할 사진이 없을 때 이유와 할 일을 보여 준다.
 private struct ReviewEmptyState: View {
-    let onUpgrade: () -> Void
-
     @Environment(ClassificationEngine.self) private var engine
     @Environment(EmbeddingModelStore.self) private var modelStore
     @Environment(AppSettings.self) private var settings
-    @Environment(PurchaseManager.self) private var purchases
 
     var body: some View {
         let activation = engine.activationStatus()
@@ -536,14 +545,6 @@ private struct ReviewEmptyState: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-        } else if !purchases.isPro, settings.remainingFreeAutoClassifications() == 0 {
-            EmptyStateView(
-                symbol: "hourglass",
-                title: "You've used today's free auto-sorting",
-                message: "The free plan auto-sorts up to \(AppConfig.Free.dailyAutoClassifyLimit) photos a day. Pro sorts everything at once, with no limits.",
-                actionTitle: "Learn about Pro",
-                action: onUpgrade
-            )
         } else {
             EmptyStateView(
                 symbol: "checkmark.seal",

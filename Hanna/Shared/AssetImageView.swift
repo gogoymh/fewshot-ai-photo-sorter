@@ -37,12 +37,14 @@ struct AssetThumbnail: View {
     let asset: PHAsset
     var photoClass: PhotoClass?
     var isPrediction = false
+    /// 요청할 썸네일 크기(pt)
+    var side: CGFloat = 140
 
     var body: some View {
         Color.clear
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                AssetImageView(asset: asset, targetSize: CGSize(width: 140, height: 140))
+                AssetImageView(asset: asset, targetSize: CGSize(width: side, height: side))
             }
             .clipped()
             // clipped()는 그림만 자른다. 칸 밖으로 넘친 사진이 위의 필터 칩이나 옆 칸의 터치를 가로채지 않게 한다.

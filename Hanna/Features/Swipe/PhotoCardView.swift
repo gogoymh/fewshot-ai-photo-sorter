@@ -54,9 +54,12 @@ struct PhotoCardView: View {
                     .accessibilityLabel("Play video")
                 }
             }
-            .task(id: asset.localIdentifier) {
-                let longest = max(geometry.size.width, geometry.size.height) * displayScale
-                let size = CGSize(width: longest, height: longest)
+            // 앱을 막 켰을 때는 첫 배치에서 카드 크기가 잠깐 아주 작게 잡힌다. 그 크기로 한 번만 요청하면
+            // 작은 이미지를 늘려 보여 주게 되므로, 크기가 제대로 잡힐 때 다시 요청한다. (받아 둔 이미지는 그대로 둔다)
+            .task(id: ImageRequest(assetID: asset.localIdentifier, side: requestSide(for: geometry.size))) {
+                let side = requestSide(for: geometry.size)
+                guard side > 0 else { return }
+                let size = CGSize(width: side, height: side)
                 for await next in library.images(for: asset, targetSize: size, contentMode: .aspectFit) {
                     image = next
                 }
@@ -86,6 +89,19 @@ struct PhotoCardView: View {
         .padding(.vertical, 6)
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.black.opacity(0.55)))
         .padding(14)
+    }
+
+    private struct ImageRequest: Hashable {
+        let assetID: String
+        let side: CGFloat
+    }
+
+    /// 카드에 맞는 요청 크기(픽셀). 카드가 아직 제대로 배치되지 않았으면 0.
+    /// 크기가 조금씩 흔들릴 때마다 다시 요청하지 않도록 256픽셀 단위로 올림한다.
+    private func requestSide(for size: CGSize) -> CGFloat {
+        let longest = max(size.width, size.height)
+        guard longest >= 200 else { return 0 }
+        return (longest * displayScale / 256).rounded(.up) * 256
     }
 
     private func playVideo() {
