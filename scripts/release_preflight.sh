@@ -63,6 +63,14 @@ python3 -I scripts/check_metadata.py fastlane/metadata --expect 35 | sed 's/^/  
   && ok "메타데이터" || fail "메타데이터 오류"
 missing_ack=$(for d in fastlane/metadata/*/; do f="$d/description.txt"; [ -f "$f" ] && ! grep -q "No-More-Slops" "$f" && basename "$d"; done)
 [ -z "$missing_ack" ] && ok "설명마다 Acknowledgement" || fail "Acknowledgement가 없는 설명: $missing_ack"
+REVIEW=fastlane/metadata/review_information
+for field in first_name last_name email_address phone_number; do
+  if [ -s "$REVIEW/$field.txt" ] && grep -q '[^[:space:]]' "$REVIEW/$field.txt"; then
+    ok "심사 연락처 $field"
+  else
+    fail "심사 연락처 $field가 비어 있다 ($REVIEW/$field.txt)"
+  fi
+done
 
 echo "스크린샷 (fastlane/screenshots, 6.9인치 1320x2868)"
 shots=0; bad=0; empty=""

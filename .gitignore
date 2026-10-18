@@ -16,3 +16,8 @@ xcuserdata/
 # 출시 준비 산출물 (스크립트로 다시 만든다)
 release/screenshots/photos/
 fastlane/screenshots/
+
+# App Store Connect API 키, fastlane 실행 산출물
+*.p8
+fastlane/report.xml
+fastlane/Preview.html

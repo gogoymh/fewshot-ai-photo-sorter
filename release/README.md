@@ -37,8 +37,16 @@ scripts/release_preflight.sh --archive
 ```
 
 ### 3. 업로드
-- 빌드: Xcode › Organizer › `build/Albumate.xcarchive` › Distribute App › App Store Connect.
-- 문구·스크린샷: `fastlane deliver --skip_binary_upload` (fastlane이 있으면). 없으면 App Store Connect에 언어별로 붙여 넣는다.
+App Store Connect API 키 하나로 빌드와 스토어 자료(35개 언어 문구, 스크린샷 210장, 심사 정보)를 올린다. 심사 제출은 App Store Connect에서 직접 누른다.
+- [ ] **API 키**: App Store Connect › 사용자 및 액세스 › 통합 › App Store Connect API › 키 생성(역할 "앱 관리"). Issuer ID, 키 ID, `.p8` 파일(한 번만 받을 수 있음)을 보관한다. `.p8`은 git에 넣지 않는다(`.gitignore`).
+- [ ] **심사 연락처 전화번호**: `fastlane/metadata/review_information/phone_number.txt` (App Store Connect 필수 항목, 예: `+82 10-1234-5678`).
+- [ ] fastlane 설치: `brew install fastlane`
+```bash
+export ASC_KEY_ID=… ASC_ISSUER_ID=… ASC_KEY_PATH=~/keys/AuthKey_….p8
+scripts/upload_appstore.sh build      # build/Albumate.xcarchive 서명·업로드 (배포 인증서는 Xcode가 자동 관리)
+scripts/upload_appstore.sh metadata   # fastlane deliver (fastlane/Deliverfile)
+```
+- 업로드한 빌드는 TestFlight에서 처리(10~30분)된 뒤 버전 페이지의 "빌드"에서 고른다.
 - [ ] 앱 개인정보: [app-privacy.md](app-privacy.md)대로 입력.
 - [ ] 연령 등급: 모든 항목 "없음", 광고 "있음" → 4+ 예상.
 - [ ] 가격 및 사용 가능 여부: 무료. **중국 본토는 제외**한다 (ICP 비안 번호가 없으면 심사가 막힌다).
