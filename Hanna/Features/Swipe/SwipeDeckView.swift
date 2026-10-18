@@ -100,7 +100,7 @@ struct SwipeDeckView: View {
             }
         case .review:
             if activation.isReady, modelStore.isReady {
-                EngineStatusBanner(stats: reviewStats, showsFreeLimit: true)
+                EngineStatusBanner(stats: reviewStats, showsFreeLimit: true, onUpgrade: { showPaywall = true })
             }
         }
     }
@@ -450,6 +450,8 @@ private struct EngineStatusBanner: View {
     var stats: LabelStore.ReviewStats?
     /// 검토 탭: 무료 플랜의 검토 대기 한도가 찼으면 알려 준다.
     var showsFreeLimit = false
+    /// 검토 탭: 무료 플랜이면 무제한 자동 분류(Pro)로 안내하는 버튼을 보여 준다.
+    var onUpgrade: (() -> Void)?
 
     @Environment(ClassificationEngine.self) private var engine
     @Environment(PurchaseManager.self) private var purchases
@@ -475,6 +477,19 @@ private struct EngineStatusBanner: View {
             }
             if let progress {
                 GraduatedScale(value: progress)
+            }
+            if showsFreeLimit, !purchases.isPro, let onUpgrade {
+                Rectangle().fill(Theme.rule).frame(height: 1)
+                HStack(spacing: 10) {
+                    Label("Unlimited auto-sorting", systemImage: "sparkles")
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(2)
+                    Spacer(minLength: 0)
+                    Button("Upgrade to Pro", action: onUpgrade)
+                        .buttonStyle(.inkCompact)
+                        .fixedSize()
+                        .accessibilityIdentifier("review.upgrade")
+                }
             }
         }
         .padding(14)

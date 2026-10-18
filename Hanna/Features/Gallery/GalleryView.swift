@@ -41,6 +41,15 @@ struct GalleryView: View {
     @State private var isSelecting = false
     @State private var selection: Set<String> = []
     @State private var confirmReturn = false
+    /// 공유할 파일을 꺼내는 중이면 진행 상황
+    @State private var shareProgress: ShareProgress?
+    @State private var shareTask: Task<Void, Never>?
+    @State private var shareFailed = false
+
+    struct ShareProgress: Equatable {
+        var done: Int
+        let total: Int
+    }
 
     /// 한 줄에 보이는 사진 수. 두 손가락으로 벌리면 줄고(크게) 오므리면 는다(작게).
     @AppStorage("galleryColumns") private var columnCount = 3
@@ -100,6 +109,12 @@ struct GalleryView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("Their sorting is removed and they show up in the Sort tab again.")
+            }
+            .alert("Couldn't prepare the photos for sharing.", isPresented: $shareFailed) {
+                Button("OK", role: .cancel) {}
+            }
+            .overlay {
+                if let shareProgress { shareProgressCard(shareProgress) }
             }
             .overlay {
                 if !library.canRead {
@@ -264,14 +279,12 @@ struct GalleryView: View {
     private var selectionBar: some View {
         VStack(spacing: 10) {
             HStack {
-                // 전체 보기는 보관함 전체라 모두 선택을 두지 않는다.
-                if filter != .all {
-                    let allChosen = !filtered.isEmpty && selection.count == filtered.count
-                    Button(allChosen ? "Deselect All" : "Select All") {
-                        selection = allChosen ? [] : Set(filtered.map(\.localIdentifier))
-                    }
-                    .accessibilityIdentifier("gallery.selectAll")
+                let total = filter == .all ? library.assets.count : filtered.count
+                let allChosen = total > 0 && selection.count == total
+                Button(allChosen ? "Deselect All" : "Select All") {
+                    selection = allChosen ? [] : visibleAssetIDs()
                 }
+                .accessibilityIdentifier("gallery.selectAll")
                 Spacer()
                 Text("\(selection.count) selected")
                     .monospacedDigit()
@@ -279,6 +292,13 @@ struct GalleryView: View {
             }
             .font(.subheadline.weight(.semibold))
             HStack(spacing: 10) {
+                Button(action: shareSelection) {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .buttonStyle(.rule)
+                .frame(width: 60)
+                .accessibilityLabel(Text("Share"))
+                .accessibilityIdentifier("gallery.share")
                 Menu {
                     ForEach(classes) { photoClass in
                         Button {
@@ -311,6 +331,14 @@ struct GalleryView: View {
         .background(.bar)
     }
 
+    /// 지금 필터에 보이는 사진 전부의 ID
+    private func visibleAssetIDs() -> Set<String> {
+        guard filter == .all else { return Set(filtered.map(\.localIdentifier)) }
+        var ids = Set<String>(minimumCapacity: library.assets.count)
+        library.assets.enumerateObjects { asset, _, _ in ids.insert(asset.localIdentifier) }
+        return ids
+    }
+
     private func sortSelection(into photoClass: PhotoClass) {
         let assets = library.assets(ids: Array(selection))
         labels.setLabel(assets: Array(assets.values), classID: photoClass.id)
@@ -320,6 +348,69 @@ struct GalleryView: View {
     private func returnSelectionToSort() {
         labels.clearLabels(assetIDs: Array(selection))
         finishSelecting()
+    }
+
+    // MARK: - 공유
+
+    /// 고른 사진을 원본 파일로 꺼내 iOS 공유 시트(에어드롭, 메시지, SNS, 드라이브 등)로 넘긴다.
+    private func shareSelection() {
+        let assets = orderedSelection()
+        guard !assets.isEmpty, shareTask == nil else { return }
+        shareProgress = ShareProgress(done: 0, total: assets.count)
+        shareTask = Task {
+            defer {
+                shareTask = nil
+                shareProgress = nil
+            }
+            do {
+                let urls = try await PhotoExporter.export(assets) { shareProgress?.done = $0 }
+                presentShareSheet(urls)
+            } catch is CancellationError {
+                PhotoExporter.cleanUp()
+            } catch {
+                PhotoExporter.cleanUp()
+                shareFailed = true
+            }
+        }
+    }
+
+    /// 고른 사진을 갤러리에 보이는 순서대로
+    private func orderedSelection() -> [PHAsset] {
+        let chosen = selection
+        guard filter == .all else { return filtered.filter { chosen.contains($0.localIdentifier) } }
+        var result: [PHAsset] = []
+        library.assets.enumerateObjects { asset, _, _ in
+            if chosen.contains(asset.localIdentifier) { result.append(asset) }
+        }
+        return result
+    }
+
+    private func presentShareSheet(_ urls: [URL]) {
+        guard !urls.isEmpty, let controller = AdManager.topViewController() else {
+            PhotoExporter.cleanUp()
+            return
+        }
+        let sheet = UIActivityViewController(activityItems: urls, applicationActivities: nil)
+        // 공유가 끝나거나 취소되면 꺼낸 파일을 지운다.
+        sheet.completionWithItemsHandler = { _, _, _, _ in PhotoExporter.cleanUp() }
+        sheet.popoverPresentationController?.sourceView = controller.view
+        controller.present(sheet, animated: true)
+    }
+
+    private func shareProgressCard(_ progress: ShareProgress) -> some View {
+        VStack(spacing: 14) {
+            ProgressView(value: Double(progress.done), total: Double(max(progress.total, 1)))
+            Text("Preparing photos… \(progress.done)/\(progress.total)")
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+            Button("Cancel") { shareTask?.cancel() }
+                .buttonStyle(.ruleCompact)
+        }
+        .padding(20)
+        .frame(maxWidth: 280)
+        .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(.regularMaterial))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("gallery.shareProgress")
     }
 
     private func finishSelecting() {
