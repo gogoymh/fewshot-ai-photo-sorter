@@ -17,6 +17,7 @@ App Store Connect › 앱 › 수익화 › 인앱 구입 / 구독에서 만든�
 | Pro Lifetime | `com.minhyeong.albumate.pro.lifetime` | 비소모품 | — | ₩39,000 | — |
 
 - 가격은 대한민국을 기준 가격으로 정하면 다른 나라는 App Store가 환율에 맞춰 정한다.
+- **판매하지 않는 나라(중국)에도 구독 가격은 있어야 한다.** 없으면 구독이 "메타데이터 누락"으로 남고 웹에는 "구독 가격을 추가해야 합니다"만 뜬다. 정확한 원인은 API `POST /v1/subscriptionSubmissions`의 409 응답에 나온다("missing pricing for the following territories: (CHN)"). 판매 지역에서 빼는 것은 사용 가능 여부(availability)로 한다.
 - 구독 그룹 안 순위: Yearly(1) → Monthly(2). 같은 그룹이라 서로 업그레이드·다운그레이드된다.
 
 ## 현지화 (표시 이름 / 설명)
