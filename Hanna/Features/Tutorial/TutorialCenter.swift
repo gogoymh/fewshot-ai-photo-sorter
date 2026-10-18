@@ -45,7 +45,7 @@ final class TutorialCenter {
         /// 함께 비출 대상 (비추는 영역은 모두를 합친 사각형)
         var also: [Target] = []
         let title: LocalizedStringResource
-        let message: LocalizedStringResource
+        var message: LocalizedStringResource
         var hints: [Hint] = []
     }
 
@@ -106,8 +106,21 @@ final class TutorialCenter {
     /// 각 대상의 화면 좌표(전역)
     var frames: [Target: CGRect] = [:]
 
+    /// 분류 탭 오른쪽 위 'N장 분류됨' 버튼은 분류한 사진이 있어야 보인다. (SwipeDeckView가 알려 준다)
+    var hasSortedPhotos = false
+
     var isRunning: Bool { index != nil }
-    var step: Step? { index.map { Self.steps[$0] } }
+
+    var step: Step? {
+        guard let index else { return nil }
+        var step = Self.steps[index]
+        // 아직 분류한 사진이 없으면 오른쪽 위 버튼이 없으므로 그 자리를 누르지 않고, 나중에 나타난다고 설명한다.
+        if step.target == .topBar, !hasSortedPhotos {
+            step.message = "Top left: undo the last photo or jump to a date. Once you've sorted photos, a button appears at the top right to see them and change their class."
+            step.hints = Array(step.hints.prefix(2))
+        }
+        return step
+    }
     var isLastStep: Bool { index == Self.steps.count - 1 }
 
     func start() {

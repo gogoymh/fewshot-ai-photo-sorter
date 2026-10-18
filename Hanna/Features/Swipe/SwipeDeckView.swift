@@ -26,6 +26,7 @@ struct SwipeDeckView: View {
     @State private var showSorted = false
     @State private var showJump = false
     @State private var counts: [UUID: Int] = [:]
+    @Environment(TutorialCenter.self) private var tutorial: TutorialCenter?
     @State private var reviewStats: LabelStore.ReviewStats?
 
     private enum Stamp: Equatable {
@@ -62,6 +63,10 @@ struct SwipeDeckView: View {
             if deck?.isExhausted == true { deck?.fill() }
         }
         .onChange(of: engine.labelsVersion) { refreshStats() }
+        // 튜토리얼이 오른쪽 위 'N장 분류됨' 버튼이 있을 때만 그 자리를 짚도록 알려 준다.
+        .onChange(of: counts, initial: true) { _, counts in
+            if mode == .labeling { tutorial?.hasSortedPhotos = counts.values.reduce(0, +) > 0 }
+        }
         .onChange(of: engine.returnedToSortVersion) { deck?.returnUnhandledToDeck() }
         .onChange(of: deck?.sessionCount) { _, count in
             // 첫 실행에서는 몇 장 분류해 본 뒤에 광고 동의/추적 허용을 묻는다. (광고는 12장마다)

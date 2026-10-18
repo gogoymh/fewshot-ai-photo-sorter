@@ -59537,6 +59537,215 @@
         }
       }
     },
+    "Top left: undo the last photo or jump to a date. Once you've sorted photos, a button appears at the top right to see them and change their class." : {
+      "comment" : "Tutorial step message (Sort tab: top bar buttons), shown before any photo is sorted; the top-right sorted-photos button appears only after sorting. Left/right are mirrored in RTL layouts.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعلى اليمين: تراجع عن آخر صورة أو انتقل إلى تاريخ. بعد أن تصنّف صورًا، يظهر زر في أعلى اليسار لعرضها وتغيير فئتها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A dalt a l'esquerra: desfés l'última foto o vés a una data. Quan hagis classificat fotos, apareixerà un botó a dalt a la dreta per consultar-les i canviar-ne la categoria."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlevo nahoře: vraťte poslední fotku nebo přejděte na datum. Jakmile roztřídíte nějaké fotky, vpravo nahoře se objeví tlačítko, kde je zobrazíte a změníte jejich kategorii."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Øverst til venstre: fortryd det seneste foto, eller gå til en dato. Når du har sorteret fotos, vises en knap øverst til højre, hvor du kan se dem og skifte deres kategori."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben links: das letzte Foto widerrufen oder zu einem Datum springen. Sobald du Fotos sortiert hast, erscheint oben rechts eine Taste, um sie anzusehen und ihre Kategorie zu ändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πάνω αριστερά: αναιρέστε την τελευταία φωτογραφία ή μεταβείτε σε ημερομηνία. Μόλις ταξινομήσετε φωτογραφίες, εμφανίζεται ένα κουμπί πάνω δεξιά για να τις δείτε και να αλλάξετε την κατηγορία τους."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arriba a la izquierda: deshaz la última foto o ve a una fecha. Cuando hayas clasificado fotos, aparecerá un botón arriba a la derecha para consultarlas y cambiar su categoría."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arriba a la izquierda: deshaz la última foto o ve a una fecha. Cuando clasifiques fotos, aparecerá un botón arriba a la derecha para consultarlas y cambiar su categoría."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vasemmalla ylhäällä: kumoa viimeisin kuva tai siirry päivämäärään. Kun olet lajitellut kuvia, oikealle ylös ilmestyy painike, josta voit katsoa ne ja vaihtaa niiden kategorian."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En haut à gauche : annulez la dernière photo ou allez à une date. Dès que vous avez trié des photos, un bouton apparaît en haut à droite pour les consulter et changer leur catégorie."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למעלה מימין: ביטול התמונה האחרונה או מעבר לתאריך. אחרי שתמיינו תמונות, יופיע למעלה משמאל כפתור לצפייה בהן ולשינוי הקטגוריה שלהן."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऊपर बाईं ओर: पिछली फ़ोटो को पहले जैसा करें या किसी तारीख़ पर जाएँ। फ़ोटो छाँटने के बाद, ऊपर दाईं ओर एक बटन दिखेगा, जिससे आप उन्हें देख सकते हैं और उनकी श्रेणी बदल सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gore lijevo: poništite zadnju fotografiju ili idite na datum. Kad razvrstate fotografije, gore desno pojavit će se gumb kojim ih možete pogledati i promijeniti im kategoriju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bal felül: vonja vissza az utolsó fotót, vagy ugorjon egy dátumra. Ha már besorolt néhány fotót, jobb felül megjelenik egy gomb, amellyel megnézheti őket, és módosíthatja a kategóriájukat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiri atas: urungkan foto terakhir atau lompat ke tanggal. Setelah Anda memilah foto, tombol akan muncul di kanan atas untuk melihatnya dan mengubah kategorinya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In alto a sinistra: annulla l'ultima foto o vai a una data. Dopo aver smistato delle foto, in alto a destra compare un pulsante per vederle e cambiarne la categoria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左上：直前の写真を取り消したり、日付へ移動したりできます。写真を仕分けると右上にボタンが表示され、仕分けた写真を確認して、カテゴリを変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "왼쪽 위: 마지막 사진을 실행 취소하거나 날짜로 이동해요. 사진을 분류하면 오른쪽 위에 버튼이 나타나서, 분류한 사진을 보고 클래스를 바꿀 수 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiri atas: buat asal foto terakhir atau lompat ke tarikh. Selepas anda mengisih foto, butang akan muncul di kanan atas untuk melihatnya dan menukar kategorinya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Øverst til venstre: angre det siste bildet eller gå til en dato. Når du har sortert bilder, vises en knapp øverst til høyre der du kan se dem og endre kategorien deres."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksboven: herstel de laatste foto of ga naar een datum. Zodra je foto's hebt gesorteerd, verschijnt rechtsboven een knop om ze te bekijken en hun categorie te wijzigen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lewy górny róg: cofnij ostatnie zdjęcie lub przejdź do daty. Gdy posortujesz zdjęcia, w prawym górnym rogu pojawi się przycisk, za pomocą którego je zobaczysz i zmienisz ich kategorię."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto superior esquerdo: desfaça a última foto ou vá para uma data. Depois que você classificar fotos, um botão aparece no canto superior direito para ver as fotos e mudar a categoria delas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto superior esquerdo: desfaz a última foto ou vai para uma data. Depois de classificares fotos, aparece um botão no canto superior direito para as veres e mudares a categoria delas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stânga sus: anulează ultima poză sau sari la o dată. După ce sortezi poze, în dreapta sus apare un buton ca să le vezi și să le schimbi categoria."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слева вверху: отмените последнее фото или перейдите к дате. Когда вы отсортируете фото, справа вверху появится кнопка, чтобы посмотреть их и изменить категорию."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vľavo hore: vráťte poslednú fotku alebo prejdite na dátum. Keď roztriedite nejaké fotky, vpravo hore sa zobrazí tlačidlo, kde ich zobrazíte a zmeníte ich kategóriu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppe till vänster: ångra den senaste bilden eller gå till ett datum. När du har sorterat bilder visas en knapp uppe till höger där du kan se dem och ändra deras kategori."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "มุมซ้ายบน: เลิกทำรูปล่าสุดหรือไปยังวันที่ เมื่อคุณคัดแยกรูปภาพแล้ว จะมีปุ่มปรากฏที่มุมขวาบนเพื่อดูรูปภาพและเปลี่ยนหมวดหมู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol üst: son fotoğrafı geri alın veya bir tarihe gidin. Fotoğrafları sınıflandırdığınızda sağ üstte, onları görüp kategorilerini değiştirebileceğiniz bir düğme görünür."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Угорі ліворуч: скасуйте останнє фото або перейдіть до дати. Коли ви відсортуєте фото, угорі праворуч з’явиться кнопка, щоб переглянути їх і змінити їхню категорію."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trên cùng bên trái: hoàn tác ảnh vừa rồi hoặc đi tới một ngày. Khi bạn đã phân loại ảnh, một nút sẽ xuất hiện ở trên cùng bên phải để xem ảnh và đổi danh mục của chúng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左上角：撤销上一张照片或跳到日期。分类照片后，右上角会出现一个按钮，可查看这些照片并更改类别。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左上角：還原上一張照片或跳到日期。分類照片後，右上角會出現一個按鈕，可查看這些照片並更改類別。"
+          }
+        }
+      }
+    },
     "Top left: undo the last photo or jump to a date. Top right: see the photos you've sorted and change their class." : {
       "comment" : "Tutorial step message (Sort tab: top bar buttons). Left/right are mirrored in RTL layouts.",
       "localizations" : {
