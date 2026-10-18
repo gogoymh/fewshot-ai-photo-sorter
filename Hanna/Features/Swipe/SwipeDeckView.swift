@@ -91,6 +91,10 @@ struct SwipeDeckView: View {
         let activation = engine.activationStatus()
         switch mode {
         case .labeling:
+            // '선택한 사진만 허용'이면 보관함 일부만 분류된다는 것을 계속 알려 준다.
+            if library.isLimited {
+                LimitedAccessBanner()
+            }
             if !modelStore.isReady {
                 ModelDownloadCard(compact: true)
             } else if !activation.isReady {
@@ -525,6 +529,28 @@ private struct EngineStatusBanner: View {
             return String(localized: "Recent accuracy: \(percent)")
         }
         return String(localized: "Gets more accurate the more you sort")
+    }
+}
+
+/// '선택한 사진만 허용'(제한 접근)일 때 전체 접근을 권한다.
+private struct LimitedAccessBanner: View {
+    var body: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: "photo.badge.exclamationmark")
+                .font(.title3)
+            Text("You allowed only some photos, so only those can be sorted. Allow full access in Settings to sort your whole library.")
+                .font(.caption)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            .buttonStyle(.inkCompact)
+            .fixedSize()
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
+        .accessibilityIdentifier("sort.limitedAccess")
     }
 }
 

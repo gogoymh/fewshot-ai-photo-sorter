@@ -1,8 +1,8 @@
 No account or login is needed.
 
-1. Allow photo access on the onboarding screen, pick 2 or more classes, and tap through.
+1. Allow photo access on the onboarding screen (full access lets the app sort the whole library; "Select Photos" also works, with only the selected photos), pick 2 or more classes, and tap through.
 2. In the Sort tab, tap a class for each photo. The AI starts once each class has 5 photos (Settings > Samples to start auto-sorting can lower this to 3).
-3. Auto-sorting needs the on-device AI model (about 388 MB), downloaded once from Hugging Face (Settings > AI Model, or the banner in the Sort tab). Photos are processed on the device and never uploaded.
+3. Auto-sorting needs the on-device AI model (about 388 MB). The last onboarding step shows the size and starts the one-time download from Hugging Face ("Download and Start"); manual sorting works while it downloads (progress is in the Sort tab and Settings > AI Model). Photos are processed on the device and never uploaded.
 4. The Review tab shows the AI's picks. The Camera tab saves new photos straight into a chosen class.
 5. In the Gallery tab, Select lets you pick photos (or Select All) to sort them into one class, return them to the Sort tab, or share the original files through the iOS share sheet.
 6. Pro (Settings > Upgrade to Pro, or the button in the Review tab) unlocks unlimited classes, sorting the whole library at once with results going straight into their classes (no review needed), background sorting while charging, and removes the native ads shown after every 12 photos across the Sort and Review tabs.

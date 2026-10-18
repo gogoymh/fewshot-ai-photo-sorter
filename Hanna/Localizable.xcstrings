@@ -20333,6 +20333,215 @@
         }
       }
     },
+    "Download and Start" : {
+      "comment" : "Primary button on the last onboarding step: starts downloading the AI model and opens the app.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنزيل وبدء"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baixa i comença"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stáhnout a začít"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent og start"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herunterladen und starten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λήψη και έναρξη"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar y empezar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar y empezar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lataa ja aloita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Télécharger et commencer"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדה והתחלה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डाउनलोड करें और शुरू करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preuzmi i započni"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letöltés és kezdés"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unduh dan Mulai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica e inizia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードしてはじめる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드하고 시작하기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muat Turun dan Mulakan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last ned og start"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download en start"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobierz i rozpocznij"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baixar e começar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferir e começar"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarcă și începe"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузить и начать"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stiahnuť a začať"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hämta och starta"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดาวน์โหลดและเริ่มใช้งาน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İndir ve Başla"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантажити й почати"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải về và bắt đầu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载并开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下載並開始"
+          }
+        }
+      }
+    },
     "Download failed" : {
       "localizations" : {
         "ar" : {
@@ -62247,6 +62456,215 @@
         }
       }
     },
+    "You allowed only some photos, so only those can be sorted. Allow full access in Settings to sort your whole library." : {
+      "comment" : "Shown when the user granted Limited (Select Photos) access instead of Full Access; onboarding and Sort tab banner next to 'Open Settings'.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سمحت بالوصول إلى بعض الصور فقط، لذا يمكن تصنيفها هي فقط. اسمح بالوصول الكامل في الإعدادات لتصنيف مكتبتك بأكملها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Només has permès algunes fotos, així que només es poden classificar aquestes. Permet l'accés complet a Configuració per classificar tota la fototeca."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povolili jste jen některé fotky, takže lze třídit jen ty. Chcete-li třídit celou knihovnu, povolte v Nastavení plný přístup."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har kun givet adgang til nogle fotos, så kun de kan sorteres. Giv fuld adgang i Indstillinger for at sortere hele dit bibliotek."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast nur einige Fotos freigegeben, daher können nur diese sortiert werden. Erlaube in den Einstellungen vollen Zugriff, um deine gesamte Mediathek zu sortieren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιτρέψατε μόνο ορισμένες φωτογραφίες, οπότε μόνο αυτές μπορούν να ταξινομηθούν. Επιτρέψτε την πλήρη πρόσβαση στις Ρυθμίσεις για να ταξινομήσετε ολόκληρη τη βιβλιοθήκη σας."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo has permitido algunas fotos, así que solo se pueden clasificar esas. Permite el acceso total en Ajustes para clasificar toda tu fototeca."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo permitiste algunas fotos, así que solo se pueden clasificar esas. Permite el acceso total en Configuración para clasificar toda tu fototeca."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sallit vain osan kuvista, joten vain niitä voi lajitella. Salli täysi pääsy asetuksissa, jotta voit lajitella koko kirjastosi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n’avez autorisé que certaines photos, seules celles-ci peuvent donc être triées. Autorisez l’accès complet dans Réglages pour trier toute votre photothèque."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניתנה גישה רק לחלק מהתמונות, ולכן אפשר למיין רק אותן. כדי למיין את כל הספרייה שלך, יש לאשר גישה מלאה בהגדרות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपने सिर्फ़ कुछ फ़ोटो की अनुमति दी है, इसलिए सिर्फ़ उन्हीं को छाँटा जा सकता है। अपनी पूरी लाइब्रेरी छाँटने के लिए सेटिंग्ज़ में पूरे ऐक्सेस की अनुमति दें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopustili ste samo neke fotografije pa se mogu razvrstati samo one. Dopustite potpuni pristup u Postavkama da biste mogli razvrstati sve svoje fotografije."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak néhány fotóhoz engedélyezett hozzáférést, ezért csak azok sorolhatók be. Az egész fotókönyvtárának besorolásához engedélyezze a teljes hozzáférést a Beállításokban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda hanya mengizinkan sebagian foto, jadi hanya foto tersebut yang bisa dipilah. Izinkan akses penuh di Pengaturan untuk memilah seluruh perpustakaan Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai consentito solo alcune foto, quindi si possono smistare solo quelle. Consenti l'accesso completo in Impostazioni per smistare tutta la tua libreria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の写真のみ許可されているため、それらの写真だけを仕分けできます。ライブラリ全体を仕分けるには、設定でフルアクセスを許可してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 사진만 허용해서 그 사진만 분류할 수 있어요. 보관함 전체를 분류하려면 설정에서 전체 접근을 허용해 주세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda hanya membenarkan sesetengah foto, jadi hanya foto itu yang boleh diisih. Benarkan akses penuh dalam Seting untuk mengisih seluruh pustaka anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har bare gitt tilgang til noen bilder, så bare de kan sorteres. Gi full tilgang i Innstillinger for å sortere hele biblioteket ditt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je hebt alleen bepaalde foto's toegestaan, dus alleen die kunnen worden gesorteerd. Geef in Instellingen volledige toegang om je hele bibliotheek te sorteren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwolono na dostęp tylko do niektórych zdjęć, więc tylko je można sortować. Zezwól na pełny dostęp w Ustawieniach, aby sortować całą bibliotekę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você permitiu apenas algumas fotos, então só elas podem ser classificadas. Permita o acesso total nos Ajustes para classificar toda a sua fototeca."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só permitiste algumas fotos, por isso só essas podem ser classificadas. Permite o acesso total nas Definições para classificares toda a tua fototeca."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ai permis doar anumite poze, așa că doar acestea pot fi sortate. Permite accesul complet în Configurări pentru a sorta întreaga ta bibliotecă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы разрешили доступ только к некоторым фото, поэтому сортировать можно только их. Разрешите полный доступ в Настройках, чтобы сортировать всю медиатеку."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povolili ste len niektoré fotky, takže triediť sa dajú len tie. Ak chcete triediť celú knižnicu, povoľte v Nastaveniach plný prístup."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har bara tillåtit vissa bilder, så bara de kan sorteras. Tillåt full åtkomst i Inställningar för att sortera hela ditt bibliotek."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณอนุญาตให้เข้าถึงรูปภาพเพียงบางส่วน จึงคัดแยกได้เฉพาะรูปภาพเหล่านั้น อนุญาตให้เข้าถึงแบบเต็มในการตั้งค่าเพื่อคัดแยกรูปภาพทั้งหมดในคลังของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bazı fotoğraflara izin verdiniz, bu yüzden yalnızca onlar sınıflandırılabilir. Tüm arşivinizi sınıflandırmak için Ayarlar'da tam erişime izin verin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви дозволили доступ лише до деяких фото, тому сортувати можна тільки їх. Дозвольте повний доступ у Параметрах, щоб сортувати всю медіатеку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn chỉ cho phép một số ảnh nên chỉ có thể phân loại những ảnh đó. Hãy cho phép toàn quyền truy cập trong Cài đặt để phân loại toàn bộ thư viện của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你只允许访问部分照片，因此只能分类这些照片。请在设置中允许完全访问，以便分类整个图库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你只允許取用部分照片，因此只能分類這些照片。請在設定中允許完整取用，才能分類整個圖庫。"
+          }
+        }
+      }
+    },
     "You're using Pro" : {
       "localizations" : {
         "ar" : {
@@ -62868,6 +63286,215 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日免費自動分類額度已用完"
+          }
+        }
+      }
+    },
+    "Your photos never leave your phone, and the AI runs entirely on it." : {
+      "comment" : "Privacy reassurance shown with a lock icon on the onboarding photo-permission step and the AI-model download step.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تغادر صورك هاتفك أبدًا، ويعمل الذكاء الاصطناعي عليه بالكامل."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les teves fotos no surten mai del telèfon, i la IA hi funciona completament."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaše fotky nikdy neopustí telefon a AI běží výhradně v něm."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine fotos forlader aldrig din telefon, og AI'en kører udelukkende på den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Fotos verlassen nie dein Handy, und die KI läuft komplett darauf."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι φωτογραφίες σας δεν φεύγουν ποτέ από το τηλέφωνό σας και η AI εκτελείται εξ ολοκλήρου σε αυτό."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus fotos nunca salen de tu móvil y la IA funciona por completo en él."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus fotos nunca salen de tu teléfono y la IA funciona por completo en él."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvasi eivät koskaan poistu puhelimestasi, ja tekoälykin toimii kokonaan puhelimessa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos photos ne quittent jamais votre téléphone, et l’IA y fonctionne entièrement."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התמונות שלך אף פעם לא יוצאות מהטלפון, וה-AI פועל כולו בטלפון עצמו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी फ़ोटो कभी आपके फ़ोन से बाहर नहीं जातीं, और AI पूरी तरह फ़ोन पर ही चलता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaše fotografije nikada ne napuštaju telefon, a AI radi u potpunosti na njemu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fotói soha nem hagyják el a telefonját, és az MI teljes egészében azon fut."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto Anda tidak pernah keluar dari ponsel Anda, dan AI berjalan sepenuhnya di dalamnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue foto non lasciano mai il telefono e l'IA funziona interamente sul telefono stesso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真がスマホの外に出ることはなく、AIもすべてスマホの中で動きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진은 폰 밖으로 나가지 않고, AI도 폰 안에서만 돌아가요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto anda tidak pernah keluar dari telefon anda, dan AI berjalan sepenuhnya pada telefon itu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildene dine forlater aldri telefonen, og KI-en kjører helt og holdent på den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je foto's verlaten nooit je telefoon, en de AI draait er volledig op."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje zdjęcia nigdy nie opuszczają telefonu, a AI działa w całości na nim."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas fotos nunca saem do seu celular, e a IA funciona inteiramente nele."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As tuas fotos nunca saem do teu telemóvel, e a IA funciona inteiramente nele."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozele tale nu părăsesc niciodată telefonul, iar AI-ul rulează în întregime pe el."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши фото никогда не покидают телефон, а ИИ работает полностью на нём."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaše fotky nikdy neopustia telefón a AI beží výhradne v ňom."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina bilder lämnar aldrig din telefon, och AI:n körs helt på den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รูปภาพของคุณจะไม่ถูกส่งออกจากโทรศัพท์ และ AI ก็ทำงานบนโทรศัพท์ของคุณเท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraflarınız telefonunuzdan asla çıkmaz ve YZ tamamen telefonunuzda çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваші фото ніколи не залишають телефон, а ШІ працює повністю на ньому."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ảnh của bạn không bao giờ rời khỏi điện thoại, và AI cũng chạy hoàn toàn trên máy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的照片绝不会离开手机，AI 也完全在手机上运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的照片絕不會離開手機，AI 也完全在手機上執行。"
           }
         }
       }

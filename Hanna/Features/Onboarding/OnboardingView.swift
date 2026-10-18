@@ -94,8 +94,17 @@ struct OnboardingView: View {
             Text("Access is needed to show and sort the photos and videos in your library.\nYour photos never leave your device.")
                 .font(.subheadline)
                 .foregroundStyle(Theme.muted)
+            privacyPromise
             if library.authorization == .denied || library.authorization == .restricted {
                 Button("Allow in Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+                .buttonStyle(.ruleCompact)
+            } else if library.isLimited {
+                // '선택한 사진만 허용'도 진행은 되지만, 보관함 전체를 정리하려면 전체 접근이 필요하다고 분명히 알린다.
+                Text("You allowed only some photos, so only those can be sorted. Allow full access in Settings to sort your whole library.")
+                    .font(.footnote.weight(.semibold))
+                Button("Open Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
                 .buttonStyle(.ruleCompact)
@@ -236,15 +245,37 @@ struct OnboardingView: View {
             Text("Auto-sorting uses Google's EmbeddingGemma 2 model (\(ModelDownloadCard.sizeText)). Download it now so auto-sorting can start as soon as you've sorted a few photos.")
                 .font(.subheadline)
                 .foregroundStyle(Theme.muted)
+            privacyPromise
             ModelDownloadCard()
                 .padding(.top, 8)
             Spacer()
-            primaryButton(modelStore.state == .notDownloaded ? "Later" : "Start") {
-                settings.hasCompletedOnboarding = true
+            // 자동 분류가 앱의 핵심이라 모델 다운로드는 건너뛸 수 없다. (용량은 위에서 알린다)
+            // 다운로드는 백그라운드로 이어지므로 그동안 직접 분류를 시작할 수 있다.
+            if modelStore.state == .notDownloaded {
+                primaryButton("Download and Start") {
+                    modelStore.startDownload()
+                    settings.hasCompletedOnboarding = true
+                }
+            } else {
+                primaryButton("Start") { settings.hasCompletedOnboarding = true }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 24)
+    }
+
+    /// 사진이 기기 밖으로 나가지 않고 AI도 기기 안에서 돈다는 약속 (권한·모델 화면)
+    private var privacyPromise: some View {
+        Label {
+            Text("Your photos never leave your phone, and the AI runs entirely on it.")
+                .font(.footnote.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "lock.shield.fill")
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
     }
 
     // MARK: -
