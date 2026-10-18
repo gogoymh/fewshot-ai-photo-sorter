@@ -27,7 +27,6 @@ final class WalkthroughUITests: XCTestCase {
         app.launchArguments += [
             "-AppleLanguages", "(\(language))",
             "-AppleLocale", language.replacingOccurrences(of: "-", with: "_"),
-            "-minSamplesPerClass", "3",
             // 튜토리얼 오버레이가 화면을 가리지 않게 본 것으로 둔다.
             "-seenTutorialVersion", "999",
         ]
@@ -68,7 +67,8 @@ final class WalkthroughUITests: XCTestCase {
         screenshot("sort")
 
         if environment["HANNA_UI_LABEL"] == "1" {
-            for step in 0..<9 {
+            // 클래스마다 기본값(5장)씩 분류해야 AI가 시작한다. 온보딩 문구도 이 값("사진 5장만")으로 찍힌다.
+            for step in 0..<(5 * classIndices.count) {
                 dismissInterruptions()
                 let chip = app.buttons["chip.\(step % classIndices.count)"]
                 XCTAssertTrue(chip.waitForExistence(timeout: 5))
