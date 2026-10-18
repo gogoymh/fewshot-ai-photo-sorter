@@ -28,5 +28,5 @@ App Store Connect › 앱 › 수익화 › 인앱 구입 / 구독에서 만든�
 | Lifetime | Fewshot Pro Lifetime / Pay once and keep Pro forever. | Fewshot Pro 평생 / 한 번 결제로 Pro를 계속 사용 |
 
 ## 심사 정보 (상품마다)
-- **스크린샷:** 영어 Pro 화면(요금제·가격·자동 갱신 고지가 보이게). 구독하지 않은 시뮬레이터에서 샌드박스 상품을 불러와 찍는다. 투명도(알파) 채널이 있으면 "IMAGE_INCORRECT_DIMENSIONS"로 거절되므로 RGB로 저장한다.
+- **스크린샷:** 상품마다 그 요금제를 고른 영어 Pro 화면(요금제·가격·자동 갱신 고지·버튼 문구가 보이게: 연간 "Start 7-day free trial", 월간 "Get Pro for $1.99", 평생 "Get Pro for $22.99"). 구독하지 않은 시뮬레이터에서 샌드박스 상품을 불러와 찍는다. 투명도(알파) 채널이 있으면 "IMAGE_INCORRECT_DIMENSIONS"로 거절되므로 RGB로 저장한다.
 - **메모:** Pro unlocks unlimited classes, sorting the whole library at once, background sorting while charging, and removes the native ads shown every 12 photos. Purchase from Settings > Upgrade to Pro. Restore Purchases is in Settings and on the Pro screen.
