@@ -480,20 +480,35 @@ private struct EngineStatusBanner: View {
             }
             if showsFreeLimit, !purchases.isPro, let onUpgrade {
                 Rectangle().fill(Theme.rule).frame(height: 1)
-                HStack(spacing: 10) {
-                    Label("Unlimited auto-sorting", systemImage: "sparkles")
-                        .font(.subheadline.weight(.semibold))
-                        .lineLimit(2)
-                    Spacer(minLength: 0)
-                    Button("Upgrade to Pro", action: onUpgrade)
-                        .buttonStyle(.inkCompact)
-                        .fixedSize()
-                        .accessibilityIdentifier("review.upgrade")
+                // 한 줄에 들어가면 나란히, 문구가 긴 언어에서는 버튼을 아래로 내려 잘리지 않게 한다.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) {
+                        upgradeLabel
+                        Spacer(minLength: 0)
+                        upgradeButton(onUpgrade)
+                    }
+                    VStack(alignment: .leading, spacing: 10) {
+                        upgradeLabel
+                        upgradeButton(onUpgrade)
+                    }
                 }
             }
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
+    }
+
+    private var upgradeLabel: some View {
+        Label("Unlimited auto-sorting", systemImage: "sparkles")
+            .font(.subheadline.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func upgradeButton(_ action: @escaping () -> Void) -> some View {
+        Button("Upgrade to Pro", action: action)
+            .buttonStyle(.inkCompact)
+            .fixedSize()
+            .accessibilityIdentifier("review.upgrade")
     }
 
     /// 학습·분류 중일 때의 진행률
