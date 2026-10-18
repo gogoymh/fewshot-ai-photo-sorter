@@ -140,6 +140,13 @@ private struct TutorialTargetModifier: ViewModifier {
         if let target, let tutorial {
             content
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { tutorial.frames[target] = $0 }
+                // 탭을 오가면 위치가 그대로라 onGeometryChange가 다시 불리지 않는다.
+                // 다시 나타날 때마다 위치를 알려야 설정에서 '가이드 다시 보기'를 눌러도 해당 영역을 비출 수 있다.
+                .background {
+                    GeometryReader { proxy in
+                        Color.clear.onAppear { tutorial.frames[target] = proxy.frame(in: .global) }
+                    }
+                }
                 .onDisappear { tutorial.frames[target] = nil }
         } else {
             content
