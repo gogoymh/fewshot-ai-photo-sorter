@@ -29,6 +29,11 @@ final class PurchaseManager {
         Task { await refreshEntitlements() }
     }
 
+    /// 지금 Pro가 자동 갱신 구독인지 (평생 이용권이 아니라)
+    var hasSubscription: Bool {
+        activeProductID == AppConfig.Products.monthly || activeProductID == AppConfig.Products.yearly
+    }
+
     var monthly: Product? { products.first { $0.id == AppConfig.Products.monthly } }
     var yearly: Product? { products.first { $0.id == AppConfig.Products.yearly } }
     var lifetime: Product? { products.first { $0.id == AppConfig.Products.lifetime } }

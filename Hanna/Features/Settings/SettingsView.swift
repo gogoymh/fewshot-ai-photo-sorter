@@ -1,5 +1,6 @@
 import Photos
 import SwiftData
+import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -14,6 +15,7 @@ struct SettingsView: View {
     @Query private var classes: [PhotoClass]
 
     @State private var showPaywall = false
+    @State private var showManageSubscriptions = false
     @State private var confirmReset = false
     @State private var confirmDeleteModel = false
     @State private var stats: LabelStore.ReviewStats?
@@ -157,6 +159,11 @@ struct SettingsView: View {
         Section {
             if purchases.isPro {
                 Label("Pro is active", systemImage: "checkmark.seal.fill")
+                // 구독 해지·변경 (TestFlight 구독은 iPhone 설정에서 관리할 수 없어 앱 안에서 띄워야 한다)
+                if purchases.hasSubscription {
+                    Button("Manage Subscription") { showManageSubscriptions = true }
+                        .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
+                }
             } else {
                 Button {
                     showPaywall = true
