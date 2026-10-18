@@ -45,9 +45,14 @@ final class LabelStore {
     }
 
     /// 검수 대기 중인 레코드 (신뢰도 높은 순)
+    /// 검토 대기 사진. Pro는 곧 자동 확정될 예측은 빼고, 분류 탭으로 되돌린 사진만 보여 준다.
+    /// (자동 분류 도중 검토 탭에 사진이 잠깐 나타났다 사라지지 않게)
     func pendingReviewRecords(limit: Int) -> [AssetRecord] {
+        let predicate: Predicate<AssetRecord> = engine.autoAppliesPredictions
+            ? #Predicate { $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort }
+            : #Predicate { $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped }
         var descriptor = FetchDescriptor<AssetRecord>(
-            predicate: #Predicate { $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped },
+            predicate: predicate,
             sortBy: [SortDescriptor(\.predictionConfidence, order: .reverse)]
         )
         descriptor.fetchLimit = limit
@@ -61,9 +66,13 @@ final class LabelStore {
         )
         let records = (try? context.fetch(descriptor)) ?? []
         var badges: [String: GalleryView.Badge] = [:]
+        let autoApplies = engine.autoAppliesPredictions
         for record in records {
             if let id = record.labelClassID {
                 badges[record.assetID] = .init(classID: id, isPrediction: false)
+            } else if autoApplies, !record.excludedFromAutoSort {
+                // Pro: 곧 확정될 예측은 배지를 달지 않는다.
+                continue
             } else if let id = record.predictedClassID {
                 badges[record.assetID] = .init(classID: id, isPrediction: true)
             }
@@ -206,12 +215,28 @@ final class LabelStore {
             byClass[classID, default: []].append(record.assetID)
         }
         save()
-        for (classID, assetIDs) in byClass {
-            let target = photoClass(id: classID)
-            let items = assetIDs.map { (assetID: $0, from: PhotoClass?.none) }
-            Task { await albumSync.moveAll(items, to: target) }
-        }
+        queueAutoAlbumMoves(byClass)
         engine.noteAutoApplied()
+    }
+
+    /// 자동 확정은 몇 장마다 일어나므로 사진 앱 앨범 반영은 2초 단위로 모아서 한다.
+    /// (사진 앱 변경이 잦으면 보관함 변경 알림이 계속 와서 화면이 자주 다시 그려진다)
+    @ObservationIgnored private var queuedAutoMoves: [UUID: [String]] = [:]
+    @ObservationIgnored private var autoMoveFlush: Task<Void, Never>?
+
+    private func queueAutoAlbumMoves(_ byClass: [UUID: [String]]) {
+        for (classID, assetIDs) in byClass { queuedAutoMoves[classID, default: []] += assetIDs }
+        guard autoMoveFlush == nil else { return }
+        autoMoveFlush = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            guard let self else { return }
+            let moves = queuedAutoMoves
+            queuedAutoMoves = [:]
+            autoMoveFlush = nil
+            for (classID, assetIDs) in moves {
+                await albumSync.moveAll(assetIDs.map { (assetID: $0, from: PhotoClass?.none) }, to: photoClass(id: classID))
+            }
+        }
     }
 
     func restore(_ snapshot: AssetRecordSnapshot) {

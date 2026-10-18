@@ -88,10 +88,17 @@ final class ClassificationEngine {
         return counts
     }
 
+    /// Pro는 AI 예측을 검토 없이 확정한다. 검토 대기는 사용자가 분류 탭으로 되돌린 사진만 남는다.
+    var autoAppliesPredictions: Bool { purchases.isPro }
+
     func updatePendingCount() {
-        let descriptor = FetchDescriptor<AssetRecord>(
-            predicate: #Predicate { $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped }
-        )
+        let descriptor = autoAppliesPredictions
+            ? FetchDescriptor<AssetRecord>(predicate: #Predicate {
+                $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort
+            })
+            : FetchDescriptor<AssetRecord>(predicate: #Predicate {
+                $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped
+            })
         pendingReviewCount = (try? context.fetchCount(descriptor)) ?? 0
     }
 
@@ -231,17 +238,17 @@ final class ClassificationEngine {
 
             processed += 1
             if processed % 5 == 0 {
+                // Pro는 화면에 '검토 대기'로 알리기 전에 확정해, 검토 탭에 잠깐 나타났다 사라지지 않게 한다.
+                autoApplyIfPro()
                 save()
                 updatePendingCount()
                 predictionsVersion += 1
             }
-            // Pro는 모아서 확정한다. (사진 앱 앨범 변경을 너무 자주 하지 않게)
-            if processed % 25 == 0 { autoApplyIfPro() }
         }
 
+        autoApplyIfPro()
         save()
         predictionsVersion += 1
-        autoApplyIfPro()
         return reason
     }
 
@@ -391,10 +398,10 @@ final class ClassificationEngine {
                 record.predictedAt = nil
             }
         }
+        autoApplyIfPro()
         save()
         updatePendingCount()
         predictionsVersion += 1
-        autoApplyIfPro()
     }
 
     /// 설정(엄격도)이 바뀌었을 때 예측을 다시 계산한다.

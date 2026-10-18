@@ -511,24 +511,9 @@ private struct EngineStatusBanner: View {
             .accessibilityIdentifier("review.upgrade")
     }
 
-    /// 학습·분류 중일 때의 진행률
-    private var progress: Double? {
-        switch engine.phase {
-        case .learning(let done, let total), .classifying(let done, let total):
-            total > 0 ? Double(done) / Double(total) : nil
-        default:
-            nil
-        }
-    }
+    private var progress: Double? { engine.statusProgress }
 
-    private var title: String {
-        switch engine.phase {
-        case .idle: String(localized: "AI auto-sorting is on")
-        case .preparing: String(localized: "Preparing AI…")
-        case .learning(let done, let total): String(localized: "Learning from samples \(done)/\(total)")
-        case .classifying(let done, let total): String(localized: "AI is sorting \(done)/\(total)")
-        }
-    }
+    private var title: String { engine.statusTitle }
 
     private var subtitle: String? {
         if showsFreeLimit, !purchases.isPro, !engine.isRunning,

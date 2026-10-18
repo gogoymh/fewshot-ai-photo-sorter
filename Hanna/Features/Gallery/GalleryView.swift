@@ -69,12 +69,24 @@ struct GalleryView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
+                if engine.isRunning {
+                    sortingProgress
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                        .transition(.opacity)
+                }
                 filterBar
                     .padding(.vertical, 8)
                     .tutorialTarget(isSheet ? nil : .galleryFilters)
                 grid
                     .tutorialTarget(isSheet ? nil : .galleryGrid)
             }
+            // 아래로 당기면 다시 읽고, 새로 찍은 사진이 있으면 자동 분류도 이어서 한다.
+            .refreshable {
+                reload()
+                engine.start()
+            }
+            .animation(.easeInOut(duration: 0.25), value: engine.isRunning)
             .simultaneousGesture(pinchToZoom)
             .sensoryFeedback(.selection, trigger: columnCount)
             .navigationTitle(isSheet ? Text("Sorted photos") : Text("Gallery"))
@@ -127,11 +139,35 @@ struct GalleryView: View {
                 AssetDetailView(asset: asset)
             }
         }
-        .task(id: reloadKey) { reload() }
+        .task(id: reloadKey) {
+            // 자동 분류 중에는 몇 장마다 바뀌므로 잠깐 모았다가 다시 읽는다. (키가 바뀌면 앞의 작업은 취소된다)
+            if engine.isRunning { try? await Task.sleep(for: .seconds(1)) }
+            guard !Task.isCancelled else { return }
+            reload()
+        }
     }
 
     private var reloadKey: String {
         "\(library.changeToken)-\(engine.labelsVersion)-\(engine.predictionsVersion)-\(filter)"
+    }
+
+    /// 자동 분류가 도는 동안 갤러리 숫자가 바뀌는 이유를 보여 준다.
+    private var sortingProgress: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                Text(verbatim: engine.statusTitle)
+                    .font(.footnote.weight(.semibold))
+                    .monospacedDigit()
+                Spacer(minLength: 0)
+            }
+            if let progress = engine.statusProgress {
+                GraduatedScale(value: progress, height: 8)
+            }
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - 필터
