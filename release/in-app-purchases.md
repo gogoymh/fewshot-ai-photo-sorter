@@ -20,6 +20,7 @@ App Store Connect › 앱 › 수익화 › 인앱 구입 / 구독에서 만든�
 - 구독 그룹 안 순위: Yearly(1) → Monthly(2). 같은 그룹이라 서로 업그레이드·다운그레이드된다.
 
 ## 현지화 (표시 이름 / 설명)
+35개 언어 전체: [iap-localizations.json](iap-localizations.json) (App Store Connect API로 입력함). 아래는 영어·한국어.
 | 상품 | en-US | ko |
 | --- | --- | --- |
 | Monthly | Fewshot Pro Monthly / No ads, unlimited classes and sorting. | Fewshot Pro 월간 / 광고 없이 클래스와 자동 분류 무제한 |
@@ -27,5 +28,5 @@ App Store Connect › 앱 › 수익화 › 인앱 구입 / 구독에서 만든�
 | Lifetime | Fewshot Pro Lifetime / Pay once and keep Pro forever. | Fewshot Pro 평생 / 한 번 결제로 Pro를 계속 사용 |
 
 ## 심사 정보 (상품마다)
-- **스크린샷:** Pro 화면(설정 › Pro로 업그레이드). Xcode에서 ▶로 실행하면 `Config/Hanna.storekit`으로 상품이 표시되므로 그 화면을 캡처한다. (명령줄로 설치한 빌드는 상품을 불러오지 못한다.)
+- **스크린샷:** 영어 Pro 화면(요금제·가격·자동 갱신 고지가 보이게). 구독하지 않은 시뮬레이터에서 샌드박스 상품을 불러와 찍는다. 투명도(알파) 채널이 있으면 "IMAGE_INCORRECT_DIMENSIONS"로 거절되므로 RGB로 저장한다.
 - **메모:** Pro unlocks unlimited classes, sorting the whole library at once, background sorting while charging, and removes the native ads shown every 12 photos. Purchase from Settings > Upgrade to Pro. Restore Purchases is in Settings and on the Pro screen.
