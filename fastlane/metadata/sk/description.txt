@@ -1,4 +1,4 @@
-Albumate roztriedi vašu knižnicu fotiek do kategórií, ktoré si zvolíte. Stačí, keď sami roztriedite len pár fotiek.
+Fewshot roztriedi vašu knižnicu fotiek do kategórií, ktoré si zvolíte. Stačí, keď sami roztriedite len pár fotiek.
 
 Ako to funguje
 • Prechádzajte fotky jednu po druhej a ťuknite na kategóriu: Jedlo, Miláčikovia, Cestovanie, Dokumenty alebo akúkoľvek kategóriu, ktorú si vytvoríte.
@@ -9,7 +9,7 @@ Fotografujte priamo do kategórie
 Na karte Fotoaparát vyberte kategóriu a fotografujte vstavaným fotoaparátom. Fotky sa uložia do knižnice už roztriedené.
 
 Zostáva vo vašom zariadení
-Albumate spúšťa model EmbeddingGemma 2 od spoločnosti Google priamo vo vašom iPhone. Vaše fotky sa nikdy nenahrávajú. Model (asi 388 MB) sa stiahne iba raz.
+Fewshot spúšťa model EmbeddingGemma 2 od spoločnosti Google priamo vo vašom iPhone. Vaše fotky sa nikdy nenahrávajú. Model (asi 388 MB) sa stiahne iba raz.
 
 Funguje s aplikáciou Fotky
 Každá kategória dostane zodpovedajúci album v aplikácii Fotky. Vaše pôvodné fotky sa nikdy nepresúvajú ani nemažú.
@@ -20,6 +20,6 @@ Zadarmo a Pro
 
 Predplatné sa automaticky obnovuje, ak ho nezrušíte aspoň 24 hodín pred koncom aktuálneho obdobia. Platba bude stiahnutá z vášho Apple účtu. Predplatné môžete kedykoľvek spravovať alebo zrušiť v nastaveniach účtu App Store.
 Podmienky používania: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Zásady ochrany osobných údajov: https://goyo-drive.github.io/albumate/privacy/
+Zásady ochrany osobných údajov: https://goyo-drive.github.io/fewshot/privacy/
 
 Vytvorené v rámci skupiny No-More-Slops komunity Pseudo Lab.

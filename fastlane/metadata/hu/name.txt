@@ -1,1 +1,1 @@
-Albumate: MI-alapú fotórendező
+Fewshot: Ön 5-öt, MI a többit

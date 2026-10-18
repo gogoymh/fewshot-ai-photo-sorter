@@ -1,4 +1,4 @@
-Albumate lajittelee kuvakirjastosi valitsemiisi kategorioihin, kun olet ensin lajitellut itse vain muutaman kuvan.
+Fewshot lajittelee kuvakirjastosi valitsemiisi kategorioihin, kun olet ensin lajitellut itse vain muutaman kuvan.
 
 Näin se toimii
 • Pyyhkäise kuviasi yksi kerrallaan ja napauta kategoriaa: Ruoka, Lemmikit, Matkat, Asiakirjat tai mikä tahansa itse luomasi kategoria.
@@ -9,7 +9,7 @@ Kuvaa suoraan kategoriaan
 Valitse kategoria Kamera-välilehdellä ja kuvaa sisäänrakennetulla kameralla. Kuvat tallentuvat kuvakirjastoosi valmiiksi lajiteltuina.
 
 Pysyy laitteellasi
-Albumate käyttää Googlen EmbeddingGemma 2 -mallia suoraan iPhonessasi. Kuviasi ei koskaan ladata palvelimelle. Malli (noin 388 Mt) ladataan vain kerran.
+Fewshot käyttää Googlen EmbeddingGemma 2 -mallia suoraan iPhonessasi. Kuviasi ei koskaan ladata palvelimelle. Malli (noin 388 Mt) ladataan vain kerran.
 
 Toimii Kuvat-apin kanssa
 Jokaiselle kategorialle luodaan vastaava albumi Kuvat-appiin. Alkuperäisiä kuviasi ei koskaan siirretä eikä poisteta.
@@ -20,6 +20,6 @@ Ilmainen ja Pro
 
 Tilaukset uusiutuvat automaattisesti, ellei niitä peruta viimeistään 24 tuntia ennen kuluvan jakson päättymistä. Maksu veloitetaan Apple-tililtäsi. Voit hallita tilauksia tai perua ne milloin tahansa App Storen tiliasetuksissa.
 Käyttöehdot: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Tietosuojakäytäntö: https://goyo-drive.github.io/albumate/privacy/
+Tietosuojakäytäntö: https://goyo-drive.github.io/fewshot/privacy/
 
 Tehty osana Pseudo Labin No-More-Slops-ryhmää.

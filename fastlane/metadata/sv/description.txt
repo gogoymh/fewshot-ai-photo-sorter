@@ -1,4 +1,4 @@
-Albumate sorterar ditt bildbibliotek i de kategorier du väljer, efter att du själv har sorterat bara några få bilder.
+Fewshot sorterar ditt bildbibliotek i de kategorier du väljer, efter att du själv har sorterat bara några få bilder.
 
 Så fungerar det
 • Svep igenom dina bilder en i taget och tryck på en kategori: Mat, Husdjur, Resor, Dokument eller vilken kategori du än skapar.
@@ -9,7 +9,7 @@ Fota direkt till en kategori
 Välj en kategori på fliken Kamera och fota med den inbyggda kameran. Bilderna sparas i ditt bibliotek, redan sorterade.
 
 Stannar på din enhet
-Albumate kör Googles modell EmbeddingGemma 2 på din iPhone. Dina bilder laddas aldrig upp. Modellen (cirka 388 MB) laddas ned en gång.
+Fewshot kör Googles modell EmbeddingGemma 2 på din iPhone. Dina bilder laddas aldrig upp. Modellen (cirka 388 MB) laddas ned en gång.
 
 Fungerar med appen Bilder
 Varje kategori får ett motsvarande album i appen Bilder. Dina originalbilder flyttas eller raderas aldrig.
@@ -20,6 +20,6 @@ Gratis och Pro
 
 Prenumerationer förnyas automatiskt om de inte sägs upp minst 24 timmar innan den aktuella perioden slutar. Betalningen debiteras ditt Apple-konto. Du kan när som helst hantera eller säga upp dem i dina kontoinställningar för App Store.
 Användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Integritetspolicy: https://goyo-drive.github.io/albumate/privacy/
+Integritetspolicy: https://goyo-drive.github.io/fewshot/privacy/
 
 Skapad som en del av gruppen No-More-Slops i Pseudo Lab.

@@ -1,1 +1,1 @@
-Albumate: Triedič fotiek s AI
+Fewshot: Trieďte 5, zvyšok AI

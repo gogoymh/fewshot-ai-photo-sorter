@@ -1,1 +1,1 @@
-Albumate: מיון תמונות עם AI
+Fewshot: מיינו 5, ה-AI את השאר

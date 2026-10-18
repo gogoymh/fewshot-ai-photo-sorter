@@ -1,1 +1,1 @@
-Albumate: Pemilah Foto AI
+Fewshot: Pilah 5, sisanya AI

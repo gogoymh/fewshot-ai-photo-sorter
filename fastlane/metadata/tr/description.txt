@@ -1,4 +1,4 @@
-Albumate, yalnızca birkaç fotoğrafı kendiniz sınıflandırdıktan sonra fotoğraf arşivinizi seçtiğiniz kategorilere ayırır.
+Fewshot, yalnızca birkaç fotoğrafı kendiniz sınıflandırdıktan sonra fotoğraf arşivinizi seçtiğiniz kategorilere ayırır.
 
 Nasıl çalışır
 • Fotoğraflarınızı tek tek kaydırın ve bir kategoriye dokunun: Yemek, Evcil Hayvanlar, Seyahat, Belgeler ya da oluşturduğunuz herhangi bir kategori.
@@ -9,7 +9,7 @@ Doğrudan bir kategoriye çekin
 Kamera sekmesinde bir kategori seçin ve yerleşik kamerayla çekin. Fotoğraflarınız arşivinize zaten sınıflandırılmış olarak kaydedilir.
 
 Aygıtınızda kalır
-Albumate, Google'ın EmbeddingGemma 2 modelini iPhone'unuzda çalıştırır. Fotoğraflarınız asla yüklenmez. Model (yaklaşık 388 MB) yalnızca bir kez indirilir.
+Fewshot, Google'ın EmbeddingGemma 2 modelini iPhone'unuzda çalıştırır. Fotoğraflarınız asla yüklenmez. Model (yaklaşık 388 MB) yalnızca bir kez indirilir.
 
 Fotoğraflar uygulamasıyla çalışır
 Her kategori için Fotoğraflar uygulamasında eşleşen bir albüm oluşturulur. Orijinal fotoğraflarınız asla taşınmaz veya silinmez.
@@ -20,6 +20,6 @@ Her kategori için Fotoğraflar uygulamasında eşleşen bir albüm oluşturulur
 
 Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmedikçe otomatik olarak yenilenir. Ödeme Apple Hesabınızdan tahsil edilir. Aboneliklerinizi istediğiniz zaman App Store hesap ayarlarınızdan yönetebilir veya iptal edebilirsiniz.
 Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Gizlilik Politikası: https://goyo-drive.github.io/albumate/privacy/
+Gizlilik Politikası: https://goyo-drive.github.io/fewshot/privacy/
 
 Pseudo Lab No-More-Slops grubunun bir parçası olarak geliştirildi.

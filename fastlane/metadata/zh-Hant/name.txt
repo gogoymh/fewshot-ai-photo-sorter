@@ -1,1 +1,1 @@
-Albumate: AI 照片自動分類整理
+Fewshot: 分類 5 張照片，其餘交給 AI

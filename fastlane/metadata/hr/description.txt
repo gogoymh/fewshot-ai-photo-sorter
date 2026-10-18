@@ -1,4 +1,4 @@
-Albumate razvrstava vaše fotografije u kategorije po vašem izboru. Dovoljno je da sami razvrstate nekoliko fotografija.
+Fewshot razvrstava vaše fotografije u kategorije po vašem izboru. Dovoljno je da sami razvrstate nekoliko fotografija.
 
 Kako funkcionira
 • Listajte fotografije jednu po jednu i dodirnite kategoriju: Hrana, Ljubimci, Putovanja, Dokumenti ili bilo koju kategoriju koju sami stvorite.
@@ -9,7 +9,7 @@ Snimajte izravno u kategoriju
 Odaberite kategoriju na kartici Kamera i snimajte ugrađenom kamerom. Fotografije se spremaju već razvrstane.
 
 Ostaje na vašem uređaju
-Albumate pokreće Googleov model EmbeddingGemma 2 na vašem iPhoneu. Vaše fotografije nikad se ne prenose na internet. Model (oko 388 MB) preuzima se samo jednom.
+Fewshot pokreće Googleov model EmbeddingGemma 2 na vašem iPhoneu. Vaše fotografije nikad se ne prenose na internet. Model (oko 388 MB) preuzima se samo jednom.
 
 Radi s Appleovom aplikacijom za fotografije
 Svaka kategorija dobiva odgovarajući album u aplikaciji za fotografije. Vaše izvorne fotografije nikad se ne premještaju ni brišu.
@@ -20,6 +20,6 @@ Besplatno i Pro
 
 Pretplate se automatski obnavljaju ako se ne otkažu najmanje 24 sata prije kraja tekućeg razdoblja. Naplata se tereti vašem Apple računu. Pretplatama možete upravljati ili ih otkazati u bilo kojem trenutku u postavkama računa za App Store.
 Uvjeti korištenja: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Pravila privatnosti: https://goyo-drive.github.io/albumate/privacy/
+Pravila privatnosti: https://goyo-drive.github.io/fewshot/privacy/
 
 Izrađeno u sklopu grupe No-More-Slops zajednice Pseudo Lab.

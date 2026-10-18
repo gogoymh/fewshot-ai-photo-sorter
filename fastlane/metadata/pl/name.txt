@@ -1,1 +1,1 @@
-Albumate: Sortowanie zdjęć AI
+Fewshot: Posortuj 5, resztę AI

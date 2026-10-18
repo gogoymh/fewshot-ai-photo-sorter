@@ -1,4 +1,4 @@
-Albumate sorts your photo library into the classes you choose, after you sort just a few photos yourself.
+Fewshot sorts your photo library into the classes you choose, after you sort just a few photos yourself.
 
 How it works
 • Swipe through your photos one at a time and tap a class: Food, Pets, Travel, Documents, or any class you create.
@@ -9,7 +9,7 @@ Shoot straight into a class
 Pick a class in the Camera tab and shoot with the built-in camera. Your photos are saved to your library already sorted.
 
 Stays on your device
-Albumate runs Google's EmbeddingGemma 2 model on your iPhone. Your photos are never uploaded. The model (about 388 MB) downloads once.
+Fewshot runs Google's EmbeddingGemma 2 model on your iPhone. Your photos are never uploaded. The model (about 388 MB) downloads once.
 
 Works with the Photos app
 Each class gets a matching album in the Photos app. Your original photos are never moved or deleted.
@@ -20,6 +20,6 @@ Free and Pro
 
 Subscriptions renew automatically unless canceled at least 24 hours before the current period ends. Payment is charged to your Apple Account. You can manage or cancel anytime in your App Store account settings.
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://goyo-drive.github.io/albumate/privacy/
+Privacy Policy: https://goyo-drive.github.io/fewshot/privacy/
 
 Made as part of the Pseudo Lab No-More-Slops group.

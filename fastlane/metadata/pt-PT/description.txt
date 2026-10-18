@@ -1,4 +1,4 @@
-O Albumate classifica a tua fototeca nas categorias que escolheres. Só tens de classificar algumas fotos tu mesmo.
+O Fewshot classifica a tua fototeca nas categorias que escolheres. Só tens de classificar algumas fotos tu mesmo.
 
 Como funciona
 • Passa pelas fotos uma a uma e toca numa categoria: Comida, Animais, Viagens, Documentos ou qualquer categoria que cries.
@@ -9,7 +9,7 @@ Fotografa diretamente para uma categoria
 Escolhe uma categoria no separador Câmara e fotografa com a câmara integrada. As tuas fotos são guardadas na fototeca já classificadas.
 
 Fica no teu dispositivo
-O Albumate executa o modelo EmbeddingGemma 2 da Google no teu iPhone. As tuas fotos nunca são carregadas para lado nenhum. O modelo (cerca de 388 MB) é descarregado uma única vez.
+O Fewshot executa o modelo EmbeddingGemma 2 da Google no teu iPhone. As tuas fotos nunca são carregadas para lado nenhum. O modelo (cerca de 388 MB) é descarregado uma única vez.
 
 Funciona com a app Fotos
 Cada categoria tem um álbum correspondente na app Fotos. As tuas fotos originais nunca são movidas nem apagadas.
@@ -20,6 +20,6 @@ Gratuito e Pro
 
 As subscrições são renovadas automaticamente, exceto se forem canceladas pelo menos 24 horas antes do fim do período atual. O pagamento é cobrado na tua Conta Apple. Podes gerir ou cancelar a qualquer momento nas definições da tua conta da App Store.
 Termos de utilização: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Política de privacidade: https://goyo-drive.github.io/albumate/privacy/
+Política de privacidade: https://goyo-drive.github.io/fewshot/privacy/
 
 Feito no âmbito do grupo No-More-Slops do Pseudo Lab.

@@ -1,1 +1,1 @@
-Albumate: Organizador com IA
+Fewshot: Separa 5, IA o resto

@@ -1,1 +1,1 @@
-Albumate: Ordena fotos amb IA
+Fewshot: Ordena 5, IA la resta

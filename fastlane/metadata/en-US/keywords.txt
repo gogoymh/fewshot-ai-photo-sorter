@@ -1,1 +1,1 @@
-photo organizer,sort photos,gallery,album,classify,swipe,camera roll,categories,tags,ai,cleanup
+organizer,gallery,classify,swipe,camera roll,categories,tags,cleanup,pictures,images,folders,library

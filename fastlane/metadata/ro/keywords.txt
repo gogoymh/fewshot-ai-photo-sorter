@@ -1,1 +1,1 @@
-fotografii,organizator,galerie,album,categorii,curățare,etichete,clasificare,swipe,imagini,foto
+poze,fotografii,organizator,galerie,sortare,categorii,curățare,etichete,clasificare,swipe,imagini

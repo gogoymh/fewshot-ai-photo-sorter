@@ -1,1 +1,1 @@
-zdjęcia,fotki,organizer,galeria,album,kategorie,porządkowanie,rolka,tagi,przesuń,klasyfikacja,foto
+zdjęcia,fotki,organizer,galeria,sortowanie,kategorie,porządkowanie,rolka,tagi,przesuń,foto,foldery

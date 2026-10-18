@@ -1,1 +1,1 @@
-foto,galeri,albüm,düzenleyici,kategori,temizleme,arşiv,etiket,kaydırma,yapay zeka,ai,resimler
+foto,galeri,düzenleyici,kategori,temizleme,arşiv,etiket,kaydırma,yapay zeka,ai,resimler,klasör

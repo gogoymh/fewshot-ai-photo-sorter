@@ -1,4 +1,4 @@
-Albumate는 내가 정한 클래스대로 사진 보관함을 정리해요. 몇 장만 직접 분류하면 나머지는 AI가 해요.
+Fewshot은 내가 정한 클래스대로 사진 보관함을 정리해요. 몇 장만 직접 분류하면 나머지는 AI가 해요.
 
 이렇게 써요
 • 사진을 한 장씩 넘기며 알맞은 클래스를 탭하세요. 음식, 반려동물, 여행, 문서처럼 원하는 클래스를 직접 만들 수 있어요.
@@ -9,7 +9,7 @@ Albumate는 내가 정한 클래스대로 사진 보관함을 정리해요. 몇 
 카메라 탭에서 클래스를 고르고 기본 카메라로 찍으세요. 사진이 분류된 채로 보관함에 저장돼요.
 
 사진은 기기 안에서만
-Albumate는 Google의 EmbeddingGemma 2 모델을 iPhone에서 직접 실행해요. 사진을 업로드하지 않아요. 모델(약 388MB)은 처음 한 번만 받아요.
+Fewshot은 Google의 EmbeddingGemma 2 모델을 iPhone에서 직접 실행해요. 사진을 업로드하지 않아요. 모델(약 388MB)은 처음 한 번만 받아요.
 
 사진 앱과 함께
 클래스마다 같은 이름의 앨범이 사진 앱에 생겨요. 원본 사진은 옮기거나 지우지 않아요.
@@ -20,6 +20,6 @@ Albumate는 Google의 EmbeddingGemma 2 모델을 iPhone에서 직접 실행해�
 
 구독은 현재 기간이 끝나기 최소 24시간 전에 해지하지 않으면 자동으로 갱신돼요. 결제는 Apple 계정으로 청구돼요. App Store 계정 설정에서 언제든 관리하거나 해지할 수 있어요.
 이용약관: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-개인정보처리방침: https://goyo-drive.github.io/albumate/privacy/
+개인정보처리방침: https://goyo-drive.github.io/fewshot/privacy/
 
 이 앱은 가짜연구소(Pseudo Lab) No-More-Slops 그룹 활동의 일환으로 제작되었습니다.

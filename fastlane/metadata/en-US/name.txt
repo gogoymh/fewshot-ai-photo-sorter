@@ -1,1 +1,1 @@
-Albumate: AI Photo Sorter
+Fewshot: Sort 5, AI Does Rest

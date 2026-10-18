@@ -2,7 +2,7 @@
 
 - **저장소:** Pseudo-Lab/no-more-slops
 - **브랜치:** `auto-application/app-store-release` (로컬 커밋, 아직 푸시 안 함)
-- **추가 파일:** `skills/app-store-release/`, `examples/app-store/albumate/`
+- **추가 파일:** `skills/app-store-release/`, `examples/app-store/fewshot/`
 - **남은 일:** 출시 후 App Store 링크, 1주차 지표, 동료 리뷰 링크를 채운다. README의 제작 스킬 표에 한 줄을 추가한다.
 
 ---
@@ -26,11 +26,11 @@
   - UI 테스트로 언어별 6.9인치 스크린샷을 만든다. 사진은 CC0/PD 후보를 시트로 보고 고른다 (`fetch_screenshot_photos.py`)
   - 이름 후보의 동명 앱 확인 (`app_name_check.py`), 번역 누락 검사 (`check_strings.py`)
   - 플랫폼 집계만으로 실사용 지표를 정의한다 (`references/metrics.md`)
-- `examples/app-store/albumate/`: 이 skill을 Fewshot에 적용한 입력과 재현 방법
+- `examples/app-store/fewshot/`: 이 skill을 Fewshot에 적용한 입력과 재현 방법
 - 커밋: _푸시 후 해시_
 
 ### 재현 방법
-`examples/app-store/albumate/README.md`의 순서. 환경: macOS, Xcode 26.6, iOS 26.5 시뮬레이터, Python 3.12 + Pillow, Claude Opus 5.5 (Claude Code).
+`examples/app-store/fewshot/README.md`의 순서. 환경: macOS, Xcode 26.6, iOS 26.5 시뮬레이터, Python 3.12 + Pillow, Claude Opus 5.5 (Claude Code).
 한계: 현지화 문구와 사진 고르기는 실행마다 달라질 수 있고, 사진 검색 결과도 시간에 따라 바뀐다. App Store Connect 계정 작업(앱 등록, 계약, 상품, 업로드)은 수동이다.
 
 ### 개선 근거

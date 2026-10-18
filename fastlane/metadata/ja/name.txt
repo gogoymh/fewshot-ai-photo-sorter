@@ -1,1 +1,1 @@
-Albumate: AIで写真を自動仕分け
+Fewshot: 5枚仕分ければ、あとはAIにおまかせ

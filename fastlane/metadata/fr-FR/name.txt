@@ -1,1 +1,1 @@
-Albumate: Tri de photos par IA
+Fewshot: Triez 5, l’IA finit

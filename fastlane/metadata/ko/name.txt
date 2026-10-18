@@ -1,1 +1,1 @@
-Albumate: AI 사진 분류
+Fewshot: 5장만 분류, 나머지는 AI

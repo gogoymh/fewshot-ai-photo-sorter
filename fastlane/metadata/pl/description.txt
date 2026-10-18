@@ -1,4 +1,4 @@
-Albumate sortuje Twoją bibliotekę zdjęć według wybranych przez Ciebie kategorii. Wystarczy samodzielnie posortować kilka zdjęć.
+Fewshot sortuje Twoją bibliotekę zdjęć według wybranych przez Ciebie kategorii. Wystarczy samodzielnie posortować kilka zdjęć.
 
 Jak to działa
 • Przeglądaj zdjęcia jedno po drugim i stuknij kategorię: Jedzenie, Zwierzaki, Podróże, Dokumenty lub dowolną kategorię, którą utworzysz.
@@ -9,7 +9,7 @@ Rób zdjęcia od razu do kategorii
 Wybierz kategorię na karcie Aparat i rób zdjęcia wbudowanym aparatem. Zdjęcia zapisują się w bibliotece już posortowane.
 
 Zostaje na Twoim urządzeniu
-Albumate uruchamia model EmbeddingGemma 2 od Google na Twoim iPhonie. Twoje zdjęcia nigdy nie są wysyłane. Model (ok. 388 MB) pobiera się tylko raz.
+Fewshot uruchamia model EmbeddingGemma 2 od Google na Twoim iPhonie. Twoje zdjęcia nigdy nie są wysyłane. Model (ok. 388 MB) pobiera się tylko raz.
 
 Działa z aplikacją Zdjęcia
 Każda kategoria ma odpowiadający jej album w aplikacji Zdjęcia. Twoje oryginalne zdjęcia nigdy nie są przenoszone ani usuwane.
@@ -20,6 +20,6 @@ Wersja bezpłatna i Pro
 
 Subskrypcje odnawiają się automatycznie, jeśli nie zostaną anulowane co najmniej 24 godziny przed końcem bieżącego okresu. Płatność jest pobierana z Twojego Konta Apple. Subskrypcjami możesz zarządzać lub anulować je w dowolnej chwili w ustawieniach konta App Store.
 Warunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Polityka prywatności: https://goyo-drive.github.io/albumate/privacy/
+Polityka prywatności: https://goyo-drive.github.io/fewshot/privacy/
 
 Powstało w ramach grupy No-More-Slops w Pseudo Lab.

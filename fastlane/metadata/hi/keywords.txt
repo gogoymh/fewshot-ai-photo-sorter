@@ -1,1 +1,1 @@
-photo,gallery,album,organizer,sort,गैलरी,एल्बम,तस्वीरें,कैटेगरी,क्लीनअप,कैमरा,टैग,छँटाई
+photo,gallery,album,organizer,sort,गैलरी,तस्वीरें,कैटेगरी,क्लीनअप,कैमरा,टैग,छँटाई,फ़ोल्डर,श्रेणी

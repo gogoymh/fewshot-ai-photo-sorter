@@ -1,1 +1,1 @@
-Albumate: YZ Fotoğraf Ayırıcı
+Fewshot: 5 ayır, gerisi YZ'de

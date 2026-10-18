@@ -1,4 +1,4 @@
-A Albumate az Ön által választott kategóriákba sorolja a fotókönyvtárát. Ehhez csak néhány fotót kell saját kezűleg besorolnia.
+A Fewshot az Ön által választott kategóriákba sorolja a fotókönyvtárát. Ehhez csak néhány fotót kell saját kezűleg besorolnia.
 
 Így működik
 • Lapozza végig a fotóit egyenként, és koppintson egy kategóriára: Étel, Háziállatok, Utazás, Dokumentumok vagy bármilyen saját kategória.
@@ -9,7 +9,7 @@ Fotózzon egyenesen egy kategóriába
 Válasszon kategóriát a Kamera lapon, és fotózzon a beépített kamerával. A fotók már besorolva kerülnek a könyvtárába.
 
 Az eszközén marad
-A Albumate a Google EmbeddingGemma 2 modelljét futtatja az iPhone-ján. A fotóit sosem tölti fel. A modell (kb. 388 MB) csak egyszer töltődik le.
+A Fewshot a Google EmbeddingGemma 2 modelljét futtatja az iPhone-ján. A fotóit sosem tölti fel. A modell (kb. 388 MB) csak egyszer töltődik le.
 
 Együttműködik a Fotók appal
 Minden kategóriához tartozik egy megfelelő album a Fotók appban. Az eredeti fotóit sosem helyezi át és nem törli.
@@ -20,6 +20,6 @@ Ingyenes és Pro
 
 Az előfizetések automatikusan megújulnak, hacsak legalább 24 órával az aktuális időszak vége előtt le nem mondja őket. A díj az Apple-fiókját terheli. Előfizetéseit bármikor kezelheti vagy lemondhatja az App Store-fiókja beállításaiban.
 Felhasználási feltételek: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Adatvédelmi irányelvek: https://goyo-drive.github.io/albumate/privacy/
+Adatvédelmi irányelvek: https://goyo-drive.github.io/fewshot/privacy/
 
 A Pseudo Lab No-More-Slops csoportjának részeként készült.

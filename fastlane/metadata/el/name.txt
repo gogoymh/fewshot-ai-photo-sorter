@@ -1,1 +1,1 @@
-Albumate: Ταξινόμηση με AI
+Fewshot: 5 εσύ, τα άλλα το AI

@@ -1,1 +1,1 @@
-Albumate: Sortare poze cu AI
+Fewshot: Sortează 5, AI restul

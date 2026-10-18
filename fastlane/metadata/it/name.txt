@@ -1,1 +1,1 @@
-Albumate: Smista foto con l'IA
+Fewshot: Smista 5, IA il resto

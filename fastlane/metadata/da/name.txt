@@ -1,1 +1,1 @@
-Albumate: AI-fotosortering
+Fewshot: Sortér 5, AI resten

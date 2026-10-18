@@ -1,4 +1,4 @@
-Albumate mengisih pustaka foto anda ke dalam kategori pilihan anda, selepas anda sendiri mengisih hanya beberapa foto.
+Fewshot mengisih pustaka foto anda ke dalam kategori pilihan anda, selepas anda sendiri mengisih hanya beberapa foto.
 
 Cara ia berfungsi
 • Leret foto anda satu demi satu dan ketik satu kategori: Makanan, Haiwan Peliharaan, Pelancongan, Dokumen atau mana-mana kategori yang anda cipta.
@@ -9,7 +9,7 @@ Ambil gambar terus ke dalam kategori
 Pilih kategori dalam tab Kamera dan ambil gambar dengan kamera terbina dalam. Foto anda disimpan ke pustaka dalam keadaan sudah diisih.
 
 Kekal pada peranti anda
-Albumate menjalankan model EmbeddingGemma 2 daripada Google pada iPhone anda. Foto anda tidak pernah dimuat naik. Model (kira-kira 388 MB) dimuat turun sekali sahaja.
+Fewshot menjalankan model EmbeddingGemma 2 daripada Google pada iPhone anda. Foto anda tidak pernah dimuat naik. Model (kira-kira 388 MB) dimuat turun sekali sahaja.
 
 Berfungsi dengan app Foto
 Setiap kategori mendapat album yang sepadan dalam app Foto. Foto asal anda tidak pernah dialihkan atau dipadamkan.
@@ -20,6 +20,6 @@ Percuma dan Pro
 
 Langganan diperbaharui secara automatik melainkan dibatalkan sekurang-kurangnya 24 jam sebelum tempoh semasa tamat. Bayaran dicaj pada Akaun Apple anda. Anda boleh mengurus atau membatalkannya pada bila-bila masa dalam seting akaun App Store anda.
 Terma Penggunaan: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Dasar Privasi: https://goyo-drive.github.io/albumate/privacy/
+Dasar Privasi: https://goyo-drive.github.io/fewshot/privacy/
 
 Dihasilkan sebagai sebahagian daripada kumpulan No-More-Slops di Pseudo Lab.

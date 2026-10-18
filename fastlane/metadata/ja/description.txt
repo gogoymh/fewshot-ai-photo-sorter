@@ -1,4 +1,4 @@
-Albumate は、あなたが数枚の写真を仕分けるだけで、写真ライブラリを好きなカテゴリに自動で仕分けます。
+Fewshot は、あなたが数枚の写真を仕分けるだけで、写真ライブラリを好きなカテゴリに自動で仕分けます。
 
 使い方
 • 写真を1枚ずつスワイプして、カテゴリをタップします。食べ物、ペット、旅行、書類のほか、自分で作ったカテゴリも使えます。
@@ -9,7 +9,7 @@ Albumate は、あなたが数枚の写真を仕分けるだけで、写真ラ�
 カメラタブでカテゴリを選び、内蔵カメラで撮影できます。写真は仕分け済みの状態でライブラリに保存されます。
 
 写真はデバイスの中だけ
-Albumate は Google の EmbeddingGemma 2 モデルを iPhone 上で実行します。写真がアップロードされることはありません。モデル（約388 MB）のダウンロードは初回の1回だけです。
+Fewshot は Google の EmbeddingGemma 2 モデルを iPhone 上で実行します。写真がアップロードされることはありません。モデル（約388 MB）のダウンロードは初回の1回だけです。
 
 「写真」アプリと連携
 カテゴリごとに対応するアルバムが「写真」アプリに作られます。元の写真が移動されたり削除されたりすることはありません。
@@ -20,6 +20,6 @@ Albumate は Google の EmbeddingGemma 2 モデルを iPhone 上で実行しま�
 
 サブスクリプションは、現在の期間が終了する24時間前までにキャンセルしない限り自動的に更新されます。お支払いはApple Accountに請求されます。App Storeのアカウント設定からいつでも管理・キャンセルできます。
 利用規約：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-プライバシーポリシー：https://goyo-drive.github.io/albumate/privacy/
+プライバシーポリシー：https://goyo-drive.github.io/fewshot/privacy/
 
 Pseudo Lab の No-More-Slops グループの一環として制作しました。

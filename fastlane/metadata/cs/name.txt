@@ -1,1 +1,1 @@
-Albumate: Třídění fotek s AI
+Fewshot: Třiďte 5, zbytek AI

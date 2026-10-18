@@ -1,1 +1,1 @@
-Albumate: KI-bildesortering
+Fewshot: Sorter 5, KI resten

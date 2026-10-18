@@ -1,1 +1,1 @@
-Albumate: Phân loại ảnh AI
+Fewshot: Xếp 5 ảnh, AI làm nốt

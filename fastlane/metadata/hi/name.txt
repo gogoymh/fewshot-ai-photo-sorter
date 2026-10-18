@@ -1,1 +1,1 @@
-Albumate: AI फ़ोटो सॉर्टर
+Fewshot: 5 आप छाँटें, बाकी AI

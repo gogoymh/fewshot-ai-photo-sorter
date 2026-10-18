@@ -1,1 +1,1 @@
-classificar,organitzar,galeria,àlbum,fototeca,categories,netejar,imatges,etiquetes,carpetes,endreçar
+classificar,organitzar,galeria,fototeca,categories,netejar,imatges,etiquetes,carpetes,endreçar

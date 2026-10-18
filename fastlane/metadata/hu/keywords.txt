@@ -1,1 +1,1 @@
-fotók,képek,galéria,album,kategóriák,rendszerezés,besorolás,fotókönyvtár,címkék,ai,osztályozás
+fotók,képek,galéria,fotórendező,kategóriák,rendszerezés,besorolás,fotókönyvtár,címkék,ai,osztályozás

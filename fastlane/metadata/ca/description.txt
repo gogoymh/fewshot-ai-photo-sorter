@@ -1,4 +1,4 @@
-Albumate classifica la teva fototeca en les categories que triïs. Només cal que classifiquis tu unes quantes fotos.
+Fewshot classifica la teva fototeca en les categories que triïs. Només cal que classifiquis tu unes quantes fotos.
 
 Com funciona
 • Passa les fotos d'una en una i toca una categoria: Menjar, Mascotes, Viatges, Documents o qualsevol categoria que creïs.
@@ -9,7 +9,7 @@ Fes fotos directament en una categoria
 Tria una categoria a la pestanya Càmera i fes fotos amb la càmera integrada. Les fotos es desen a la fototeca ja classificades.
 
 Es queda al teu dispositiu
-Albumate executa el model EmbeddingGemma 2 de Google al teu iPhone. Les teves fotos no es pugen mai enlloc. El model (uns 388 MB) es baixa una sola vegada.
+Fewshot executa el model EmbeddingGemma 2 de Google al teu iPhone. Les teves fotos no es pugen mai enlloc. El model (uns 388 MB) es baixa una sola vegada.
 
 Funciona amb l'app Fotos
 Cada categoria té un àlbum corresponent a l'app Fotos. Les fotos originals mai no es mouen ni s'eliminen.
@@ -20,6 +20,6 @@ Gratis i Pro
 
 Les subscripcions es renoven automàticament tret que es cancel·lin com a mínim 24 hores abans que acabi el període actual. El pagament es carrega al teu compte d'Apple. Pots gestionar-les o cancel·lar-les en qualsevol moment a la configuració del teu compte de l'App Store.
 Condicions d'ús: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Política de privadesa: https://goyo-drive.github.io/albumate/privacy/
+Política de privadesa: https://goyo-drive.github.io/fewshot/privacy/
 
 Fet com a part del grup No-More-Slops de Pseudo Lab.

@@ -1,1 +1,1 @@
-Albumate: AI sortiranje slika
+Fewshot: Sredite 5, AI ostalo

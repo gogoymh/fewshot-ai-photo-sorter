@@ -1,1 +1,1 @@
-Fotos,Bilder,ordnen,Galerie,Alben,aufräumen,Kategorien,Mediathek,Kamerarolle,wischen,Tags,Organizer
+Fotos,Bilder,sortieren,Galerie,Alben,aufräumen,Kategorien,Mediathek,Kamerarolle,wischen,Organizer

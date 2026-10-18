@@ -1,1 +1,1 @@
-classificar,galeria,álbum,fototeca,categorias,limpar,imagens,etiquetas,pastas,arrumar,ordenar
+organizar,classificar,galeria,fototeca,categorias,limpar,imagens,etiquetas,pastas,arrumar,ordenar

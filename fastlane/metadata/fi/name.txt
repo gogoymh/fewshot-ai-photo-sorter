@@ -1,1 +1,1 @@
-Albumate: AI-kuvajärjestäjä
+Fewshot: 5 itse, tekoäly loput

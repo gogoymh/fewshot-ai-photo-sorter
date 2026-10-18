@@ -1,4 +1,4 @@
-Albumate memilah perpustakaan foto Anda ke dalam kategori pilihan Anda, cukup setelah Anda memilah sendiri beberapa foto.
+Fewshot memilah perpustakaan foto Anda ke dalam kategori pilihan Anda, cukup setelah Anda memilah sendiri beberapa foto.
 
 Cara kerjanya
 • Geser foto Anda satu per satu dan ketuk kategori: Makanan, Hewan Peliharaan, Perjalanan, Dokumen, atau kategori apa pun yang Anda buat.
@@ -9,7 +9,7 @@ Langsung memotret ke kategori
 Pilih kategori di tab Kamera dan potret dengan kamera bawaan. Foto Anda tersimpan di perpustakaan dalam keadaan sudah terpilah.
 
 Tetap di perangkat Anda
-Albumate menjalankan model EmbeddingGemma 2 dari Google di iPhone Anda. Foto Anda tidak pernah diunggah. Model (sekitar 388 MB) hanya diunduh sekali.
+Fewshot menjalankan model EmbeddingGemma 2 dari Google di iPhone Anda. Foto Anda tidak pernah diunggah. Model (sekitar 388 MB) hanya diunduh sekali.
 
 Bekerja dengan app Foto
 Setiap kategori mendapatkan album yang sesuai di app Foto. Foto asli Anda tidak pernah dipindahkan atau dihapus.
@@ -20,6 +20,6 @@ Gratis dan Pro
 
 Langganan diperpanjang secara otomatis kecuali dibatalkan setidaknya 24 jam sebelum periode saat ini berakhir. Pembayaran ditagihkan ke Akun Apple Anda. Anda dapat mengelola atau membatalkannya kapan saja di pengaturan akun App Store Anda.
 Ketentuan Penggunaan: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Kebijakan Privasi: https://goyo-drive.github.io/albumate/privacy/
+Kebijakan Privasi: https://goyo-drive.github.io/fewshot/privacy/
 
 Dibuat sebagai bagian dari grup No-More-Slops di Pseudo Lab.
