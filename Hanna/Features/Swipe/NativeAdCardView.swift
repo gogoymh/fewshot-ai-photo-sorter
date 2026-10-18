@@ -5,7 +5,7 @@ import UIKit
 /// 사진 카드 사이에 끼워 넣는 AdMob 네이티브 광고 카드
 struct NativeAdCardView: View {
     let ad: NativeAd
-    /// 맨 위 카드일 때만 SDK에 광고를 등록한다.
+    /// 맨 위 카드일 때만 SDK에 광고를 등록한다. (실제 등록은 카드가 제 크기로 멈춘 뒤, SizedNativeAdView)
     /// 뒤 카드는 축소·이동된 상태라, 이때 등록하면 에셋이 광고 뷰 밖에 있는 것으로 측정된다.
     var isActive: Bool
     /// 광고 SDK의 UIKit 뷰가 터치를 가져가서 SwiftUI 드래그가 오지 않는다. 세로 드래그를 UIKit에서 받아 넘긴다.
@@ -149,6 +149,8 @@ private struct NativeAdContainer: UIViewRepresentable {
         }
         if isActive {
             adView.register(ad)
+        } else {
+            adView.cancelPendingRegistration()
         }
     }
 }
@@ -182,31 +184,72 @@ final class DragForwarder: NSObject, UIGestureRecognizerDelegate {
     }
 }
 
-/// 에셋 위치가 확정된 뒤에만 SDK에 광고를 등록한다.
-/// 크기가 0이거나 하위 스택이 배치되기 전에 등록하면 SDK가 에셋이 광고 뷰 밖에 있다고 판단한다.
+/// 카드가 제 크기·제자리에 멈춘 뒤에만 SDK에 광고를 등록한다.
+///
+/// SDK는 등록 순간 광고 뷰의 화면상 크기와, 광고 뷰 좌표로 잰 에셋 위치를 비교한다.
+/// 뒤 카드(94%)에서 앞으로 올라오는 애니메이션 도중에 등록하면 광고 뷰는 축소된 크기로, 에셋은 원래 크기로 재져
+/// 검사기가 "Advertiser assets outside native ad view"로 판정한다. 그래서 화면 프레임마다 확인하다가
+/// 화면상 크기가 bounds와 같아지고 위치가 멈추면 등록한다.
 final class SizedNativeAdView: NativeAdView {
     /// 에셋 뷰에 채워 넣은 광고 (등록 여부와 별개)
     var displayedAd: NativeAd?
     private var pendingAd: NativeAd?
+    private var settleLink: CADisplayLink?
+    private var lastFrameInWindow: CGRect?
+    private var waitStarted: CFTimeInterval = 0
+    /// 끝내 멈추지 않으면 이 시간 뒤에는 등록한다. (노출이 빠지지 않게)
+    private static let settleTimeout: CFTimeInterval = 1.5
 
     func register(_ ad: NativeAd) {
         guard nativeAd !== ad, pendingAd !== ad else { return }
         pendingAd = ad
-        setNeedsLayout()
+        guard settleLink == nil else { return }
+        lastFrameInWindow = nil
+        waitStarted = CACurrentMediaTime()
+        let link = CADisplayLink(target: WeakTicker(self), selector: #selector(WeakTicker.tick))
+        link.add(to: .main, forMode: .common)
+        settleLink = link
     }
 
-    override func didMoveToWindow() {
-        super.didMoveToWindow()
-        if pendingAd != nil { setNeedsLayout() }
+    /// 앞 카드에서 내려오면 기다리던 등록을 취소한다.
+    func cancelPendingRegistration() {
+        pendingAd = nil
+        settleLink?.invalidate()
+        settleLink = nil
     }
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        guard let pendingAd, window != nil, bounds.width > 0, bounds.height > 0 else { return }
-        self.pendingAd = nil
+    fileprivate func checkSettled() {
+        guard let ad = pendingAd else { return cancelPendingRegistration() }
+        guard window != nil, bounds.width > 0, bounds.height > 0 else {
+            lastFrameInWindow = nil
+            return
+        }
+        layoutIfNeeded()
+        let frame = convert(bounds, to: nil)
+        defer { lastFrameInWindow = frame }
+        let unscaled = abs(frame.width - bounds.width) < 0.5 && abs(frame.height - bounds.height) < 0.5
+        let still = lastFrameInWindow.map { abs($0.minX - frame.minX) < 0.5 && abs($0.minY - frame.minY) < 0.5 } ?? false
+        let timedOut = CACurrentMediaTime() - waitStarted > Self.settleTimeout
+        guard (unscaled && still) || timedOut else { return }
+        cancelPendingRegistration()
         // 중첩된 스택 안의 에셋 뷰까지 자리를 잡은 뒤에 등록한다.
         for subview in subviews { subview.layoutIfNeeded() }
-        nativeAd = pendingAd
+        nativeAd = ad
+    }
+
+    deinit {
+        settleLink?.invalidate()
+    }
+}
+
+/// CADisplayLink가 광고 뷰를 붙잡지 않도록 약하게 참조한다.
+private final class WeakTicker: NSObject {
+    weak var view: SizedNativeAdView?
+    init(_ view: SizedNativeAdView) { self.view = view }
+
+    @objc func tick(_ link: CADisplayLink) {
+        guard let view else { return link.invalidate() }
+        view.checkSettled()
     }
 }
 

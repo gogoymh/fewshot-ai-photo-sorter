@@ -66,7 +66,6 @@ final class DeckModel {
     /// origin부터 훑은 장수
     @ObservationIgnored private var cursor = 0
     @ObservationIgnored private var seen: Set<String> = []
-    @ObservationIgnored private var cardsSinceAd = 0
 
     @ObservationIgnored private let library: PhotoLibrary
     @ObservationIgnored private let labels: LabelStore
@@ -146,7 +145,6 @@ final class DeckModel {
         case .labeling: fillLabeling()
         case .review: fillReview()
         }
-        insertAdIfDue()
     }
 
     private var photoCount: Int { cards.filter { !$0.isAd }.count }
@@ -197,14 +195,13 @@ final class DeckModel {
         isExhausted = cards.isEmpty
     }
 
+    /// 사진을 넘긴 덱에만 광고를 넣는다. 보고 있지 않은 탭의 덱이 다시 채워지면서 광고를 가져가지 않게 한다.
     private func insertAdIfDue() {
         guard !purchases.isPro,
-              cardsSinceAd >= AppConfig.Ads.cardInterval,
               !cards.isEmpty,
               !cards.contains(where: \.isAd),
-              let ad = ads.takeAd() else { return }
+              let ad = ads.takeAdIfDue() else { return }
         cards.insert(.ad(id: UUID(), ad: ad), at: min(1, cards.count))
-        cardsSinceAd = 0
     }
 
     // MARK: - 동작
@@ -254,7 +251,8 @@ final class DeckModel {
         history.append(HistoryEntry(card: card, snapshot: snapshot))
         if history.count > 30 { history.removeFirst(history.count - 30) }
         sessionCount += 1
-        cardsSinceAd += 1
+        ads.notePhotoPassed()
         fill()
+        insertAdIfDue()
     }
 }

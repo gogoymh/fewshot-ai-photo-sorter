@@ -19,6 +19,8 @@ final class AdManager: NSObject {
     @ObservationIgnored private var queue: [NativeAd] = []
     @ObservationIgnored private var loader: AdLoader?
     @ObservationIgnored private var isStarting = false
+    /// 분류·검토 탭에서 넘긴 사진 수를 합쳐 센다. 두 탭을 오가도 `AppConfig.Ads.cardInterval`장마다 광고가 나온다.
+    @ObservationIgnored private var photosSinceAd = 0
     @ObservationIgnored private let logger = Logger(subsystem: AppConfig.bundleID, category: "Ads")
 
     var hasAd: Bool { loadedAdCount > 0 }
@@ -47,8 +49,20 @@ final class AdManager: NSObject {
         preload()
     }
 
+    /// 사진 카드 한 장을 넘겼을 때 (분류·검토 탭 공통)
+    func notePhotoPassed() {
+        photosSinceAd += 1
+    }
+
+    /// 광고를 넣을 차례면 하나 꺼낸다. 아직 로드된 광고가 없으면 다음 장에서 다시 시도한다.
+    func takeAdIfDue() -> NativeAd? {
+        guard photosSinceAd >= AppConfig.Ads.cardInterval, let ad = takeAd() else { return nil }
+        photosSinceAd = 0
+        return ad
+    }
+
     /// 광고 카드 하나를 꺼낸다. 꺼낸 뒤 다음 광고를 미리 로드한다.
-    func takeAd() -> NativeAd? {
+    private func takeAd() -> NativeAd? {
         guard !queue.isEmpty else { return nil }
         let ad = queue.removeFirst()
         loadedAdCount = queue.count
