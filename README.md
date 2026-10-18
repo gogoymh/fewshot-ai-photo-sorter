@@ -61,12 +61,12 @@ xcodebuild test -scheme Hanna -destination '...' -only-testing:HannaTests/Embedd
 ```
 
 ## 출시
-앱 이름은 **Albumate: AI Photo Sorter** (번들 ID `com.minhyeong.albumate`). 출시 자료와 순서는 [release/README.md](release/README.md)에 있다.
+앱 이름은 **Fewshot: Sort 5, AI Does Rest** (번들 ID `com.minhyeong.albumate`). 출시 자료와 순서는 [release/README.md](release/README.md)에 있다.
 
 ```bash
 scripts/release_preflight.sh --archive   # 출시 전 점검 + Release 아카이브
-scripts/publish_site.sh                  # 공개 페이지 게시 (goyo-drive.github.io/albumate/)
-ALBUMATE_MODEL_PATH=… scripts/screenshots.sh   # 35개 언어 스토어 스크린샷
+scripts/publish_site.sh                  # 공개 페이지 게시 (goyo-drive.github.io/fewshot/)
+FEWSHOT_MODEL_PATH=… scripts/screenshots.sh   # 35개 언어 스토어 스크린샷
 ```
 
 - AdMob: 개발(Debug) 빌드는 Google 테스트 ID, 출시(Release) 빌드는 `Config/App.xcconfig`의 실제 ID를 쓴다.

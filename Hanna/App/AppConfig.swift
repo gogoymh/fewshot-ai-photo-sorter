@@ -15,9 +15,9 @@ nonisolated enum AppConfig {
 
     /// 앱 밖 문서. 개인정보처리방침·지원 페이지는 `release/site`를 GitHub Pages로 올린 것이다.
     enum Links {
-        static let site = URL(string: "https://goyo-drive.github.io/albumate/")!
-        static let privacyPolicy = URL(string: "https://goyo-drive.github.io/albumate/privacy/")!
-        static let support = URL(string: "https://goyo-drive.github.io/albumate/support/")!
+        static let site = URL(string: "https://goyo-drive.github.io/fewshot/")!
+        static let privacyPolicy = URL(string: "https://goyo-drive.github.io/fewshot/privacy/")!
+        static let support = URL(string: "https://goyo-drive.github.io/fewshot/support/")!
         /// 구독 이용약관은 Apple 표준 EULA를 쓴다.
         static let termsOfUse = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
         static let contactEmail = "12ymh12@gmail.com"

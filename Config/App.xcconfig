@@ -2,14 +2,14 @@
 // (xcconfig에서는 "//" 뒤가 주석이므로 URL은 넣지 않는다.)
 
 // 홈 화면에 보이는 앱 이름
-APP_DISPLAY_NAME = Albumate
+APP_DISPLAY_NAME = Fewshot
 
 // 번들 ID. 인앱 결제 상품 ID도 이 값을 접두어로 쓴다. (예: com.minhyeong.albumate.pro.monthly)
 APP_BUNDLE_ID = com.minhyeong.albumate
 
 // AdMob ID
 // 개발(Debug) 빌드는 Google 공식 테스트 ID를 쓴다. 내 기기에서 실제 광고를 눌러 계정이 정지되는 일을 막는다.
-// 출시(Release) 빌드만 AdMob 콘솔에서 발급받은 Albumate의 실제 ID를 쓴다.
+// 출시(Release) 빌드만 AdMob 콘솔에서 발급받은 Fewshot의 실제 ID를 쓴다.
 GAD_APPLICATION_ID = ca-app-pub-3940256099942544~1458002511
 GAD_APPLICATION_ID[config=Release] = ca-app-pub-3477630608005653~2881072870
 

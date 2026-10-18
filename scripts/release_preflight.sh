@@ -2,7 +2,7 @@
 # 출시 전 점검. 실패 항목이 있으면 종료 코드 1.
 #
 #   scripts/release_preflight.sh            # 점검만
-#   scripts/release_preflight.sh --archive  # Release 아카이브 빌드까지 (build/Albumate.xcarchive)
+#   scripts/release_preflight.sh --archive  # Release 아카이브 빌드까지 (build/Fewshot.xcarchive)
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -99,8 +99,8 @@ done
 if [ "${1:-}" = "--archive" ]; then
   echo "Release 아카이브"
   if xcodebuild -project Hanna.xcodeproj -scheme Hanna -configuration Release -destination 'generic/platform=iOS' \
-       -archivePath build/Albumate.xcarchive -allowProvisioningUpdates archive -quiet; then
-    ok "build/Albumate.xcarchive (Xcode Organizer에서 App Store Connect로 업로드)"
+       -archivePath build/Fewshot.xcarchive -allowProvisioningUpdates archive -quiet; then
+    ok "build/Fewshot.xcarchive (Xcode Organizer에서 App Store Connect로 업로드)"
   else
     fail "아카이브 실패"
   fi

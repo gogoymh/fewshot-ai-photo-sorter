@@ -47,11 +47,11 @@
       "localizations" : [
         {
           "description" : "광고 없이, 제한 없이 사진을 분류해요.",
-          "displayName" : "Albumate Pro",
+          "displayName" : "Fewshot Pro",
           "locale" : "ko"
         }
       ],
-      "name" : "Albumate Pro",
+      "name" : "Fewshot Pro",
       "subscriptions" : [
         {
           "adHocOffers" : [

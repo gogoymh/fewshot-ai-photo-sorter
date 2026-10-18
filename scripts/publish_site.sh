@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 공개 페이지를 스튜디오 GitHub Pages 저장소에 게시한다.
-#   release/site/   → goyo-drive/goyo-drive.github.io 의 albumate/  (앱 소개·개인정보처리방침·지원)
+#   release/site/   → goyo-drive/goyo-drive.github.io 의 fewshot/  (앱 소개·개인정보처리방침·지원)
 #   release/studio/ → 저장소 맨 위 (스튜디오 소개, app-ads.txt 등 모든 앱이 함께 쓰는 파일)
 # 다른 앱의 폴더는 건드리지 않는다. 바뀐 게 없으면 커밋하지 않는다.
 #
@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 REPO=goyo-drive/goyo-drive.github.io
-APP_DIR=albumate
+APP_DIR=fewshot
 WORK="$ROOT/build/site-publish"
 # 회사 SSH 키와 섞이지 않도록 gh 로그인(HTTPS)으로만 접근한다.
 GIT=(git -c credential.helper= -c "credential.helper=!gh auth git-credential")

@@ -3,22 +3,22 @@
 #
 # 준비물
 #   - release/screenshots/photos/final/  : scripts/fetch_screenshot_photos.py assemble 결과 (음식·반려동물·풍경 순서)
-#   - ALBUMATE_MODEL_PATH                 : embeddinggemma-2-text-vision-440m.litertlm 파일 경로 (AI 검토 화면용)
+#   - FEWSHOT_MODEL_PATH                 : embeddinggemma-2-text-vision-440m.litertlm 파일 경로 (AI 검토 화면용)
 #
 # 사용
-#   ALBUMATE_MODEL_PATH=/path/model.litertlm scripts/screenshots.sh            # 35개 언어 전부
-#   ALBUMATE_MODEL_PATH=/path/model.litertlm scripts/screenshots.sh ko en      # 일부 언어만 (앱 언어 코드)
+#   FEWSHOT_MODEL_PATH=/path/model.litertlm scripts/screenshots.sh            # 35개 언어 전부
+#   FEWSHOT_MODEL_PATH=/path/model.litertlm scripts/screenshots.sh ko en      # 일부 언어만 (앱 언어 코드)
 #
 # 결과: fastlane/screenshots/<App Store 언어>/NN-<화면>.png  (fastlane deliver가 그대로 올린다)
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PHOTOS="$ROOT/release/screenshots/photos/final"
-MODEL="${ALBUMATE_MODEL_PATH:?ALBUMATE_MODEL_PATH에 모델 파일 경로를 지정한다}"
+MODEL="${FEWSHOT_MODEL_PATH:?FEWSHOT_MODEL_PATH에 모델 파일 경로를 지정한다}"
 OUT="$ROOT/fastlane/screenshots"
 WORK="$ROOT/build/screenshots"
 DERIVED="$WORK/DerivedData"
-DEVICE_NAME="Albumate Screenshots (iPhone 17 Pro Max)"
+DEVICE_NAME="Fewshot Screenshots (iPhone 17 Pro Max)"
 DEVICE_TYPE="com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max"
 BUNDLE_ID=$(sed -n 's/^APP_BUNDLE_ID = //p' "$ROOT/Config/App.xcconfig")
 # PhotoClass.suggestions 번호: 2 음식, 4 반려동물, 3 풍경 (사진 세트의 순서와 같아야 한다)

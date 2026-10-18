@@ -26,7 +26,7 @@ import urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 API = "https://api.openverse.org/v1/images/"
-USER_AGENT = "albumate-screenshots/1.0 (App Store screenshot preparation)"
+USER_AGENT = "fewshot-screenshots/1.0 (App Store screenshot preparation)"
 MIN_SIDE = 680
 SOURCES = ["flickr", "wikimedia"]
 

@@ -9,7 +9,7 @@
 #
 # 사용
 #   export ASC_KEY_ID=XXXXXXXXXX ASC_ISSUER_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx ASC_KEY_PATH=~/keys/AuthKey_XXXXXXXXXX.p8
-#   scripts/upload_appstore.sh build      # build/Albumate.xcarchive를 서명해 업로드 (scripts/release_preflight.sh --archive 먼저)
+#   scripts/upload_appstore.sh build      # build/Fewshot.xcarchive를 서명해 업로드 (scripts/release_preflight.sh --archive 먼저)
 #   scripts/upload_appstore.sh metadata   # fastlane/metadata, fastlane/screenshots 업로드 (뒤에 fastlane 옵션을 붙일 수 있다. 예: --skip_screenshots true)
 #   scripts/upload_appstore.sh all
 set -euo pipefail
@@ -24,7 +24,7 @@ KEY_PATH=$(eval echo "$ASC_KEY_PATH")
 WHAT=${1:-all}
 
 upload_build() {
-  local archive="$ROOT/build/Albumate.xcarchive"
+  local archive="$ROOT/build/Fewshot.xcarchive"
   [ -d "$archive" ] || { echo "아카이브가 없다. scripts/release_preflight.sh --archive를 먼저 실행한다." >&2; exit 1; }
   # 배포용 인증서·프로비저닝 프로파일은 Xcode가 API 키로 자동 관리한다.
   xcodebuild -exportArchive \

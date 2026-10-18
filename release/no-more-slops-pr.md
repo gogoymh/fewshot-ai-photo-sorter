@@ -8,15 +8,15 @@
 ---
 
 ## 제목
-[Auto-Application] Albumate 출시 준비와 app-store-release skill
+[Auto-Application] Fewshot 출시 준비와 app-store-release skill
 
 ## 본문
 
 ### 결과물
-- **Albumate: AI Photo Sorter** (iOS) — App Store: _출시 후 링크_
+- **Fewshot: Sort 5, AI Does Rest** (iOS) — App Store: _출시 후 링크_
 - **대상 사용자:** 사진이 수천 장 쌓였지만 정리를 미루는 iPhone 사용자
 - **해결하려는 문제:** 사진을 한 장씩 판단하는 정리는 끝나지 않는다. 몇 장만 직접 분류하면 기기 안의 AI가 나머지를 분류하고, 사용자는 넘기며 검토만 한다. 사진은 업로드하지 않는다.
-- **공개 페이지:** https://goyo-drive.github.io/albumate/ · [개인정보처리방침](https://goyo-drive.github.io/albumate/privacy/) · [지원](https://goyo-drive.github.io/albumate/support/)
+- **공개 페이지:** https://goyo-drive.github.io/fewshot/ · [개인정보처리방침](https://goyo-drive.github.io/fewshot/privacy/) · [지원](https://goyo-drive.github.io/fewshot/support/)
 
 ### 제작 시스템
 - `skills/app-store-release/`: 기능이 완성된 iOS 앱을 제출 직전 상태로 만드는 skill
@@ -26,7 +26,7 @@
   - UI 테스트로 언어별 6.9인치 스크린샷을 만든다. 사진은 CC0/PD 후보를 시트로 보고 고른다 (`fetch_screenshot_photos.py`)
   - 이름 후보의 동명 앱 확인 (`app_name_check.py`), 번역 누락 검사 (`check_strings.py`)
   - 플랫폼 집계만으로 실사용 지표를 정의한다 (`references/metrics.md`)
-- `examples/app-store/albumate/`: 이 skill을 Albumate에 적용한 입력과 재현 방법
+- `examples/app-store/albumate/`: 이 skill을 Fewshot에 적용한 입력과 재현 방법
 - 커밋: _푸시 후 해시_
 
 ### 재현 방법
