@@ -10,7 +10,7 @@
 # 사용
 #   export ASC_KEY_ID=XXXXXXXXXX ASC_ISSUER_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx ASC_KEY_PATH=~/keys/AuthKey_XXXXXXXXXX.p8
 #   scripts/upload_appstore.sh build      # build/Albumate.xcarchive를 서명해 업로드 (scripts/release_preflight.sh --archive 먼저)
-#   scripts/upload_appstore.sh metadata   # fastlane/metadata, fastlane/screenshots 업로드
+#   scripts/upload_appstore.sh metadata   # fastlane/metadata, fastlane/screenshots 업로드 (뒤에 fastlane 옵션을 붙일 수 있다. 예: --skip_screenshots true)
 #   scripts/upload_appstore.sh all
 set -euo pipefail
 
@@ -49,12 +49,12 @@ import json, sys
 key_id, issuer, path = sys.argv[1:4]
 print(json.dumps({"key_id": key_id, "issuer_id": issuer, "key": open(path).read(), "in_house": False}))
 PY
-  fastlane deliver --api_key_path "$json"
+  fastlane deliver --api_key_path "$json" "$@"
 }
 
 case "$WHAT" in
   build) upload_build ;;
-  metadata) upload_metadata ;;
+  metadata) shift; upload_metadata "$@" ;;
   all) upload_build; upload_metadata ;;
   *) echo "사용: $0 build|metadata|all" >&2; exit 1 ;;
 esac
