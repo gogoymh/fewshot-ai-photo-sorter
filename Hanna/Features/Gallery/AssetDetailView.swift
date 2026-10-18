@@ -111,6 +111,7 @@ struct AssetDetailView: View {
         case .manual, nil: String(localized: "Sorted by you")
         case .reviewAccepted: String(localized: "AI suggestion accepted")
         case .reviewCorrected: String(localized: "AI suggestion corrected")
+        case .auto: String(localized: "Sorted automatically by AI")
         }
     }
 

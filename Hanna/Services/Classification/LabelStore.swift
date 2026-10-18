@@ -147,6 +147,7 @@ final class LabelStore {
         let oldClass = photoClass(id: record.labelClassID)
         record.clearLabel()
         record.isSkipped = false
+        record.excludedFromAutoSort = true
         save()
         Task { await albumSync.move(assetID: assetID, from: oldClass, to: nil) }
         engine.noteLabelsReset()
@@ -180,11 +181,37 @@ final class LabelStore {
             moves.append((assetID, photoClass(id: record.labelClassID)))
             record.clearLabel()
             record.isSkipped = false
+            record.excludedFromAutoSort = true
         }
         save()
         Task { await albumSync.moveAll(moves, to: nil) }
         engine.noteLabelsReset()
         engine.noteReturnedToSort()
+    }
+
+    // MARK: - Pro 자동 확정
+
+    /// Pro: AI 예측을 검토 없이 바로 클래스로 확정하고 사진 앱 앨범에도 넣는다.
+    /// 출처는 `.auto`라 학습 샘플로 쓰지 않는다. 사용자가 분류 탭으로 되돌린 사진은 검토 탭에 남긴다.
+    func autoApplyPredictions() {
+        let descriptor = FetchDescriptor<AssetRecord>(predicate: #Predicate {
+            $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && !$0.excludedFromAutoSort
+        })
+        let pending = (try? context.fetch(descriptor)) ?? []
+        guard !pending.isEmpty else { return }
+        var byClass: [UUID: [String]] = [:]
+        for record in pending {
+            guard let classID = record.predictedClassID else { continue }
+            record.applyLabel(classID, source: .auto)
+            byClass[classID, default: []].append(record.assetID)
+        }
+        save()
+        for (classID, assetIDs) in byClass {
+            let target = photoClass(id: classID)
+            let items = assetIDs.map { (assetID: $0, from: PhotoClass?.none) }
+            Task { await albumSync.moveAll(items, to: target) }
+        }
+        engine.noteAutoApplied()
     }
 
     func restore(_ snapshot: AssetRecordSnapshot) {

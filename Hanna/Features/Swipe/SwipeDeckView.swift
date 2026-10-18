@@ -548,6 +548,7 @@ private struct ReviewEmptyState: View {
     @Environment(ClassificationEngine.self) private var engine
     @Environment(EmbeddingModelStore.self) private var modelStore
     @Environment(AppSettings.self) private var settings
+    @Environment(PurchaseManager.self) private var purchases
 
     var body: some View {
         let activation = engine.activationStatus()
@@ -566,6 +567,13 @@ private struct ReviewEmptyState: View {
                 )
                 ModelDownloadCard()
             }
+        } else if purchases.isPro {
+            // Pro는 AI가 분류한 사진을 바로 클래스에 넣으므로 검토할 사진이 거의 없다.
+            EmptyStateView(
+                symbol: "sparkles",
+                title: "Pro sorts photos straight into classes",
+                message: "Photos the AI sorts go directly into their classes in the Gallery. Tap a photo there to change its class."
+            )
         } else if engine.isRunning {
             VStack(spacing: 12) {
                 ProgressView()

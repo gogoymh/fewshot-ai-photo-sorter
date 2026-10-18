@@ -13,6 +13,8 @@ struct RootView: View {
                     .task(id: AdsTrigger(isPro: purchases.isPro, introduced: settings.hasIntroducedAds)) {
                         if purchases.isPro {
                             ads.discardAll()
+                            // 쌓여 있던 검토 대기는 바로 확정하고, 남은 사진 전체를 분류한다.
+                            engine.restartForPro()
                         } else if settings.hasIntroducedAds {
                             await ads.startIfNeeded(isPro: false)
                         }

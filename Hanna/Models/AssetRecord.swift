@@ -9,6 +9,8 @@ enum LabelSource: String, Codable {
     case reviewAccepted
     /// 검수 덱에서 AI 예측을 다른 클래스로 고침
     case reviewCorrected
+    /// Pro: AI가 검토 없이 바로 확정. 사람이 확인한 라벨이 아니므로 학습 샘플로 쓰지 않는다.
+    case auto
 }
 
 /// 사진 보관함의 사진/동영상 하나에 대한 앱의 기록.
@@ -27,6 +29,8 @@ final class AssetRecord {
 
     /// 분류 덱에서 건너뜀. 자동 분류 대상에는 남는다.
     var isSkipped: Bool
+    /// 사용자가 분류 탭으로 되돌린 사진. Pro 자동 확정에서 빼고 검토 탭에서 확인하게 한다.
+    var excludedFromAutoSort: Bool = false
 
     // 자동 분류 예측 (검수 대기)
     var predictedClassID: UUID?
@@ -47,6 +51,7 @@ final class AssetRecord {
         self.labelSourceRaw = nil
         self.labeledAt = nil
         self.isSkipped = false
+        self.excludedFromAutoSort = false
         self.predictedClassID = nil
         self.predictionConfidence = 0
         self.predictedAt = nil
@@ -63,6 +68,8 @@ extension AssetRecord {
     }
 
     var isLabeled: Bool { labelClassID != nil }
+    /// 학습 샘플로 쓸 라벨 (사람이 고르거나 확인한 것만)
+    var isTrainingLabel: Bool { labelClassID != nil && labelSource != .auto }
 
     var isPendingReview: Bool { labelClassID == nil && predictedClassID != nil }
 

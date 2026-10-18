@@ -97,6 +97,10 @@ final class PurchaseManager {
             activeID = transaction.productID
             if transaction.productType == .nonConsumable { break }
         }
+        #if DEBUG
+        // UI 테스트: 결제 없이 Pro 동작(자동 확정, 광고 없음)을 확인한다. (개발 빌드에서만)
+        if ProcessInfo.processInfo.arguments.contains("-debugPro") { activeID = activeID ?? AppConfig.Products.lifetime }
+        #endif
         activeProductID = activeID
         isPro = activeID != nil
     }

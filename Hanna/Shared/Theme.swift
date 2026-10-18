@@ -8,7 +8,9 @@ import UIKit
 /// 제목과 수치는 SF Pro Expanded로, 측정값(진행률·신뢰도)은 모두 `GraduatedScale` 눈금자로 보여 준다.
 enum Theme {
     /// 글자·선·채움
-    static let ink = Color.primary
+    /// `Color.primary`는 반투명 막대(`.bar`) 위에서 효과 색(vibrancy)으로 그려져 버튼 채움이 회색·반투명해진다.
+    /// 그래서 불투명한 시스템 글자색을 쓴다.
+    static let ink = Color(uiColor: .label)
     /// 배경
     static let paper = Color(uiColor: .systemBackground)
     /// 배경 위에 한 단계 올라온 면

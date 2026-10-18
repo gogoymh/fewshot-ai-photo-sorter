@@ -42,6 +42,7 @@ final class AppEnvironment {
             runtime: runtime, settings: settings, purchases: purchases
         )
         labels = LabelStore(context: modelContainer.mainContext, albumSync: albumSync, engine: engine)
+        engine.autoApply = { [weak labels] in labels?.autoApplyPredictions() }
     }
 
     // MARK: - 백그라운드 자동 분류 (Pro)

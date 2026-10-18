@@ -8,12 +8,14 @@ struct PaywallView: View {
     @Environment(AdManager.self) private var ads
 
     @State private var selectedID: String?
+    /// 결제가 끝나 Pro가 켜졌음을 잠깐 보여 준 뒤 닫는다.
+    @State private var didPurchase = false
 
     private var benefits: [(symbol: String, title: String, detail: String)] {
         [
             ("nosign", String(localized: "No ads"), String(localized: "Swipe through your photos without interruptions.")),
             ("square.grid.3x3.fill", String(localized: "Unlimited classes"), String(localized: "The free plan includes up to \(AppConfig.Free.maxClasses) classes.")),
-            ("sparkles", String(localized: "Unlimited auto-sorting"), String(localized: "The free plan keeps up to \(AppConfig.Free.maxPendingReview) AI picks waiting for review, and adds more as you review them. Pro sorts all your photos at once.")),
+            ("sparkles", String(localized: "Unlimited auto-sorting"), String(localized: "The free plan keeps up to \(AppConfig.Free.maxPendingReview) AI picks waiting for your review. Pro sorts all your photos at once and puts them straight into their classes, no review needed.")),
             ("bolt.batteryblock.fill", String(localized: "Background sorting while charging"), String(localized: "Your remaining photos get sorted overnight while your phone charges.")),
         ]
     }
@@ -37,6 +39,14 @@ struct PaywallView: View {
             .safeAreaInset(edge: .bottom) {
                 if !purchases.isPro { purchaseBar }
             }
+            // 결제 확인 중에는 다른 버튼을 누르거나 화면을 닫을 수 없게 하고, 진행 중임을 분명히 보여 준다.
+            .disabled(purchases.isPurchasing || didPurchase)
+            .overlay {
+                if purchases.isPurchasing || didPurchase { purchaseStatus }
+            }
+            .animation(.easeInOut(duration: 0.2), value: purchases.isPurchasing)
+            .animation(.easeInOut(duration: 0.2), value: didPurchase)
+            .interactiveDismissDisabled(purchases.isPurchasing || didPurchase)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
@@ -219,10 +229,42 @@ struct PaywallView: View {
         return String(localized: "Get Pro for \(product.displayPrice)")
     }
 
+    /// 결제 확인 중이거나 막 끝났을 때 화면 전체를 덮는 안내
+    private var purchaseStatus: some View {
+        ZStack {
+            Color.black.opacity(0.35).ignoresSafeArea()
+            VStack(spacing: 14) {
+                if didPurchase {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.system(size: 44))
+                        .foregroundStyle(Theme.ink)
+                    Text("Pro is active")
+                        .font(.display(.title3))
+                    Text("No ads · Unlimited classes · Unlimited auto-sorting")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.muted)
+                        .multilineTextAlignment(.center)
+                } else {
+                    ProgressView()
+                        .controlSize(.large)
+                    Text("Confirming your purchase…")
+                        .font(.headline)
+                }
+            }
+            .padding(28)
+            .frame(maxWidth: 300)
+            .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.paper))
+            .accessibilityElement(children: .combine)
+        }
+        .transition(.opacity)
+    }
+
     private func buy() async {
         guard let product = selectedProduct else { return }
         if await purchases.purchase(product) {
             ads.discardAll()
+            didPurchase = true
+            try? await Task.sleep(for: .seconds(1.6))
             dismiss()
         }
     }

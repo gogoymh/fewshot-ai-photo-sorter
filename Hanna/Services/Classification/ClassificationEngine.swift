@@ -77,9 +77,10 @@ final class ClassificationEngine {
         )
     }
 
+    /// 클래스별 학습 샘플 수 (AI 자동 확정은 빼고 센다)
     func labeledCounts() -> [UUID: Int] {
         let descriptor = FetchDescriptor<AssetRecord>(predicate: #Predicate { $0.labelClassID != nil })
-        let labeled = (try? context.fetch(descriptor)) ?? []
+        let labeled = ((try? context.fetch(descriptor)) ?? []).filter(\.isTrainingLabel)
         var counts: [UUID: Int] = [:]
         for record in labeled {
             if let id = record.labelClassID { counts[id, default: 0] += 1 }
@@ -142,6 +143,10 @@ final class ClassificationEngine {
         phase = .idle
         lastStopReason = reason
         updatePendingCount()
+        if restartWhenFinished {
+            restartWhenFinished = false
+            start()
+        }
     }
 
     /// - Parameter pendingRoom: 이번에 새로 검토 대기에 올릴 수 있는 장수 (Pro는 무제한)
@@ -149,7 +154,7 @@ final class ClassificationEngine {
         phase = .preparing
 
         // 1. 학습 샘플 임베딩
-        let labeled = fetchRecords(#Predicate { $0.labelClassID != nil })
+        let labeled = fetchRecords(#Predicate { $0.labelClassID != nil }).filter(\.isTrainingLabel)
         let missing = labeled.filter { $0.embeddingVector == nil && !$0.embeddingFailed }
         for (index, record) in missing.enumerated() {
             if Task.isCancelled { return .cancelled }
@@ -230,11 +235,44 @@ final class ClassificationEngine {
                 updatePendingCount()
                 predictionsVersion += 1
             }
+            // Pro는 모아서 확정한다. (사진 앱 앨범 변경을 너무 자주 하지 않게)
+            if processed % 25 == 0 { autoApplyIfPro() }
         }
 
         save()
         predictionsVersion += 1
+        autoApplyIfPro()
         return reason
+    }
+
+    // MARK: - Pro 자동 확정
+
+    /// Pro: 검토 대기 예측을 검토 없이 클래스로 확정한다. (AppEnvironment가 LabelStore와 연결)
+    @ObservationIgnored var autoApply: (() -> Void)?
+    @ObservationIgnored private var restartWhenFinished = false
+
+    private func autoApplyIfPro() {
+        guard purchases.isPro else { return }
+        autoApply?()
+    }
+
+    /// 자동 확정 뒤 화면을 갱신한다. 사람이 확인한 라벨이 아니라 분류기 갱신은 하지 않는다.
+    func noteAutoApplied() {
+        labelsVersion += 1
+        updatePendingCount()
+        predictionsVersion += 1
+    }
+
+    /// Pro가 되었을 때: 무료 한도로 돌던 분류를 멈추고 남은 사진 전체로 다시 시작한다.
+    func restartForPro() {
+        guard purchases.isPro else { return }
+        autoApplyIfPro()
+        if runTask != nil {
+            restartWhenFinished = true
+            runTask?.cancel()
+        } else {
+            start()
+        }
     }
 
     // MARK: - 라벨 변경 알림
@@ -315,9 +353,10 @@ final class ClassificationEngine {
         record.embeddingVector = try await runtime.embed(images: inputs)
     }
 
-    /// 클래스당 최근 샘플 최대 300개로 분류기를 만든다.
+    /// 클래스당 최근 샘플 최대 300개로 분류기를 만든다. AI가 자동 확정한 사진은 쓰지 않는다 (틀린 분류가 스스로 강화되지 않게).
     private func buildClassifier() -> Classifier? {
         let labeled = fetchRecords(#Predicate { $0.labelClassID != nil })
+            .filter(\.isTrainingLabel)
             .sorted { ($0.labeledAt ?? .distantPast) > ($1.labeledAt ?? .distantPast) }
         var perClass: [UUID: Int] = [:]
         var samples: [Classifier.Sample] = []
@@ -355,6 +394,7 @@ final class ClassificationEngine {
         save()
         updatePendingCount()
         predictionsVersion += 1
+        autoApplyIfPro()
     }
 
     /// 설정(엄격도)이 바뀌었을 때 예측을 다시 계산한다.
