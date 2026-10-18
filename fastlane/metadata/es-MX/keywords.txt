@@ -1,1 +1,1 @@
-fotos,organizar,clasificar,galería,fototeca,categorías,limpiar,imágenes,etiquetas,carpetas,deslizar
+organizar,clasificar,galería,fototeca,categorías,limpiar,imágenes,etiquetas,carpetas,deslizar,álbum

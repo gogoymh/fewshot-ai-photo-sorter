@@ -1,1 +1,1 @@
-Fewshot: Sortér 5, AI resten
+Fewshot: AI-fotosortering

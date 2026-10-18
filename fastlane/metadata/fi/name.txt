@@ -1,1 +1,1 @@
-Fewshot: 5 itse, tekoäly loput
+Fewshot: Tekoäly-kuvalajittelu

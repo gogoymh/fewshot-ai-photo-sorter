@@ -1,1 +1,1 @@
-Fewshot: Sort 5, AI Does Rest
+Fewshot: AI Photo Sorter

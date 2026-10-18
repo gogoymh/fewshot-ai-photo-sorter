@@ -1,1 +1,1 @@
-Fewshot: Sorter 5, KI resten
+Fewshot: KI-bildesortering

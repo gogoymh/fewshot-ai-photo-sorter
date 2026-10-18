@@ -1,1 +1,1 @@
-organizer,gallery,classify,swipe,camera roll,categories,tags,cleanup,pictures,images,folders,library
+organizer,gallery,classify,swipe,camera roll,categories,tags,cleanup,pictures,images,folders,album

@@ -1,1 +1,1 @@
-Fewshot: Ordne 5, KI den Rest
+Fewshot: KI-Fotosortierer

@@ -1,1 +1,1 @@
-Fewshot: Sortează 5, AI restul
+Fewshot: Sortare poze cu AI

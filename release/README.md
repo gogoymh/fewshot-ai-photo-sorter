@@ -1,6 +1,6 @@
 # Fewshot 출시 준비
 
-Fewshot: Sort 5, AI Does Rest (번들 ID `com.minhyeong.albumate`, 이전 이름 Hanna) 1.0을 App Store에 올리기 위한 자료와 순서.
+Fewshot: AI Photo Sorter (번들 ID `com.minhyeong.albumate`, 이전 이름 Hanna) 1.0을 App Store에 올리기 위한 자료와 순서.
 자동으로 만드는 것은 스크립트로, 계정이 필요한 것은 수동 체크리스트로 나눴다.
 
 | 자료 | 위치 | 만드는 방법 |
@@ -18,7 +18,7 @@ Fewshot: Sort 5, AI Does Rest (번들 ID `com.minhyeong.albumate`, 이전 이름
 ## 순서
 
 ### 1. 계정·콘솔 (수동)
-- [ ] **App Store Connect › 앱 추가**: 이름 `Fewshot: Sort 5, AI Does Rest`, 기본 언어 영어(미국), 번들 ID `com.minhyeong.albumate`, SKU `albumate-ios`.
+- [ ] **App Store Connect › 앱 추가**: 이름 `Fewshot: AI Photo Sorter`, 기본 언어 영어(미국), 번들 ID `com.minhyeong.albumate`, SKU `albumate-ios`.
   이름이 이미 쓰이면 `Fewshot – AI Photo Sorter`처럼 바꾸고 `fastlane/metadata/*/name.txt`도 맞춘다.
 - [ ] **계약·세금·은행** (유료 앱 계약). 인앱 결제에 필요하다.
 - [ ] **인앱 결제 상품** (`Config/Hanna.storekit`과 같게)

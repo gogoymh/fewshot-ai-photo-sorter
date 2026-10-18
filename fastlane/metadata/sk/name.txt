@@ -1,1 +1,1 @@
-Fewshot: Trieďte 5, zvyšok AI
+Fewshot: Triedič fotiek s AI

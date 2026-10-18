@@ -1,1 +1,1 @@
-galeri,susun,kategori,kemas,pengurus,gambar,kamera,leret,tag,klasifikasi,pustaka,organizer,folder
+galeri,susun,kategori,album,pengurus,gambar,kamera,leret,tag,klasifikasi,pustaka,organizer,folder

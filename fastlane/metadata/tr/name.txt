@@ -1,1 +1,1 @@
-Fewshot: 5 ayır, gerisi YZ'de
+Fewshot: YZ Fotoğraf Ayırıcı

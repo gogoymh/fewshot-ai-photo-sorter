@@ -13,7 +13,7 @@
 ## 본문
 
 ### 결과물
-- **Fewshot: Sort 5, AI Does Rest** (iOS) — App Store: _출시 후 링크_
+- **Fewshot: AI Photo Sorter** (iOS) — App Store: _출시 후 링크_
 - **대상 사용자:** 사진이 수천 장 쌓였지만 정리를 미루는 iPhone 사용자
 - **해결하려는 문제:** 사진을 한 장씩 판단하는 정리는 끝나지 않는다. 몇 장만 직접 분류하면 기기 안의 AI가 나머지를 분류하고, 사용자는 넘기며 검토만 한다. 사진은 업로드하지 않는다.
 - **공개 페이지:** https://goyo-drive.github.io/fewshot/ · [개인정보처리방침](https://goyo-drive.github.io/fewshot/privacy/) · [지원](https://goyo-drive.github.io/fewshot/support/)

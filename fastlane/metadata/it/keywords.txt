@@ -1,1 +1,1 @@
-organizzare,ordinare,galleria,libreria,rullino,categorie,pulizia,immagini,classificare,tag,cartelle
+organizzare,album,galleria,libreria,rullino,categorie,pulizia,immagini,classificare,tag,cartelle

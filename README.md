@@ -61,7 +61,7 @@ xcodebuild test -scheme Hanna -destination '...' -only-testing:HannaTests/Embedd
 ```
 
 ## 출시
-앱 이름은 **Fewshot: Sort 5, AI Does Rest** (번들 ID `com.minhyeong.albumate`). 출시 자료와 순서는 [release/README.md](release/README.md)에 있다.
+앱 이름은 **Fewshot: AI Photo Sorter** (번들 ID `com.minhyeong.albumate`). 출시 자료와 순서는 [release/README.md](release/README.md)에 있다.
 
 ```bash
 scripts/release_preflight.sh --archive   # 출시 전 점검 + Release 아카이브

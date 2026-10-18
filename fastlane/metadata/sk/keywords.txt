@@ -1,1 +1,1 @@
-fotky,fotografie,organizácia,galéria,kategórie,upratovanie,štítky,organizér,triediť,swipe,obrázky
+fotky,fotografie,albumy,galéria,kategórie,upratovanie,štítky,organizér,triediť,swipe,obrázky

@@ -1,1 +1,1 @@
-Fewshot: Ordena 5, IA el resto
+Fewshot: Ordena fotos con IA

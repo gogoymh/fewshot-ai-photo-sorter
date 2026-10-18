@@ -1,1 +1,1 @@
-galerie,ranger,organiser,classer,trier,photothèque,pellicule,catégories,nettoyer,images,dossiers
+galerie,ranger,organiser,classer,album,photothèque,pellicule,catégories,nettoyer,images,dossiers

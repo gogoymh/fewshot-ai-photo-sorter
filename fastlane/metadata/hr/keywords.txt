@@ -1,1 +1,1 @@
-fotografije,fotke,organizator,galerija,sortiranje,kategorije,čišćenje,oznake,swipe,slike,mape
+fotografije,fotke,organizator,galerija,kategorije,čišćenje,oznake,swipe,slike,mape,album,foto
