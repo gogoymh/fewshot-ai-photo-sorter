@@ -41,6 +41,7 @@ App Store Connect API 키 하나로 빌드와 스토어 자료(35개 언어 문�
 - [ ] **API 키**: App Store Connect › 사용자 및 액세스 › 통합 › App Store Connect API › 키 생성(역할 "앱 관리"). Issuer ID, 키 ID, `.p8` 파일(한 번만 받을 수 있음)을 보관한다. `.p8`은 git에 넣지 않는다(`.gitignore`).
 - [ ] **심사 연락처 전화번호**: `fastlane/metadata/review_information/phone_number.txt` (App Store Connect 필수 항목, 예: `+82 10-1234-5678`).
 - [ ] fastlane 설치: `brew install fastlane`
+- 서명: 키체인의 **Apple Distribution** 인증서(Xcode › Settings › Accounts › Manage Certificates에서 생성)와 API로 만든 App Store 프로파일 **"Albumate App Store"**(2027-10-18 만료)로 직접 서명한다(`release/ExportOptions.plist`). 앱 관리 역할의 API 키로는 Xcode 자동 서명(클라우드 인증서·프로파일 자동 생성)이 막혀 있기 때문이다.
 ```bash
 export ASC_KEY_ID=… ASC_ISSUER_ID=… ASC_KEY_PATH=~/keys/AuthKey_….p8
 scripts/upload_appstore.sh build      # build/Albumate.xcarchive 서명·업로드 (배포 인증서는 Xcode가 자동 관리)

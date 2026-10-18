@@ -8,8 +8,17 @@
 	<string>upload</string>
 	<key>teamID</key>
 	<string>PS484654LQ</string>
+	<!-- API 키(앱 관리 역할)로는 Xcode의 자동 서명(클라우드 인증서)이 막혀 있어, 키체인의 Apple Distribution 인증서와
+	     API로 만든 App Store 프로파일로 직접 서명한다. -->
 	<key>signingStyle</key>
-	<string>automatic</string>
+	<string>manual</string>
+	<key>signingCertificate</key>
+	<string>Apple Distribution</string>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>com.minhyeong.albumate</key>
+		<string>Albumate App Store</string>
+	</dict>
 	<key>uploadSymbols</key>
 	<true/>
 	<key>manageAppVersionAndBuildNumber</key>
