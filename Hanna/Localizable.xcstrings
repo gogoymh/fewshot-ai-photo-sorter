@@ -26206,6 +26206,215 @@
         }
       }
     },
+    "It may make mistakes at first, but the more you sort, the more accurate it gets." : {
+      "comment" : "Onboarding: gentle note under the subtitle setting expectations that AI may err at first and improves as the user sorts.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد يخطئ في البداية، لكن تزداد الدقة كلما صنّفت أكثر."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al principi es pot equivocar, però com més classifiques, més precisa és."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zpočátku může AI chybovat, ale čím víc třídíte, tím je přesnější."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den kan tage fejl i starten, men den bliver mere præcis, jo mere du sorterer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfangs kann sie sich noch irren, aber sie wird genauer, je mehr du sortierst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στην αρχή μπορεί να κάνει λάθη, αλλά όσο περισσότερο ταξινομείτε, τόσο πιο ακριβής γίνεται."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al principio puede equivocarse, pero cuanto más clasificas, más precisa es."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al principio puede equivocarse, pero cuanto más clasificas, más precisa es."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se voi aluksi tehdä virheitä, mutta se tarkentuu, mitä enemmän lajittelet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle peut se tromper au début, mais plus vous triez, plus elle devient précise."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בהתחלה הוא עלול לטעות, אבל ככל שממיינים יותר, הדיוק משתפר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरुआत में इससे ग़लतियाँ हो सकती हैं, लेकिन आप जितना छाँटेंगे, यह उतना सटीक होगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U početku može griješiti, ali što više razvrstavate, to su rezultati točniji."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eleinte tévedhet, de minél többet sorol be, annál pontosabb lesz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI mungkin keliru pada awalnya, tetapi makin sering Anda memilah, makin akurat hasilnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All'inizio può sbagliare, ma più smisti, più diventa precisa."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初は間違えることもありますが、仕分けるほど精度が上がります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음엔 틀릴 수 있지만, 많이 분류할수록 더 정확해져요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI mungkin tersilap pada awalnya, tetapi lebih banyak anda isih, lebih tepat hasilnya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den kan ta feil i starten, men den blir mer nøyaktig jo mer du sorterer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In het begin kan de AI zich vergissen, maar hoe meer je sorteert, hoe nauwkeuriger hij wordt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na początku może się mylić, ale im więcej sortujesz, tym większa dokładność."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No começo ela pode errar, mas quanto mais você classifica, mais precisa ela fica."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No início pode errar, mas quanto mais classificas, mais precisa fica."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La început poate greși, dar devine mai precis cu cât sortezi mai mult."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поначалу он может ошибаться, но чем больше вы сортируете, тем точнее результат."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spočiatku sa AI môže mýliť, ale čím viac triedite, tým je presnejšia."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den kan göra fel i början, men den blir mer träffsäker ju mer du sorterar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ช่วงแรกอาจผิดพลาดบ้าง แต่ยิ่งคัดแยกมาก ยิ่งแม่นยำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başta hata yapabilir, ama sınıflandırdıkça daha doğru sonuç verir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спочатку він може помилятися, але що більше ви сортуєте, то точніший результат."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lúc đầu AI có thể nhầm, nhưng càng phân loại nhiều, càng chính xác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一开始可能会出错，但分类越多，越精准。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一開始可能會出錯，但分類越多，越精準。"
+          }
+        }
+      }
+    },
     "Jump to date" : {
       "localizations" : {
         "ar" : {
@@ -30782,6 +30991,671 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "好"
+          }
+        }
+      }
+    },
+    "Once each class has %lld photos, the AI learns" : {
+      "comment" : "Onboarding: explains when the AI starts learning. %lld = photos needed per class (default 5, 3–10 in Settings).",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عندما تحتوي كل فئة على %lld صورة، يبدأ الذكاء الاصطناعي بالتعلّم"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عندما تحتوي كل فئة على %lld صورة، يبدأ الذكاء الاصطناعي بالتعلّم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عندما تحتوي كل فئة على %lld صورتين، يبدأ الذكاء الاصطناعي بالتعلّم"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عندما تحتوي كل فئة على %lld صور، يبدأ الذكاء الاصطناعي بالتعلّم"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عندما تحتوي كل فئة على %lld صورة، يبدأ الذكاء الاصطناعي بالتعلّم"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عندما تحتوي كل فئة على %lld صورة، يبدأ الذكاء الاصطناعي بالتعلّم"
+                }
+              }
+            }
+          }
+        },
+        "ca" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quan cada categoria té %lld foto, la IA aprèn"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quan cada categoria té %lld de fotos, la IA aprèn"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quan cada categoria té %lld fotos, la IA aprèn"
+                }
+              }
+            }
+          }
+        },
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jakmile má každá kategorie %lld fotku, AI se učí"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jakmile má každá kategorie %lld fotky, AI se učí"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jakmile má každá kategorie %lld fotky, AI se učí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jakmile má každá kategorie %lld fotek, AI se učí"
+                }
+              }
+            }
+          }
+        },
+        "da" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Når hver kategori har %lld foto, lærer AI'en"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Når hver kategori har %lld fotos, lærer AI'en"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sobald jede Kategorie %lld Foto hat, lernt die KI"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sobald jede Kategorie %lld Fotos hat, lernt die KI"
+                }
+              }
+            }
+          }
+        },
+        "el" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Μόλις κάθε κατηγορία έχει %lld φωτογραφία, η AI μαθαίνει"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Μόλις κάθε κατηγορία έχει %lld φωτογραφίες, η AI μαθαίνει"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cuando cada categoría tiene %lld foto, la IA aprende"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cuando cada categoría tiene %lld de fotos, la IA aprende"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cuando cada categoría tiene %lld fotos, la IA aprende"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cuando cada categoría tiene %lld foto, la IA aprende"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cuando cada categoría tiene %lld de fotos, la IA aprende"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cuando cada categoría tiene %lld fotos, la IA aprende"
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kun jokaisessa kategoriassa on %lld kuva, tekoäly oppii"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kun jokaisessa kategoriassa on %lld kuvaa, tekoäly oppii"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dès que chaque catégorie a %lld photo, l’IA apprend"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dès que chaque catégorie a %lld de photos, l’IA apprend"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dès que chaque catégorie a %lld photos, l’IA apprend"
+                }
+              }
+            }
+          }
+        },
+        "he" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "כשבכל קטגוריה יש %lld תמונה, ה-AI לומד"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "כשבכל קטגוריה יש %lld תמונות, ה-AI לומד"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "כשבכל קטגוריה יש %lld תמונות, ה-AI לומד"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "हर श्रेणी में %lld फ़ोटो होते ही AI सीखने लगता है"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "हर श्रेणी में %lld फ़ोटो होते ही AI सीखने लगता है"
+                }
+              }
+            }
+          }
+        },
+        "hr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kad svaka kategorija ima %lld fotografiju, AI uči"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kad svaka kategorija ima %lld fotografije, AI uči"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kad svaka kategorija ima %lld fotografija, AI uči"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ha minden kategóriában van %lld fotó, az MI tanulni kezd"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ha minden kategóriában van %lld fotó, az MI tanulni kezd"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setelah setiap kategori punya %lld foto, AI akan belajar"
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando ogni categoria ha %lld foto, l'IA impara"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando ogni categoria ha %lld foto, l'IA impara"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando ogni categoria ha %lld foto, l'IA impara"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各カテゴリに写真が%lld枚集まると、AIが学習します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클래스마다 사진이 %lld장 모이면 AI가 학습해요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apabila setiap kategori ada %lld foto, AI akan belajar"
+          }
+        },
+        "nb" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Når hver kategori har %lld bilde, lærer KI-en"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Når hver kategori har %lld bilder, lærer KI-en"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zodra elke categorie %lld foto heeft, leert de AI"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zodra elke categorie %lld foto's heeft, leert de AI"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gdy każda kategoria ma %lld zdjęcie, AI się uczy"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gdy każda kategoria ma %lld zdjęcia, AI się uczy"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gdy każda kategoria ma %lld zdjęć, AI się uczy"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gdy każda kategoria ma %lld zdjęcia, AI się uczy"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando cada categoria tem %lld foto, a IA aprende"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando cada categoria tem %lld de fotos, a IA aprende"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando cada categoria tem %lld fotos, a IA aprende"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando cada categoria tem %lld foto, a IA aprende"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando cada categoria tem %lld de fotos, a IA aprende"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Quando cada categoria tem %lld fotos, a IA aprende"
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Când fiecare categorie are %lld poză, AI-ul învață"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Când fiecare categorie are %lld poze, AI-ul învață"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Când fiecare categorie are %lld de poze, AI-ul învață"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Когда в каждой категории есть %lld фото, ИИ учится"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Когда в каждой категории есть %lld фото, ИИ учится"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Когда в каждой категории есть %lld фото, ИИ учится"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Когда в каждой категории есть %lld фото, ИИ учится"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keď má každá kategória %lld fotku, AI sa učí"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keď má každá kategória %lld fotky, AI sa učí"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keď má každá kategória %lld fotky, AI sa učí"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keď má každá kategória %lld fotiek, AI sa učí"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "När varje kategori har %lld bild lär sig AI:n"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "När varje kategori har %lld bilder lär sig AI:n"
+                }
+              }
+            }
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อแต่ละหมวดหมู่มีรูปภาพ %lld รูป AI จะเริ่มเรียนรู้"
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Her kategoride %lld fotoğraf olunca YZ öğrenir"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Her kategoride %lld fotoğraf olunca YZ öğrenir"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Коли в кожній категорії є %lld фото, ШІ навчається"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Коли в кожній категорії є %lld фото, ШІ навчається"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Коли в кожній категорії є %lld фото, ШІ навчається"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Коли в кожній категорії є %lld фото, ШІ навчається"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi mỗi danh mục có %lld ảnh, AI sẽ bắt đầu học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个类别有 %lld 张照片后，AI 就会开始学习"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個類別有 %lld 張照片後，AI 就會開始學習"
           }
         }
       }
@@ -45318,6 +46192,671 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "歸入類別"
+          }
+        }
+      }
+    },
+    "Sort just %lld photos per class yourself,\nand AI takes care of the rest" : {
+      "comment" : "Onboarding first page subtitle under 'Swipe to organize your photos'. %lld = photos to sort per class (default 5, 3–10 in Settings).",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صنّف بنفسك %lld صورة فقط لكل فئة،\nويتولى الذكاء الاصطناعي الباقي"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صنّف بنفسك %lld صورة فقط لكل فئة،\nويتولى الذكاء الاصطناعي الباقي"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صنّف بنفسك %lld صورتين فقط لكل فئة،\nويتولى الذكاء الاصطناعي الباقي"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صنّف بنفسك %lld صور فقط لكل فئة،\nويتولى الذكاء الاصطناعي الباقي"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صنّف بنفسك %lld صورة فقط لكل فئة،\nويتولى الذكاء الاصطناعي الباقي"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "صنّف بنفسك %lld صورة فقط لكل فئة،\nويتولى الذكاء الاصطناعي الباقي"
+                }
+              }
+            }
+          }
+        },
+        "ca" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifica només %lld foto per categoria,\ni la IA s'encarrega de la resta"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifica només %lld de fotos per categoria,\ni la IA s'encarrega de la resta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifica només %lld fotos per categoria,\ni la IA s'encarrega de la resta"
+                }
+              }
+            }
+          }
+        },
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztřiďte jen %lld fotku do každé kategorie\na o zbytek se postará AI"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztřiďte jen %lld fotky do každé kategorie\na o zbytek se postará AI"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztřiďte jen %lld fotky do každé kategorie\na o zbytek se postará AI"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztřiďte jen %lld fotek do každé kategorie\na o zbytek se postará AI"
+                }
+              }
+            }
+          }
+        },
+        "da" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortér bare %lld foto pr. kategori selv,\nså klarer AI resten"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortér bare %lld fotos pr. kategori selv,\nså klarer AI resten"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortiere nur %lld Foto pro Kategorie selbst,\nden Rest übernimmt die KI"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortiere nur %lld Fotos pro Kategorie selbst,\nden Rest übernimmt die KI"
+                }
+              }
+            }
+          }
+        },
+        "el" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ταξινομήστε εσείς μόνο %lld φωτογραφία ανά κατηγορία\nκαι η AI αναλαμβάνει τις υπόλοιπες"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ταξινομήστε εσείς μόνο %lld φωτογραφίες ανά κατηγορία\nκαι η AI αναλαμβάνει τις υπόλοιπες"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Clasifica solo %lld foto por categoría,\ny la IA se encarga del resto"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Clasifica solo %lld de fotos por categoría,\ny la IA se encarga del resto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Clasifica solo %lld fotos por categoría,\ny la IA se encarga del resto"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Clasifica solo %lld foto por categoría,\ny la IA se encarga del resto"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Clasifica solo %lld de fotos por categoría,\ny la IA se encarga del resto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Clasifica solo %lld fotos por categoría,\ny la IA se encarga del resto"
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Lajittele itse vain %lld kuva kategoriaa kohden,\nja tekoäly hoitaa loput"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Lajittele itse vain %lld kuvaa kategoriaa kohden,\nja tekoäly hoitaa loput"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ne triez vous-même que %lld photo par catégorie,\net l’IA s’occupe du reste"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ne triez vous-même que %lld de photos par catégorie,\net l’IA s’occupe du reste"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ne triez vous-même que %lld photos par catégorie,\net l’IA s’occupe du reste"
+                }
+              }
+            }
+          }
+        },
+        "he" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "מיינו בעצמכם רק %lld תמונה לכל קטגוריה,\nוה-AI ידאג לשאר"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "מיינו בעצמכם רק %lld תמונות לכל קטגוריה,\nוה-AI ידאג לשאר"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "מיינו בעצמכם רק %lld תמונות לכל קטגוריה,\nוה-AI ידאג לשאר"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "हर श्रेणी में बस %lld फ़ोटो ख़ुद छाँटें,\nबाकी AI संभाल लेगा"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "हर श्रेणी में बस %lld फ़ोटो ख़ुद छाँटें,\nबाकी AI संभाल लेगा"
+                }
+              }
+            }
+          }
+        },
+        "hr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Razvrstajte samo %lld fotografiju po kategoriji,\na AI će se pobrinuti za ostalo"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Razvrstajte samo %lld fotografije po kategoriji,\na AI će se pobrinuti za ostalo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Razvrstajte samo %lld fotografija po kategoriji,\na AI će se pobrinuti za ostalo"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Soroljon be kategóriánként csak %lld fotót saját maga,\na többit elintézi az MI"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Soroljon be kategóriánként csak %lld fotót saját maga,\na többit elintézi az MI"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cukup pilah %lld foto per kategori sendiri,\nAI akan mengurus sisanya"
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Smista tu solo %lld foto per categoria,\ne l'IA si occupa del resto"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Smista tu solo %lld foto per categoria,\ne l'IA si occupa del resto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Smista tu solo %lld foto per categoria,\ne l'IA si occupa del resto"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリごとに写真を%lld枚自分で仕分けるだけで、\nあとはAIにおまかせ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클래스마다 사진 %lld장만 직접 분류하면,\n나머지는 AI가 알아서 해요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isih sendiri hanya %lld foto bagi setiap kategori,\ndan biar AI uruskan selebihnya"
+          }
+        },
+        "nb" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sorter bare %lld bilde per kategori selv,\nså tar KI seg av resten"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sorter bare %lld bilder per kategori selv,\nså tar KI seg av resten"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sorteer zelf maar %lld foto per categorie,\nen AI doet de rest"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sorteer zelf maar %lld foto's per categorie,\nen AI doet de rest"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Posortuj tylko %lld zdjęcie na kategorię,\na resztą zajmie się AI"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Posortuj tylko %lld zdjęcia na kategorię,\na resztą zajmie się AI"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Posortuj tylko %lld zdjęć na kategorię,\na resztą zajmie się AI"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Posortuj tylko %lld zdjęcia na kategorię,\na resztą zajmie się AI"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifique só %lld foto por categoria,\ne a IA cuida do resto"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifique só %lld de fotos por categoria,\ne a IA cuida do resto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifique só %lld fotos por categoria,\ne a IA cuida do resto"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifica só %lld foto por categoria,\ne a IA trata do resto"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifica só %lld de fotos por categoria,\ne a IA trata do resto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Classifica só %lld fotos por categoria,\ne a IA trata do resto"
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortează singur doar %lld poză pe categorie,\niar AI-ul se ocupă de rest"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortează singur doar %lld poze pe categorie,\niar AI-ul se ocupă de rest"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortează singur doar %lld de poze pe categorie,\niar AI-ul se ocupă de rest"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отсортируйте всего по %lld фото в каждой категории,\nа остальное сделает ИИ"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отсортируйте всего по %lld фото в каждой категории,\nа остальное сделает ИИ"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отсортируйте всего по %lld фото в каждой категории,\nа остальное сделает ИИ"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Отсортируйте всего по %lld фото в каждой категории,\nа остальное сделает ИИ"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztrieďte len %lld fotku do každej kategórie\na o zvyšok sa postará AI"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztrieďte len %lld fotky do každej kategórie\na o zvyšok sa postará AI"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztrieďte len %lld fotky do každej kategórie\na o zvyšok sa postará AI"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Roztrieďte len %lld fotiek do každej kategórie\na o zvyšok sa postará AI"
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortera bara %lld bild per kategori själv,\nså tar AI hand om resten"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sortera bara %lld bilder per kategori själv,\nså tar AI hand om resten"
+                }
+              }
+            }
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แค่คัดแยกรูปภาพเองหมวดหมู่ละ %lld รูป\nที่เหลือ AI จัดการให้"
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kategori başına yalnızca %lld fotoğrafı kendiniz sınıflandırın,\ngerisini YZ halletsin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kategori başına yalnızca %lld fotoğrafı kendiniz sınıflandırın,\ngerisini YZ halletsin"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Відсортуйте лише по %lld фото в кожній категорії,\nа решту зробить ШІ"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Відсортуйте лише по %lld фото в кожній категорії,\nа решту зробить ШІ"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Відсортуйте лише по %lld фото в кожній категорії,\nа решту зробить ШІ"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Відсортуйте лише по %lld фото в кожній категорії,\nа решту зробить ШІ"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ cần tự phân loại %lld ảnh cho mỗi danh mục,\nAI sẽ lo phần còn lại"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个类别只需亲自分类 %lld 张照片，\n其余交给 AI"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個類別只要親自分類 %lld 張照片，\n其餘交給 AI"
           }
         }
       }

@@ -45,13 +45,18 @@ struct OnboardingView: View {
             Text("Swipe to organize your photos")
                 .font(.display(.title))
                 .padding(.top, 20)
-            Text("Sort just a few photos yourself,\nand AI takes care of the rest")
+            // 스토어 이름("사진 5장만 분류")과 같은 숫자를 쓴다. 설정에서 바꾸면 문구도 따라 바뀐다.
+            Text("Sort just \(settings.minSamplesPerClass) photos per class yourself,\nand AI takes care of the rest")
                 .font(.body)
                 .foregroundStyle(Theme.muted)
                 .padding(.top, 8)
+            Text("It may make mistakes at first, but the more you sort, the more accurate it gets.")
+                .font(.footnote)
+                .foregroundStyle(Theme.muted)
+                .padding(.top, 6)
             VStack(alignment: .leading, spacing: 0) {
                 stepRow(1, "Look at photos one by one and tap a class", "Swipe up to skip")
-                stepRow(2, "Once each class has a few photos, the AI learns", "Everything runs on your device")
+                stepRow(2, "Once each class has \(settings.minSamplesPerClass) photos, the AI learns", "Everything runs on your device")
                 stepRow(3, "Swipe through the AI's picks to review them", "The more you review, the smarter it gets")
             }
             .padding(.top, 24)
