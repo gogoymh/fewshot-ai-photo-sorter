@@ -127,6 +127,59 @@ final class WalkthroughUITests: XCTestCase {
         }
     }
 
+    /// 2026-10-30 심사 반려 대응 확인 (가이드라인 4, 5.1.1(iv), 2.1).
+    /// 사진 권한을 거부해도 온보딩이 다시 허용을 권하지 않고 넘어가고, 튜토리얼을 건너뛰면 추적 허용(ATT) 창이 뜬다.
+    /// iPad 시뮬레이터에서 돌리면 iPhone 호환 창(375×667pt)에서 온보딩 화면이 잘리지 않는지 스크린샷으로 볼 수 있다.
+    /// 앱을 지우고 새로 설치한 상태에서 돌린다. (추적 허용 상태는 앱을 지워야 초기화된다)
+    func testDeniedPhotoAccessThenTrackingPrompt() throws {
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
+        app.resetAuthorizationStatus(for: .photos)
+        app.launch()
+
+        let primary = app.buttons["onboarding.primary"]
+        XCTAssertTrue(primary.waitForExistence(timeout: 5))
+        screenshot("denied-onboarding-intro")
+        primary.tap()
+        screenshot("denied-onboarding-permission")
+        primary.tap()
+
+        // 사진 권한 창: 일부 허용 / 전체 접근 허용 / 허용 안 함
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let photoAlert = springboard.alerts.firstMatch
+        XCTAssertTrue(photoAlert.waitForExistence(timeout: 5), "사진 권한 창이 떠야 한다")
+        photoAlert.buttons.element(boundBy: photoAlert.buttons.count - 1).tap()
+
+        let firstSuggestion = app.buttons["suggestion.0"]
+        XCTAssertTrue(firstSuggestion.waitForExistence(timeout: 5), "거부해도 다음 단계(클래스 고르기)로 넘어가야 한다")
+        firstSuggestion.tap()
+        app.buttons["suggestion.1"].tap()
+        screenshot("denied-onboarding-classes")
+        primary.tap()
+        screenshot("denied-onboarding-model")
+        primary.tap()
+
+        let skip = app.buttons["tutorial.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 10), "튜토리얼이 떠야 한다")
+        screenshot("denied-tutorial")
+        XCTAssertFalse(springboard.alerts.firstMatch.exists, "튜토리얼 중에는 추적 허용 창이 뜨지 않아야 한다")
+        skip.tap()
+
+        // 광고 동의 메시지(UMP 웹뷰)가 먼저 뜨면 첫 버튼(계속)을 누른다. 뜨는지는 지역과 AdMob 메시지 설정에 따라 다르다.
+        let consent = app.webViews.firstMatch
+        if consent.waitForExistence(timeout: 8), consent.buttons.firstMatch.waitForExistence(timeout: 8) {
+            screenshot("denied-ad-consent")
+            consent.buttons.firstMatch.tap()
+        }
+
+        let trackingAlert = springboard.alerts.firstMatch
+        XCTAssertTrue(trackingAlert.waitForExistence(timeout: 15), "튜토리얼이 끝나면 추적 허용 창이 떠야 한다")
+        screenshot("denied-tracking-prompt")
+        trackingAlert.buttons.element(boundBy: 0).tap()
+        screenshot("denied-sort")
+        tab(3)
+        screenshot("denied-gallery")
+    }
+
     // MARK: - 도우미
 
     private func tab(_ index: Int) {

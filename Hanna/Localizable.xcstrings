@@ -10961,839 +10961,6 @@
         }
       }
     },
-    "Allow Photo Access" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "السماح بالوصول إلى الصور"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permet l'accés a les fotos"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolit přístup k fotkám"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giv adgang til fotos"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotozugriff erlauben"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιτρέψτε πρόσβαση στις φωτογραφίες"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir acceso a las fotos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir acceso a las fotos"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salli pääsy kuviin"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoriser l’accès aux photos"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אישור גישה לתמונות"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फ़ोटो ऐक्सेस की अनुमति दें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopusti pristup fotografijama"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotóhozzáférés engedélyezése"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan Akses Foto"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti accesso alle foto"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写真へのアクセスを許可"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진 접근 허용"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benarkan Akses Foto"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gi tilgang til bilder"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geef toegang tot foto's"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól na dostęp do zdjęć"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir acesso às fotos"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir acesso às fotos"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite accesul la poze"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешить доступ к фото"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povoliť prístup k fotkám"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt åtkomst till bilder"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อนุญาตให้เข้าถึงรูปภาพ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotoğraflara Erişime İzin Ver"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозволити доступ до фото"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cho phép truy cập ảnh"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许访问照片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允許取用照片"
-          }
-        }
-      }
-    },
-    "Allow camera access in Settings to take photos into a class." : {
-      "comment" : "Alert message when camera permission is denied",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسمح بالوصول إلى الكاميرا في الإعدادات لالتقاط الصور مباشرةً في فئة."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permet l'accés a la càmera a Configuració per fer fotos directament en una categoria."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolte v Nastavení přístup k fotoaparátu, abyste mohli fotit rovnou do kategorie."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giv adgang til kameraet i Indstillinger for at tage fotos direkte i en kategori."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlaube den Kamerazugriff in den Einstellungen, um Fotos direkt in eine Kategorie aufzunehmen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιτρέψτε την πρόσβαση στην κάμερα στις Ρυθμίσεις για να τραβάτε φωτογραφίες απευθείας σε μια κατηγορία."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite el acceso a la cámara en Ajustes para hacer fotos directamente en una categoría."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite el acceso a la cámara en Configuración para tomar fotos directamente en una categoría."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salli pääsy kameraan asetuksissa, jotta voit ottaa kuvia suoraan kategoriaan."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autorisez l’accès à l’appareil photo dans Réglages pour prendre des photos directement dans une catégorie."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "כדי לצלם תמונות ישירות לקטגוריה, יש לאשר גישה למצלמה בהגדרות."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "किसी श्रेणी में सीधे फ़ोटो लेने के लिए सेटिंग्ज़ में कैमरा ऐक्सेस की अनुमति दें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopustite pristup kameri u Postavkama da biste mogli snimati fotografije izravno u kategoriju."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Engedélyezze a kamerahozzáférést a Beállításokban, hogy közvetlenül egy kategóriába fényképezhessen."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan akses kamera di Pengaturan untuk memotret langsung ke dalam kategori."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti l'accesso alla fotocamera in Impostazioni per scattare foto direttamente in una categoria."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カテゴリに直接写真を撮るには、設定でカメラへのアクセスを許可してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "클래스로 바로 사진을 찍으려면 설정에서 카메라 접근을 허용해 주세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benarkan akses kamera dalam Seting untuk mengambil foto terus ke dalam kategori."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gi tilgang til kameraet i Innstillinger for å ta bilder rett inn i en kategori."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geef in Instellingen toegang tot de camera om foto's direct in een categorie te maken."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól na dostęp do aparatu w Ustawieniach, aby robić zdjęcia od razu do kategorii."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permita o acesso à câmera nos Ajustes para tirar fotos direto em uma categoria."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite o acesso à câmara nas Definições para tirares fotos diretamente para uma categoria."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite accesul la cameră în Configurări pentru a face poze direct într-o categorie."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешите доступ к камере в Настройках, чтобы снимать фото сразу в категорию."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povoľte v Nastaveniach prístup k fotoaparátu, aby ste mohli fotiť priamo do kategórie."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt åtkomst till kameran i Inställningar för att ta bilder direkt i en kategori."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อนุญาตให้เข้าถึงกล้องในการตั้งค่าเพื่อถ่ายรูปลงในหมวดหมู่โดยตรง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotoğrafları doğrudan bir kategoriye çekmek için Ayarlar'da kameraya erişime izin verin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозвольте доступ до камери в Параметрах, щоб знімати фото одразу в категорію."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hãy cho phép truy cập camera trong Cài đặt để chụp ảnh thẳng vào một danh mục."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在设置中允许访问相机，以便直接拍摄照片到类别中。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在設定中允許取用相機，才能直接拍攝照片到類別中。"
-          }
-        }
-      }
-    },
-    "Allow in Settings" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "السماح في الإعدادات"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permet-ho a Configuració"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolit v Nastavení"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillad i Indstillinger"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Einstellungen erlauben"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιτρέψτε στις Ρυθμίσεις"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir en Ajustes"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir en Configuración"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salli asetuksissa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoriser dans Réglages"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אישור בהגדרות"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सेटिंग्ज़ में अनुमति दें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopusti u Postavkama"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Engedélyezés a Beállításokban"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan di Pengaturan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti in Impostazioni"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定で許可"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "설정에서 허용"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benarkan dalam Seting"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillat i Innstillinger"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sta toe in Instellingen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól w Ustawieniach"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir nos Ajustes"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir nas Definições"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite în Configurări"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешить в Настройках"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povoliť v Nastaveniach"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt i Inställningar"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อนุญาตในการตั้งค่า"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ayarlar'da İzin Ver"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозволити в Параметрах"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cho phép trong Cài đặt"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在设置中允许"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在設定中允許"
-          }
-        }
-      }
-    },
-    "Allow photo access in Settings to sort the photos in your library." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسمح بالوصول إلى الصور في الإعدادات لتصنيف الصور في مكتبتك."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permet l'accés a les fotos a Configuració per classificar la teva fototeca."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolte v Nastavení přístup k fotkám, abyste mohli třídit fotky ve své knihovně."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giv adgang til fotos i Indstillinger for at sortere fotos i dit bibliotek."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlaube den Fotozugriff in den Einstellungen, um die Fotos in deiner Mediathek zu sortieren."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιτρέψτε την πρόσβαση στις φωτογραφίες στις Ρυθμίσεις για να ταξινομήσετε τις φωτογραφίες της βιβλιοθήκης σας."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite el acceso a las fotos en Ajustes para clasificar tu fototeca."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite el acceso a las fotos en Configuración para clasificar tu fototeca."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salli pääsy kuviin asetuksissa, jotta voit lajitella kirjastosi kuvia."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autorisez l’accès aux photos dans Réglages pour trier les photos de votre photothèque."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "כדי למיין את התמונות בספרייה שלך, יש לאשר גישה לתמונות בהגדרות."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपनी लाइब्रेरी की फ़ोटो छाँटने के लिए सेटिंग्ज़ में फ़ोटो ऐक्सेस की अनुमति दें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopustite pristup fotografijama u Postavkama da biste mogli razvrstavati svoje fotografije."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A fotókönyvtárában lévő fotók besorolásához engedélyezze a fotóhozzáférést a Beállításokban."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan akses foto di Pengaturan untuk memilah foto di perpustakaan Anda."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti l'accesso alle foto in Impostazioni per smistare la tua libreria."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブラリの写真を仕分けるには、設定で写真へのアクセスを許可してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보관함의 사진을 분류하려면 설정에서 사진 접근을 허용해 주세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benarkan akses foto dalam Seting untuk mengisih foto dalam pustaka anda."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gi tilgang til bilder i Innstillinger for å sortere bildene i biblioteket ditt."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geef in Instellingen toegang tot foto's om de foto's in je bibliotheek te sorteren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól na dostęp do zdjęć w Ustawieniach, aby sortować zdjęcia z biblioteki."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permita o acesso às fotos nos Ajustes para classificar sua fototeca."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite o acesso às fotos nas Definições para classificares a tua fototeca."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite accesul la poze în Configurări pentru a sorta pozele din biblioteca ta."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешите доступ к фото в Настройках, чтобы сортировать снимки из медиатеки."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povoľte v Nastaveniach prístup k fotkám, aby ste mohli triediť fotky vo svojej knižnici."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt åtkomst till bilder i Inställningar för att sortera bilderna i ditt bibliotek."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อนุญาตให้เข้าถึงรูปภาพในการตั้งค่าเพื่อคัดแยกรูปภาพในคลังของคุณ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arşivinizdeki fotoğrafları sınıflandırmak için Ayarlar'da fotoğraflara erişime izin verin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозвольте доступ до фото в Параметрах, щоб сортувати знімки з медіатеки."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hãy cho phép truy cập ảnh trong Cài đặt để phân loại ảnh trong thư viện của bạn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在设置中允许访问照片，以便分类图库中的照片。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在設定中允許取用照片，才能分類圖庫中的照片。"
-          }
-        }
-      }
-    },
     "Auto-sort again" : {
       "localizations" : {
         "ar" : {
@@ -12626,210 +11793,210 @@
         }
       }
     },
-    "Auto-sorting uses Google's EmbeddingGemma 2 model (%@). Download it now so auto-sorting can start as soon as you've sorted a few photos." : {
+    "Auto-sorting uses Google's EmbeddingGemma 2 model (%@), downloaded once from Hugging Face. The model runs only on this device, so your photos are never sent to Google, Hugging Face, or any other AI service." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يستخدم التصنيف التلقائي نموذج EmbeddingGemma 2 من Google (%@). نزّله الآن ليبدأ التصنيف التلقائي فور تصنيفك بضع صور."
+            "value" : "يستخدم التصنيف التلقائي نموذج EmbeddingGemma 2 من Google (%@)، ويُنزَّل مرة واحدة من Hugging Face. يعمل النموذج على هذا الجهاز فقط، لذا لا تُرسَل صورك أبدًا إلى Google أو Hugging Face أو أي خدمة ذكاء اصطناعي أخرى."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La classificació automàtica fa servir el model EmbeddingGemma 2 de Google (%@). Baixa'l ara perquè pugui començar tan bon punt hagis classificat unes quantes fotos."
+            "value" : "La classificació automàtica fa servir el model EmbeddingGemma 2 de Google (%@), que es baixa una sola vegada de Hugging Face. El model només funciona en aquest dispositiu, així que les teves fotos no s'envien mai a Google, a Hugging Face ni a cap altre servei d'IA."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatické třídění využívá model EmbeddingGemma 2 od společnosti Google (%@). Stáhněte si ho hned, aby automatické třídění mohlo začít, jakmile roztřídíte pár fotek."
+            "value" : "Automatické třídění využívá model EmbeddingGemma 2 od společnosti Google (%@), který se jednou stáhne z Hugging Face. Model běží jen v tomto zařízení, takže vaše fotky se nikdy neposílají společnosti Google, do Hugging Face ani do žádné jiné služby AI."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatisk sortering bruger modellen EmbeddingGemma 2 fra Google (%@). Hent den nu, så automatisk sortering kan starte, så snart du har sorteret nogle fotos."
+            "value" : "Automatisk sortering bruger modellen EmbeddingGemma 2 fra Google (%@), som hentes én gang fra Hugging Face. Modellen kører kun på denne enhed, så dine fotos sendes aldrig til Google, Hugging Face eller nogen anden AI-tjeneste."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die automatische Sortierung nutzt das Modell EmbeddingGemma 2 von Google (%@). Lade es jetzt, damit die automatische Sortierung starten kann, sobald du ein paar Fotos sortiert hast."
+            "value" : "Die automatische Sortierung nutzt das Modell EmbeddingGemma 2 von Google (%@), das einmalig von Hugging Face geladen wird. Das Modell läuft nur auf diesem Gerät, deine Fotos werden also nie an Google, Hugging Face oder einen anderen KI-Dienst gesendet."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η αυτόματη ταξινόμηση χρησιμοποιεί το μοντέλο EmbeddingGemma 2 της Google (%@). Κάντε λήψη τώρα, ώστε η αυτόματη ταξινόμηση να ξεκινήσει μόλις ταξινομήσετε μερικές φωτογραφίες."
+            "value" : "Η αυτόματη ταξινόμηση χρησιμοποιεί το μοντέλο EmbeddingGemma 2 της Google (%@), το οποίο λαμβάνεται μία φορά από το Hugging Face. Το μοντέλο εκτελείται μόνο σε αυτήν τη συσκευή, οπότε οι φωτογραφίες σας δεν αποστέλλονται ποτέ στην Google, στο Hugging Face ή σε άλλη υπηρεσία AI."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La clasificación automática usa el modelo EmbeddingGemma 2 de Google (%@). Descárgalo ahora para que pueda empezar en cuanto hayas clasificado unas cuantas fotos."
+            "value" : "La clasificación automática usa el modelo EmbeddingGemma 2 de Google (%@), que se descarga una sola vez de Hugging Face. El modelo solo funciona en este dispositivo, así que tus fotos nunca se envían a Google, a Hugging Face ni a ningún otro servicio de IA."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La clasificación automática usa el modelo EmbeddingGemma 2 de Google (%@). Descárgalo ahora para que pueda empezar en cuanto hayas clasificado unas cuantas fotos."
+            "value" : "La clasificación automática usa el modelo EmbeddingGemma 2 de Google (%@), que se descarga una sola vez de Hugging Face. El modelo solo funciona en este dispositivo, así que tus fotos nunca se envían a Google, a Hugging Face ni a ningún otro servicio de IA."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automaattinen lajittelu käyttää Googlen EmbeddingGemma 2 -mallia (%@). Lataa se nyt, niin automaattinen lajittelu voi alkaa heti, kun olet lajitellut muutaman kuvan."
+            "value" : "Automaattinen lajittelu käyttää Googlen EmbeddingGemma 2 -mallia (%@), joka ladataan kerran Hugging Facesta. Malli toimii vain tällä laitteella, joten kuviasi ei koskaan lähetetä Googlelle, Hugging Facelle eikä mihinkään muuhun tekoälypalveluun."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le tri automatique utilise le modèle EmbeddingGemma 2 de Google (%@). Téléchargez-le maintenant pour que le tri automatique démarre dès que vous aurez trié quelques photos."
+            "value" : "Le tri automatique utilise le modèle EmbeddingGemma 2 de Google (%@), téléchargé une seule fois depuis Hugging Face. Le modèle fonctionne uniquement sur cet appareil, et vos photos ne sont donc jamais envoyées à Google, à Hugging Face ni à aucun autre service d’IA."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המיון האוטומטי משתמש במודל EmbeddingGemma 2 של Google (%@). הורידו אותו עכשיו כדי שהמיון האוטומטי יתחיל ברגע שתמיינו כמה תמונות."
+            "value" : "המיון האוטומטי משתמש במודל EmbeddingGemma 2 של Google (%@), שיורד פעם אחת מ-Hugging Face. המודל פועל רק במכשיר הזה, ולכן התמונות שלך אף פעם לא נשלחות ל-Google, ל-Hugging Face או לשום שירות AI אחר."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ऑटो-छँटाई Google के EmbeddingGemma 2 मॉडल (%@) का इस्तेमाल करती है। इसे अभी डाउनलोड करें, ताकि कुछ फ़ोटो छाँटते ही ऑटो-छँटाई शुरू हो सके।"
+            "value" : "ऑटो-छँटाई Google के EmbeddingGemma 2 मॉडल (%@) का इस्तेमाल करती है, जिसे Hugging Face से एक बार डाउनलोड किया जाता है। यह मॉडल सिर्फ़ इसी डिवाइस पर चलता है, इसलिए आपकी फ़ोटो कभी भी Google, Hugging Face या किसी दूसरी AI सेवा को नहीं भेजी जातीं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatsko razvrstavanje koristi model EmbeddingGemma 2 tvrtke Google (%@). Preuzmite ga sada kako bi automatsko razvrstavanje moglo započeti čim razvrstate nekoliko fotografija."
+            "value" : "Automatsko razvrstavanje koristi model EmbeddingGemma 2 tvrtke Google (%@), koji se jednom preuzima s Hugging Facea. Model radi samo na ovom uređaju, pa se vaše fotografije nikada ne šalju Googleu, Hugging Faceu ni bilo kojoj drugoj AI usluzi."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az automatikus besorolás a Google EmbeddingGemma 2 modelljét használja (%@). Töltse le most, hogy az automatikus besorolás elindulhasson, amint besorolt néhány fotót."
+            "value" : "Az automatikus besorolás a Google EmbeddingGemma 2 modelljét használja (%@), amelyet egyszer kell letölteni a Hugging Face-ről. A modell csak ezen az eszközön fut, így a fotói soha nem kerülnek a Google-hoz, a Hugging Face-hez vagy más MI-szolgáltatáshoz."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pemilahan otomatis menggunakan model EmbeddingGemma 2 dari Google (%@). Unduh sekarang agar pemilahan otomatis bisa langsung dimulai setelah Anda memilah beberapa foto."
+            "value" : "Pemilahan otomatis menggunakan model EmbeddingGemma 2 dari Google (%@) yang diunduh sekali dari Hugging Face. Model ini hanya berjalan di perangkat ini, jadi foto Anda tidak pernah dikirim ke Google, Hugging Face, atau layanan AI lainnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lo smistamento automatico usa il modello EmbeddingGemma 2 di Google (%@). Scaricalo ora così potrà iniziare appena avrai smistato qualche foto."
+            "value" : "Lo smistamento automatico usa il modello EmbeddingGemma 2 di Google (%@), scaricato una sola volta da Hugging Face. Il modello funziona solo su questo dispositivo, quindi le tue foto non vengono mai inviate a Google, a Hugging Face o ad altri servizi di IA."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自動仕分けにはGoogleのEmbeddingGemma 2モデル（%@）を使用します。今ダウンロードしておけば、写真を数枚仕分けるだけですぐに自動仕分けを始められます。"
+            "value" : "自動仕分けにはGoogleのEmbeddingGemma 2モデル（%@）を使用します。モデルはHugging Faceから一度だけダウンロードし、このデバイス上だけで動作するため、写真がGoogle、Hugging Face、その他のAIサービスに送信されることはありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "자동 분류에는 Google의 EmbeddingGemma 2 모델(%@)을 사용해요. 지금 다운로드해 두면 사진 몇 장만 분류해도 바로 자동 분류를 시작할 수 있어요."
+            "value" : "자동 분류에는 Google의 EmbeddingGemma 2 모델(%@)을 써요. 모델은 Hugging Face에서 한 번만 내려받고 이 기기 안에서만 실행되므로, 사진이 Google, Hugging Face, 그 밖의 AI 서비스로 전송되지 않아요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pengisihan automatik menggunakan model EmbeddingGemma 2 daripada Google (%@). Muat turun sekarang supaya pengisihan automatik boleh bermula sebaik sahaja anda mengisih beberapa foto."
+            "value" : "Pengisihan automatik menggunakan model EmbeddingGemma 2 daripada Google (%@) yang dimuat turun sekali daripada Hugging Face. Model ini hanya berjalan pada peranti ini, jadi foto anda tidak sekali-kali dihantar kepada Google, Hugging Face atau mana-mana perkhidmatan AI lain."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autosortering bruker modellen EmbeddingGemma 2 fra Google (%@). Last den ned nå, så kan autosorteringen starte så snart du har sortert noen bilder."
+            "value" : "Autosortering bruker modellen EmbeddingGemma 2 fra Google (%@), som lastes ned én gang fra Hugging Face. Modellen kjører bare på denne enheten, så bildene dine sendes aldri til Google, Hugging Face eller noen annen KI-tjeneste."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatisch sorteren gebruikt het model EmbeddingGemma 2 van Google (%@). Download het nu, zodat automatisch sorteren kan beginnen zodra je een paar foto's hebt gesorteerd."
+            "value" : "Automatisch sorteren gebruikt het model EmbeddingGemma 2 van Google (%@), dat één keer wordt gedownload van Hugging Face. Het model draait alleen op dit apparaat, dus je foto's worden nooit naar Google, Hugging Face of een andere AI-dienst gestuurd."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatyczne sortowanie korzysta z modelu EmbeddingGemma 2 od Google (%@). Pobierz go teraz, aby automatyczne sortowanie ruszyło, gdy tylko posortujesz kilka zdjęć."
+            "value" : "Automatyczne sortowanie korzysta z modelu EmbeddingGemma 2 od Google (%@), który jest pobierany jednorazowo z Hugging Face. Model działa tylko na tym urządzeniu, więc Twoje zdjęcia nigdy nie są wysyłane do Google, Hugging Face ani żadnej innej usługi AI."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A classificação automática usa o modelo EmbeddingGemma 2 do Google (%@). Baixe agora para que ela comece assim que você classificar algumas fotos."
+            "value" : "A classificação automática usa o modelo EmbeddingGemma 2 do Google (%@), baixado uma única vez do Hugging Face. O modelo roda só neste dispositivo, então suas fotos nunca são enviadas ao Google, ao Hugging Face nem a nenhum outro serviço de IA."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A classificação automática usa o modelo EmbeddingGemma 2 da Google (%@). Transfere-o agora para que comece assim que tiveres classificado algumas fotos."
+            "value" : "A classificação automática usa o modelo EmbeddingGemma 2 da Google (%@), transferido uma única vez do Hugging Face. O modelo funciona apenas neste dispositivo, por isso as tuas fotos nunca são enviadas à Google, ao Hugging Face nem a qualquer outro serviço de IA."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortarea automată folosește modelul EmbeddingGemma 2 de la Google (%@). Descarcă-l acum, ca sortarea automată să înceapă imediat ce ai sortat câteva poze."
+            "value" : "Sortarea automată folosește modelul EmbeddingGemma 2 de la Google (%@), descărcat o singură dată de pe Hugging Face. Modelul rulează doar pe acest dispozitiv, așa că pozele tale nu sunt trimise niciodată către Google, Hugging Face sau alt serviciu AI."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для автосортировки используется модель EmbeddingGemma 2 от Google (%@). Загрузите её сейчас, чтобы автосортировка началась, как только вы отсортируете несколько фото."
+            "value" : "Для автосортировки используется модель EmbeddingGemma 2 от Google (%@), которая один раз загружается с Hugging Face. Модель работает только на этом устройстве, поэтому ваши фото никогда не отправляются в Google, Hugging Face или другие ИИ-сервисы."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatické triedenie využíva model EmbeddingGemma 2 od spoločnosti Google (%@). Stiahnite si ho hneď, aby sa automatické triedenie mohlo začať, len čo roztriedite pár fotiek."
+            "value" : "Automatické triedenie využíva model EmbeddingGemma 2 od spoločnosti Google (%@), ktorý sa raz stiahne z Hugging Face. Model beží len v tomto zariadení, takže vaše fotky sa nikdy neposielajú spoločnosti Google, do Hugging Face ani do žiadnej inej služby AI."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autosorteringen använder modellen EmbeddingGemma 2 från Google (%@). Hämta den nu så att autosorteringen kan starta så fort du har sorterat några bilder."
+            "value" : "Autosorteringen använder modellen EmbeddingGemma 2 från Google (%@), som hämtas en gång från Hugging Face. Modellen körs bara på den här enheten, så dina bilder skickas aldrig till Google, Hugging Face eller någon annan AI-tjänst."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การคัดแยกอัตโนมัติใช้โมเดล EmbeddingGemma 2 ของ Google (%@) ดาวน์โหลดตอนนี้เลยเพื่อให้เริ่มคัดแยกอัตโนมัติได้ทันทีหลังจากคุณคัดแยกรูปภาพไปไม่กี่รูป"
+            "value" : "การคัดแยกอัตโนมัติใช้โมเดล EmbeddingGemma 2 ของ Google (%@) ซึ่งดาวน์โหลดจาก Hugging Face เพียงครั้งเดียว โมเดลทำงานบนอุปกรณ์นี้เท่านั้น รูปภาพของคุณจึงไม่ถูกส่งไปยัง Google, Hugging Face หรือบริการ AI อื่นใด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otomatik sınıflandırma, Google'ın EmbeddingGemma 2 modelini (%@) kullanır. Birkaç fotoğraf sınıflandırdığınızda otomatik sınıflandırmanın hemen başlayabilmesi için modeli şimdi indirin."
+            "value" : "Otomatik sınıflandırma, Hugging Face'ten bir kez indirilen Google'ın EmbeddingGemma 2 modelini (%@) kullanır. Model yalnızca bu cihazda çalışır, bu yüzden fotoğraflarınız asla Google'a, Hugging Face'e veya başka bir yapay zekâ hizmetine gönderilmez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для автосортування використовується модель EmbeddingGemma 2 від Google (%@). Завантажте її зараз, щоб автосортування почалося, щойно ви відсортуєте кілька фото."
+            "value" : "Для автосортування використовується модель EmbeddingGemma 2 від Google (%@), яку один раз завантажують із Hugging Face. Модель працює лише на цьому пристрої, тому ваші фото ніколи не надсилаються в Google, Hugging Face чи інші ШІ-сервіси."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tính năng tự động phân loại dùng mô hình EmbeddingGemma 2 của Google (%@). Hãy tải về ngay để bắt đầu tự động phân loại ngay khi bạn phân loại xong vài ảnh."
+            "value" : "Tính năng tự động phân loại dùng mô hình EmbeddingGemma 2 của Google (%@), được tải một lần từ Hugging Face. Mô hình chỉ chạy trên thiết bị này nên ảnh của bạn không bao giờ được gửi đến Google, Hugging Face hay bất kỳ dịch vụ AI nào khác."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自动分类使用 Google 的 EmbeddingGemma 2 模型（%@）。现在下载，只需分类几张照片即可立即开始自动分类。"
+            "value" : "自动分类使用 Google 的 EmbeddingGemma 2 模型（%@），只需从 Hugging Face 下载一次。模型仅在此设备上运行，因此你的照片绝不会发送给 Google、Hugging Face 或任何其他 AI 服务。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自動分類使用 Google 的 EmbeddingGemma 2 模型（%@）。現在下載，只要分類幾張照片就能立即開始自動分類。"
+            "value" : "自動分類使用 Google 的 EmbeddingGemma 2 模型（%@），只需從 Hugging Face 下載一次。模型僅在此裝置上執行，因此你的照片絕不會傳送給 Google、Hugging Face 或任何其他 AI 服務。"
           }
         }
       }
@@ -14086,211 +13253,210 @@
         }
       }
     },
-    "Camera access needed" : {
-      "comment" : "Alert title when camera permission is denied",
+    "Camera access is off" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يلزم الوصول إلى الكاميرا"
+            "value" : "الوصول إلى الكاميرا متوقف"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cal accés a la càmera"
+            "value" : "L'accés a la càmera està desactivat"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je potřeba přístup k fotoaparátu"
+            "value" : "Přístup k fotoaparátu je vypnutý"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adgang til kameraet kræves"
+            "value" : "Adgang til kameraet er slået fra"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamerazugriff erforderlich"
+            "value" : "Kamerazugriff ist deaktiviert"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Απαιτείται πρόσβαση στην κάμερα"
+            "value" : "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se necesita acceso a la cámara"
+            "value" : "El acceso a la cámara está desactivado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se necesita acceso a la cámara"
+            "value" : "El acceso a la cámara está desactivado"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pääsy kameraan tarvitaan"
+            "value" : "Pääsy kameraan on poissa käytöstä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accès à l’appareil photo requis"
+            "value" : "L’accès à l’appareil photo est désactivé"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נדרשת גישה למצלמה"
+            "value" : "הגישה למצלמה כבויה"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कैमरा ऐक्सेस ज़रूरी है"
+            "value" : "कैमरा ऐक्सेस बंद है"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potreban je pristup kameri"
+            "value" : "Pristup kameri je isključen"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamerahozzáférés szükséges"
+            "value" : "A kamerahozzáférés ki van kapcsolva"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akses kamera diperlukan"
+            "value" : "Akses kamera nonaktif"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve l'accesso alla fotocamera"
+            "value" : "L'accesso alla fotocamera è disattivato"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カメラへのアクセスが必要です"
+            "value" : "カメラへのアクセスがオフです"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "카메라 접근 권한이 필요해요"
+            "value" : "카메라 접근이 꺼져 있어요"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akses kamera diperlukan"
+            "value" : "Akses kamera dimatikan"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tilgang til kamera kreves"
+            "value" : "Tilgang til kameraet er slått av"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toegang tot camera nodig"
+            "value" : "Cameratoegang staat uit"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wymagany dostęp do aparatu"
+            "value" : "Dostęp do aparatu jest wyłączony"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acesso à câmera necessário"
+            "value" : "O acesso à câmera está desativado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "É necessário acesso à câmara"
+            "value" : "O acesso à câmara está desativado"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este necesar accesul la cameră"
+            "value" : "Accesul la cameră este dezactivat"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нужен доступ к камере"
+            "value" : "Доступ к камере выключен"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je potrebný prístup k fotoaparátu"
+            "value" : "Prístup k fotoaparátu je vypnutý"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åtkomst till kameran krävs"
+            "value" : "Åtkomst till kameran är avstängd"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ต้องได้รับสิทธิ์เข้าถึงกล้อง"
+            "value" : "ปิดการเข้าถึงกล้องอยู่"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamera erişimi gerekli"
+            "value" : "Kamera erişimi kapalı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Потрібен доступ до камери"
+            "value" : "Доступ до камери вимкнено"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cần quyền truy cập camera"
+            "value" : "Quyền truy cập camera đang tắt"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要相机访问权限"
+            "value" : "相机访问已关闭"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要相機取用權限"
+            "value" : "相機取用已關閉"
           }
         }
       }
@@ -29748,6 +28914,214 @@
         }
       }
     },
+    "No photo access" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد وصول إلى الصور"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sense accés a les fotos"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez přístupu k fotkám"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen adgang til fotos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Zugriff auf Fotos"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χωρίς πρόσβαση στις φωτογραφίες"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin acceso a las fotos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin acceso a las fotos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei pääsyä kuviin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun accès aux photos"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין גישה לתמונות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोटो का ऐक्सेस नहीं है"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nema pristupa fotografijama"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs hozzáférés a fotókhoz"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada akses foto"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun accesso alle foto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真へのアクセスがありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진 접근 권한이 없어요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada akses foto"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen tilgang til bilder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen toegang tot foto's"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak dostępu do zdjęć"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem acesso às fotos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem acesso às fotos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fără acces la poze"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет доступа к фото"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez prístupu k fotkám"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen åtkomst till bilder"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่มีสิทธิ์เข้าถึงรูปภาพ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraflara erişim yok"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає доступу до фото"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có quyền truy cập ảnh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法访问照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取用照片"
+          }
+        }
+      }
+    },
     "No photos" : {
       "localizations" : {
         "ar" : {
@@ -32911,6 +32285,214 @@
         }
       }
     },
+    "Only the photos you selected are shown." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر فقط الصور التي اخترتها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Només es mostren les fotos que has seleccionat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazují se jen fotky, které jste vybrali."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun de fotos, du har valgt, vises."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es werden nur die Fotos angezeigt, die du ausgewählt hast."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εμφανίζονται μόνο οι φωτογραφίες που επιλέξατε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se muestran las fotos que has seleccionado."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se muestran las fotos que seleccionaste."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain valitsemasi kuvat näytetään."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seules les photos que vous avez sélectionnées sont affichées."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוצגות רק התמונות שבחרת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ आपकी चुनी हुई फ़ोटो दिखाई जा रही हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prikazuju se samo fotografije koje ste odabrali."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak a kiválasztott fotók jelennek meg."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya foto yang Anda pilih yang ditampilkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vengono mostrate solo le foto che hai selezionato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した写真だけが表示されています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 사진만 보여요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya foto yang anda pilih dipaparkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare bildene du har valgt, vises."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen de foto's die je hebt geselecteerd, worden getoond."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyświetlane są tylko wybrane zdjęcia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só as fotos que você selecionou são mostradas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só são mostradas as fotos que selecionaste."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunt afișate doar pozele pe care le-ai selectat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показаны только выбранные вами фото."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazujú sa len fotky, ktoré ste vybrali."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara bilderna du har valt visas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แสดงเฉพาะรูปภาพที่คุณเลือกไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca seçtiğiniz fotoğraflar gösteriliyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показано лише вибрані вами фото."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ hiển thị những ảnh bạn đã chọn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅显示你选择的照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅顯示你選擇的照片。"
+          }
+        }
+      }
+    },
     "Open Settings" : {
       "localizations" : {
         "ar" : {
@@ -33744,214 +33326,6 @@
         }
       }
     },
-    "Photo access needed" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يلزم الوصول إلى الصور"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cal accés a les fotos"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je potřeba přístup k fotkám"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adgang til fotos kræves"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotozugriff erforderlich"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Απαιτείται πρόσβαση στις φωτογραφίες"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se necesita acceso a las fotos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se necesita acceso a las fotos"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pääsy kuviin tarvitaan"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Accès aux photos requis"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "נדרשת גישה לתמונות"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फ़ोटो ऐक्सेस ज़रूरी है"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Potreban je pristup fotografijama"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotóhozzáférés szükséges"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Akses foto diperlukan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Serve l'accesso alle foto"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写真へのアクセスが必要です"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진 접근 권한이 필요해요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Akses foto diperlukan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tilgang til bilder kreves"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toegang tot foto's nodig"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wymagany dostęp do zdjęć"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acesso às fotos necessário"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "É necessário acesso às fotos"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este necesar accesul la poze"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нужен доступ к фото"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je potrebný prístup k fotkám"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Åtkomst till bilder krävs"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ต้องได้รับสิทธิ์เข้าถึงรูปภาพ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotoğraf erişimi gerekli"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Потрібен доступ до фото"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cần quyền truy cập ảnh"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要照片访问权限"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要照片取用權限"
-          }
-        }
-      }
-    },
     "Photos App" : {
       "localizations" : {
         "ar" : {
@@ -34156,6 +33530,214 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「照片」App"
+          }
+        }
+      }
+    },
+    "Photos can't be shown or sorted without access to your library. You can change this anytime in Settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن عرض الصور أو تصنيفها دون الوصول إلى مكتبتك. يمكنك تغيير ذلك في أي وقت من الإعدادات."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sense accés a la fototeca no es poden mostrar ni classificar les fotos. Pots canviar-ho quan vulguis a Configuració."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez přístupu ke knihovně nelze fotky zobrazit ani třídit. Můžete to kdykoli změnit v Nastavení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uden adgang til dit bibliotek kan fotos ikke vises eller sorteres. Du kan altid ændre det i Indstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Zugriff auf deine Mediathek können keine Fotos angezeigt oder sortiert werden. Du kannst das jederzeit in den Einstellungen ändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χωρίς πρόσβαση στη βιβλιοθήκη σας, οι φωτογραφίες δεν μπορούν να εμφανιστούν ή να ταξινομηθούν. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή στις Ρυθμίσεις."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin acceso a tu fototeca no se pueden mostrar ni clasificar fotos. Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin acceso a tu fototeca no se pueden mostrar ni clasificar fotos. Puedes cambiarlo cuando quieras en Configuración."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilman pääsyä kirjastoosi kuvia ei voi näyttää eikä lajitella. Voit muuttaa tämän milloin tahansa asetuksissa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans accès à votre photothèque, aucune photo ne peut être affichée ni triée. Vous pouvez modifier cela à tout moment dans Réglages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ללא גישה לספרייה שלך אי אפשר להציג או למיין תמונות. אפשר לשנות זאת בכל עת בהגדרות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी लाइब्रेरी के ऐक्सेस के बिना फ़ोटो दिखाई या छाँटी नहीं जा सकतीं। आप इसे कभी भी सेटिंग्ज़ में बदल सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez pristupa vašoj biblioteci fotografije se ne mogu prikazati ni razvrstati. To možete bilo kada promijeniti u Postavkama."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fotókönyvtárához való hozzáférés nélkül a fotók nem jeleníthetők meg és nem sorolhatók be. Ezt bármikor módosíthatja a Beállításokban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanpa akses ke perpustakaan Anda, foto tidak bisa ditampilkan atau dipilah. Anda bisa mengubahnya kapan saja di Pengaturan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza accesso alla tua libreria non è possibile mostrare né smistare le foto. Puoi cambiare questa scelta quando vuoi in Impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリへのアクセスがないため、写真を表示したり仕分けたりできません。設定でいつでも変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 접근 권한이 없어서 사진을 보여 주거나 분류할 수 없어요. 설정에서 언제든 바꿀 수 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanpa akses ke pustaka anda, foto tidak boleh dipaparkan atau diisih. Anda boleh menukarnya bila-bila masa dalam Seting."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uten tilgang til biblioteket ditt kan ingen bilder vises eller sorteres. Du kan endre dette når som helst i Innstillinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonder toegang tot je bibliotheek kunnen foto's niet worden getoond of gesorteerd. Je kunt dit altijd wijzigen in Instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez dostępu do biblioteki nie można wyświetlać ani sortować zdjęć. Możesz to zmienić w dowolnej chwili w Ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem acesso à sua fototeca, não é possível mostrar nem classificar fotos. Você pode mudar isso a qualquer momento nos Ajustes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem acesso à tua fototeca, não é possível mostrar nem classificar fotos. Podes alterar isto a qualquer momento nas Definições."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fără acces la biblioteca ta, pozele nu pot fi afișate sau sortate. Poți schimba asta oricând în Configurări."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без доступа к медиатеке фото нельзя показать или отсортировать. Это можно изменить в любой момент в Настройках."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez prístupu ku knižnici nemožno fotky zobraziť ani triediť. Môžete to kedykoľvek zmeniť v Nastaveniach."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utan åtkomst till ditt bibliotek kan inga bilder visas eller sorteras. Du kan ändra det när som helst i Inställningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่สามารถแสดงหรือคัดแยกรูปภาพได้หากไม่มีสิทธิ์เข้าถึงคลังของคุณ คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arşivinize erişim olmadan fotoğraflar gösterilemez veya sınıflandırılamaz. Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без доступу до медіатеки фото не можна показати чи відсортувати. Це можна змінити будь-коли в Параметрах."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể hiển thị hay phân loại ảnh khi không có quyền truy cập thư viện của bạn. Bạn có thể thay đổi điều này bất cứ lúc nào trong Cài đặt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有图库访问权限，无法显示或分类照片。你可以随时在设置中更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有圖庫取用權限，無法顯示或分類照片。你可以隨時在設定中更改。"
           }
         }
       }
@@ -36864,214 +36446,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "播放影片"
-          }
-        }
-      }
-    },
-    "Please allow photo access in Settings." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يُرجى السماح بالوصول إلى الصور في الإعدادات."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permet l'accés a les fotos a Configuració."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolte prosím přístup k fotkám v Nastavení."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giv adgang til fotos i Indstillinger."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bitte erlaube den Fotozugriff in den Einstellungen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιτρέψτε την πρόσβαση στις φωτογραφίες στις Ρυθμίσεις."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite el acceso a las fotos en Ajustes."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite el acceso a las fotos en Configuración."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salli pääsy kuviin asetuksissa."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veuillez autoriser l’accès aux photos dans Réglages."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לאשר גישה לתמונות בהגדרות."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कृपया सेटिंग्ज़ में फ़ोटो ऐक्सेस की अनुमति दें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopustite pristup fotografijama u Postavkama."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Engedélyezze a fotóhozzáférést a Beállításokban."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izinkan akses foto di Pengaturan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti l'accesso alle foto in Impostazioni."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定で写真へのアクセスを許可してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "설정에서 사진 접근을 허용해 주세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sila benarkan akses foto dalam Seting."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gi tilgang til bilder i Innstillinger."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geef in Instellingen toegang tot foto's."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwól na dostęp do zdjęć w Ustawieniach."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permita o acesso às fotos nos Ajustes."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite o acesso às fotos nas Definições."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permite accesul la poze în Configurări."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разрешите доступ к фото в Настройках."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povoľte prístup k fotkám v Nastaveniach."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tillåt åtkomst till bilder i Inställningar."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "โปรดอนุญาตให้เข้าถึงรูปภาพในการตั้งค่า"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lütfen Ayarlar'da fotoğraflara erişime izin verin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дозвольте доступ до фото в Параметрах."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vui lòng cho phép truy cập ảnh trong Cài đặt."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在设置中允许访问照片。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在設定中允許取用照片。"
           }
         }
       }
@@ -52331,6 +51705,214 @@
         }
       }
     },
+    "Taking photos into a class uses the camera. You can change this anytime in Settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُستخدم الكاميرا لالتقاط الصور مباشرةً في فئة. يمكنك تغيير ذلك في أي وقت من الإعدادات."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per fer fotos directament en una categoria cal la càmera. Pots canviar-ho quan vulguis a Configuració."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focení rovnou do kategorie používá fotoaparát. Můžete to kdykoli změnit v Nastavení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du tager fotos direkte i en kategori, bruges kameraet. Du kan altid ændre det i Indstillinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Fotos direkt in eine Kategorie wird die Kamera verwendet. Du kannst das jederzeit in den Einstellungen ändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για τη λήψη φωτογραφιών απευθείας σε μια κατηγορία χρησιμοποιείται η κάμερα. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή στις Ρυθμίσεις."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para hacer fotos directamente en una categoría se usa la cámara. Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para tomar fotos directamente en una categoría se usa la cámara. Puedes cambiarlo cuando quieras en Configuración."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvien ottaminen suoraan kategoriaan käyttää kameraa. Voit muuttaa tämän milloin tahansa asetuksissa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La prise de photos directement dans une catégorie utilise l’appareil photo. Vous pouvez modifier cela à tout moment dans Réglages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "צילום תמונות ישירות לקטגוריה משתמש במצלמה. אפשר לשנות זאת בכל עת בהגדרות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी श्रेणी में सीधे फ़ोटो लेने के लिए कैमरे का इस्तेमाल होता है। आप इसे कभी भी सेटिंग्ज़ में बदल सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za snimanje fotografija izravno u kategoriju koristi se kamera. To možete bilo kada promijeniti u Postavkama."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A közvetlenül egy kategóriába fényképezéshez a kamera szükséges. Ezt bármikor módosíthatja a Beállításokban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memotret langsung ke dalam kategori menggunakan kamera. Anda bisa mengubahnya kapan saja di Pengaturan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per scattare foto direttamente in una categoria si usa la fotocamera. Puoi cambiare questa scelta quando vuoi in Impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリに直接写真を撮るにはカメラを使います。設定でいつでも変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클래스로 바로 사진을 찍을 때 카메라를 써요. 설정에서 언제든 바꿀 수 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengambil foto terus ke dalam kategori menggunakan kamera. Anda boleh menukarnya bila-bila masa dalam Seting."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du tar bilder rett inn i en kategori, brukes kameraet. Du kan endre dette når som helst i Innstillinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor foto's direct in een categorie wordt de camera gebruikt. Je kunt dit altijd wijzigen in Instellingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Robienie zdjęć od razu do kategorii korzysta z aparatu. Możesz to zmienić w dowolnej chwili w Ustawieniach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tirar fotos direto em uma categoria usa a câmera. Você pode mudar isso a qualquer momento nos Ajustes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tirar fotos diretamente para uma categoria usa a câmara. Podes alterar isto a qualquer momento nas Definições."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pentru a face poze direct într-o categorie se folosește camera. Poți schimba asta oricând în Configurări."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для съемки сразу в категорию используется камера. Это можно изменить в любой момент в Настройках."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotenie priamo do kategórie používa fotoaparát. Môžete to kedykoľvek zmeniť v Nastaveniach."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du tar bilder direkt i en kategori används kameran. Du kan ändra det när som helst i Inställningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การถ่ายรูปลงในหมวดหมู่โดยตรงต้องใช้กล้อง คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğrafları doğrudan bir kategoriye çekmek için kamera kullanılır. Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для зйомки одразу в категорію використовується камера. Це можна змінити будь-коли в Параметрах."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chụp ảnh thẳng vào một danh mục sẽ dùng camera. Bạn có thể thay đổi điều này bất cứ lúc nào trong Cài đặt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接拍摄照片到类别中需要使用相机。你可以随时在设置中更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接拍攝照片到類別中需要使用相機。你可以隨時在設定中更改。"
+          }
+        }
+      }
+    },
     "Tap a class to sort" : {
       "comment" : "Tutorial step title (Sort tab: class buttons); also used elsewhere",
       "localizations" : {
@@ -62661,215 +62243,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每年"
-          }
-        }
-      }
-    },
-    "You allowed only some photos, so only those can be sorted. Allow full access in Settings to sort your whole library." : {
-      "comment" : "Shown when the user granted Limited (Select Photos) access instead of Full Access; onboarding and Sort tab banner next to 'Open Settings'.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سمحت بالوصول إلى بعض الصور فقط، لذا يمكن تصنيفها هي فقط. اسمح بالوصول الكامل في الإعدادات لتصنيف مكتبتك بأكملها."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Només has permès algunes fotos, així que només es poden classificar aquestes. Permet l'accés complet a Configuració per classificar tota la fototeca."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolili jste jen některé fotky, takže lze třídit jen ty. Chcete-li třídit celou knihovnu, povolte v Nastavení plný přístup."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du har kun givet adgang til nogle fotos, så kun de kan sorteres. Giv fuld adgang i Indstillinger for at sortere hele dit bibliotek."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du hast nur einige Fotos freigegeben, daher können nur diese sortiert werden. Erlaube in den Einstellungen vollen Zugriff, um deine gesamte Mediathek zu sortieren."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιτρέψατε μόνο ορισμένες φωτογραφίες, οπότε μόνο αυτές μπορούν να ταξινομηθούν. Επιτρέψτε την πλήρη πρόσβαση στις Ρυθμίσεις για να ταξινομήσετε ολόκληρη τη βιβλιοθήκη σας."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo has permitido algunas fotos, así que solo se pueden clasificar esas. Permite el acceso total en Ajustes para clasificar toda tu fototeca."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo permitiste algunas fotos, así que solo se pueden clasificar esas. Permite el acceso total en Configuración para clasificar toda tu fototeca."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sallit vain osan kuvista, joten vain niitä voi lajitella. Salli täysi pääsy asetuksissa, jotta voit lajitella koko kirjastosi."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous n’avez autorisé que certaines photos, seules celles-ci peuvent donc être triées. Autorisez l’accès complet dans Réglages pour trier toute votre photothèque."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ניתנה גישה רק לחלק מהתמונות, ולכן אפשר למיין רק אותן. כדי למיין את כל הספרייה שלך, יש לאשר גישה מלאה בהגדרות."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपने सिर्फ़ कुछ फ़ोटो की अनुमति दी है, इसलिए सिर्फ़ उन्हीं को छाँटा जा सकता है। अपनी पूरी लाइब्रेरी छाँटने के लिए सेटिंग्ज़ में पूरे ऐक्सेस की अनुमति दें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopustili ste samo neke fotografije pa se mogu razvrstati samo one. Dopustite potpuni pristup u Postavkama da biste mogli razvrstati sve svoje fotografije."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Csak néhány fotóhoz engedélyezett hozzáférést, ezért csak azok sorolhatók be. Az egész fotókönyvtárának besorolásához engedélyezze a teljes hozzáférést a Beállításokban."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anda hanya mengizinkan sebagian foto, jadi hanya foto tersebut yang bisa dipilah. Izinkan akses penuh di Pengaturan untuk memilah seluruh perpustakaan Anda."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hai consentito solo alcune foto, quindi si possono smistare solo quelle. Consenti l'accesso completo in Impostazioni per smistare tutta la tua libreria."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一部の写真のみ許可されているため、それらの写真だけを仕分けできます。ライブラリ全体を仕分けるには、設定でフルアクセスを許可してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "일부 사진만 허용해서 그 사진만 분류할 수 있어요. 보관함 전체를 분류하려면 설정에서 전체 접근을 허용해 주세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anda hanya membenarkan sesetengah foto, jadi hanya foto itu yang boleh diisih. Benarkan akses penuh dalam Seting untuk mengisih seluruh pustaka anda."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du har bare gitt tilgang til noen bilder, så bare de kan sorteres. Gi full tilgang i Innstillinger for å sortere hele biblioteket ditt."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je hebt alleen bepaalde foto's toegestaan, dus alleen die kunnen worden gesorteerd. Geef in Instellingen volledige toegang om je hele bibliotheek te sorteren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zezwolono na dostęp tylko do niektórych zdjęć, więc tylko je można sortować. Zezwól na pełny dostęp w Ustawieniach, aby sortować całą bibliotekę."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você permitiu apenas algumas fotos, então só elas podem ser classificadas. Permita o acesso total nos Ajustes para classificar toda a sua fototeca."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só permitiste algumas fotos, por isso só essas podem ser classificadas. Permite o acesso total nas Definições para classificares toda a tua fototeca."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ai permis doar anumite poze, așa că doar acestea pot fi sortate. Permite accesul complet în Configurări pentru a sorta întreaga ta bibliotecă."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы разрешили доступ только к некоторым фото, поэтому сортировать можно только их. Разрешите полный доступ в Настройках, чтобы сортировать всю медиатеку."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povolili ste len niektoré fotky, takže triediť sa dajú len tie. Ak chcete triediť celú knižnicu, povoľte v Nastaveniach plný prístup."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du har bara tillåtit vissa bilder, så bara de kan sorteras. Tillåt full åtkomst i Inställningar för att sortera hela ditt bibliotek."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คุณอนุญาตให้เข้าถึงรูปภาพเพียงบางส่วน จึงคัดแยกได้เฉพาะรูปภาพเหล่านั้น อนุญาตให้เข้าถึงแบบเต็มในการตั้งค่าเพื่อคัดแยกรูปภาพทั้งหมดในคลังของคุณ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yalnızca bazı fotoğraflara izin verdiniz, bu yüzden yalnızca onlar sınıflandırılabilir. Tüm arşivinizi sınıflandırmak için Ayarlar'da tam erişime izin verin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ви дозволили доступ лише до деяких фото, тому сортувати можна тільки їх. Дозвольте повний доступ у Параметрах, щоб сортувати всю медіатеку."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn chỉ cho phép một số ảnh nên chỉ có thể phân loại những ảnh đó. Hãy cho phép toàn quyền truy cập trong Cài đặt để phân loại toàn bộ thư viện của bạn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你只允许访问部分照片，因此只能分类这些照片。请在设置中允许完全访问，以便分类整个图库。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你只允許取用部分照片，因此只能分類這些照片。請在設定中允許完整取用，才能分類整個圖庫。"
           }
         }
       }

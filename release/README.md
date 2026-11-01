@@ -65,3 +65,14 @@ scripts/upload_appstore.sh metadata   # fastlane deliver (fastlane/Deliverfile)
 - 사진·카메라·마이크·추적 권한 설명 문구 35개 언어
 - 광고 카드에 "광고" 표시, AdMob 네이티브 광고 검사기 경고 해결
 - 모델 다운로드 전 용량 안내와 확인 (388MB), 사진은 기기 밖으로 나가지 않음
+
+## 1.0 (9) 반려와 대응 (2026-10-30 심사, iPad Air 11-inch)
+| 가이드라인 | 지적 | 대응 (1.0 (10)) |
+| --- | --- | --- |
+| 4 디자인 | 첫 화면이 잘림. iPad에서 iPhone 앱은 375×667pt 창으로 열린다 | 온보딩 화면이 낮으면 그림부터 빼고, 그래도 넘치면 스크롤한다. 창 버튼이 눈금자를 가리지 않게 위 여백을 둔다 |
+| 5.1.1(iv) 권한 | 권한 요청 전 버튼이 'Allow Photo Access', 거부 뒤 다시 허용을 권함 | 버튼은 'Continue'. 거부해도 온보딩이 넘어가고, 분류·갤러리 탭은 접근이 없다는 사실과 설정 링크만 보여 준다. 카메라도 방금 거부했으면 알림을 띄우지 않는다 |
+| 5.1.1(i)·5.1.2(i) 제3자 AI | 제3자 AI 서비스로 데이터를 보내는지 | 보내지 않는다고 답장하고 심사 메모에 적는다. 모델 화면 문구에도 모델 출처와 사진이 어디로도 가지 않는다는 것을 넣었다 |
+| 5.2.5 상표 | 부제에 'iPhone' | ja·th·vi·zh-Hans·zh-Hant 부제에서 뺐다. `scripts/check_metadata.py`가 이름·부제·키워드의 Apple 제품명을 막는다 |
+| 2.1 ATT | ATT 요청을 찾지 못함 | 튜토리얼이 끝나면 바로 묻는다. 실제 기기에서 새로 설치해 ATT가 뜨는 화면을 녹화해 답장에 첨부한다 |
+
+확인: `xcodebuild test -scheme Hanna -destination 'platform=iOS Simulator,name=iPad Air 11-inch (M4)' -only-testing:HannaUITests/WalkthroughUITests/testDeniedPhotoAccessThenTrackingPrompt` (앱을 지운 상태에서)

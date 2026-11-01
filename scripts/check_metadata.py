@@ -45,6 +45,11 @@ def main():
             if values.get(name) and len(values[name]) > limit:
                 errors.append(f"{locale}: {name} {len(values[name])}자 > {limit}")
         keywords = values.get("keywords") or ""
+        # 가이드라인 5.2.5: 이름·부제·키워드에 Apple 제품명을 쓰면 반려된다. (2026-10-30 심사에서 부제의 'iPhone'으로 반려)
+        for name in ("name", "subtitle", "keywords"):
+            found = re.findall(r"(?<![A-Za-z])(iPhone|iPad|iOS|Apple|Mac|iCloud)(?![A-Za-z])", values.get(name) or "", re.IGNORECASE)
+            if found:
+                errors.append(f"{locale}: {name}에 Apple 제품명 {sorted(set(found))} (가이드라인 5.2.5)")
         if ", " in keywords:
             errors.append(f"{locale}: keywords에 ', '가 있음 (공백도 글자 수에 들어간다)")
         title_words = {w.lower() for w in re.findall(r"\w+", f"{values.get('name') or ''} {values.get('subtitle') or ''}") if len(w) > 2}

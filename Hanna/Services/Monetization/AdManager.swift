@@ -35,13 +35,16 @@ final class AdManager: NSObject {
         defer { isStarting = false }
 
         await gatherConsent()
+
+        // 추적 허용은 광고 동의 결과와 상관없이 한 번 묻는다. 광고 SDK를 시작하기(데이터를 모으기) 전이어야 한다.
+        if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
+            await Self.waitUntilActive()
+            _ = await ATTrackingManager.requestTrackingAuthorization()
+        }
+
         guard ConsentInformation.shared.canRequestAds else {
             logger.info("광고 동의가 없어 광고를 요청하지 않아요.")
             return
-        }
-
-        if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
-            _ = await ATTrackingManager.requestTrackingAuthorization()
         }
 
         _ = await MobileAds.shared.start()
@@ -108,6 +111,13 @@ final class AdManager: NSObject {
         loader.delegate = self
         loader.load(Request())
         self.loader = loader
+    }
+
+    /// 앱이 활성 상태가 아닐 때 ATT를 요청하면 창이 뜨지 않고 그대로 끝난다. (실행 직후, 다른 시스템 창이 닫히는 중 등)
+    private static func waitUntilActive() async {
+        while UIApplication.shared.applicationState != .active, !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(300))
+        }
     }
 
     static func topViewController() -> UIViewController? {

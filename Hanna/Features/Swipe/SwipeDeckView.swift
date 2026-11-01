@@ -68,12 +68,6 @@ struct SwipeDeckView: View {
             if mode == .labeling { tutorial?.hasSortedPhotos = counts.values.reduce(0, +) > 0 }
         }
         .onChange(of: engine.returnedToSortVersion) { deck?.returnUnhandledToDeck() }
-        .onChange(of: deck?.sessionCount) { _, count in
-            // 첫 실행에서는 몇 장 분류해 본 뒤에 광고 동의/추적 허용을 묻는다. (광고는 12장마다)
-            if let count, count >= 3, !settings.hasIntroducedAds {
-                settings.hasIntroducedAds = true
-            }
-        }
         .onChange(of: settings.minSamplesPerClass) { refreshStats() }
         .sheet(isPresented: $showClassEditor) { ClassEditorView(photoClass: nil) }
         .sheet(isPresented: $showPaywall) { PaywallView() }
@@ -296,10 +290,11 @@ struct SwipeDeckView: View {
         switch mode {
         case .labeling:
             if !library.canRead {
+                // 거부를 다시 생각해 보라고 하지 않고, 왜 비어 있는지와 바꾸는 곳만 알린다. (가이드라인 5.1.1(iv))
                 EmptyStateView(
                     symbol: "photo.badge.exclamationmark",
-                    title: "Photo access needed",
-                    message: "Allow photo access in Settings to sort the photos in your library.",
+                    title: "No photo access",
+                    message: "Photos can't be shown or sorted without access to your library. You can change this anytime in Settings.",
                     actionTitle: "Open Settings",
                     action: openSettings
                 )
@@ -537,18 +532,21 @@ private struct EngineStatusBanner: View {
     }
 }
 
-/// '선택한 사진만 허용'(제한 접근)일 때 전체 접근을 권한다.
+/// '선택한 사진만 허용'(제한 접근)일 때 고른 사진만 보인다고 알리고, 고른 사진을 바꿀 수 있게 한다.
+/// 전체 접근을 권하지 않는다. 사용자의 선택을 다시 생각해 보라는 문구는 심사에서 반려된다. (가이드라인 5.1.1(iv))
 private struct LimitedAccessBanner: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            Image(systemName: "photo.badge.exclamationmark")
+            Image(systemName: "photo.on.rectangle")
                 .font(.title3)
-            Text("You allowed only some photos, so only those can be sorted. Allow full access in Settings to sort your whole library.")
+            Text("Only the photos you selected are shown.")
                 .font(.caption)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            Button("Change Selected Photos") {
+                if let controller = AdManager.topViewController() {
+                    PHPhotoLibraryLimitedPicker.present(from: controller)
+                }
             }
             .buttonStyle(.inkCompact)
             .fixedSize()

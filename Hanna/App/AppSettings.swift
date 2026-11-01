@@ -25,7 +25,7 @@ final class AppSettings {
     }
 
     /// 광고 동의/추적 허용을 물어본 적이 있는지.
-    /// 첫 실행에서는 사진을 몇 장 분류해 본 뒤에 묻는다.
+    /// 첫 실행에서는 튜토리얼이 끝난 뒤에 묻는다. (`MainTabView.finishTutorial`)
     var hasIntroducedAds: Bool {
         didSet { defaults.set(hasIntroducedAds, forKey: Keys.adsIntroduced) }
     }

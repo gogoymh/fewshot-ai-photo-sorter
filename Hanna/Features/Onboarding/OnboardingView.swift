@@ -15,6 +15,15 @@ struct OnboardingView: View {
     @State private var customName = ""
 
     var body: some View {
+        GeometryReader { proxy in
+            pages
+                // iPad에서 iPhone 앱 창으로 열리면 위쪽 안전 영역이 없어서 왼쪽 위 창 버튼이 눈금자를 가린다.
+                // (iPhone은 상태 막대 때문에 항상 20pt 이상이다)
+                .padding(.top, proxy.safeAreaInsets.top < 20 ? 20 : 0)
+        }
+    }
+
+    private var pages: some View {
         VStack(spacing: 0) {
             // 4단계를 눈금자의 긴 눈금 4칸으로 보여 준다.
             GraduatedScale(value: Double(step + 1) / 4, ticks: 40, majorEvery: 10)
@@ -38,21 +47,42 @@ struct OnboardingView: View {
     // MARK: - 1. 소개
 
     private var intro: some View {
+        VStack(spacing: 0) {
+            ViewThatFits(in: .vertical) {
+                introContent(showsFigure: true)
+                // 낮은 화면(iPad에서 열린 iPhone 앱 창은 375×667pt)에서는 그림을 빼서 글과 단계가 한 화면에 모두 보이게 한다.
+                introContent(showsFigure: false)
+                ScrollView { introContent(showsFigure: false) }
+                    .scrollBounceBehavior(.basedOnSize)
+            }
+            primaryButton("Get Started") { step = 1 }
+        }
+        .padding(.horizontal, 24)
+    }
+
+    private func introContent(showsFigure: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            EmbeddingFigure()
-                .frame(maxWidth: .infinity)
-                .frame(height: 260)
+            if showsFigure {
+                // 남는 높이만큼 그림이 커진다(최대 260).
+                EmbeddingFigure()
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: 140, maxHeight: 260)
+                    .layoutPriority(1)
+            }
             Text("Swipe to organize your photos")
                 .font(.display(.title))
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 20)
             // 스토어 이름("사진 5장만 분류")과 같은 숫자를 쓴다. 설정에서 바꾸면 문구도 따라 바뀐다.
             Text("Sort just \(settings.minSamplesPerClass) photos per class yourself,\nand AI takes care of the rest")
                 .font(.body)
                 .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 8)
             Text("It may make mistakes at first, but the more you sort, the more accurate it gets.")
                 .font(.footnote)
                 .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 6)
             VStack(alignment: .leading, spacing: 0) {
                 stepRow(1, "Look at photos one by one and tap a class", "Swipe up to skip")
@@ -61,9 +91,7 @@ struct OnboardingView: View {
             }
             .padding(.top, 24)
             Spacer(minLength: 16)
-            primaryButton("Get Started") { step = 1 }
         }
-        .padding(.horizontal, 24)
     }
 
     private func stepRow(_ number: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
@@ -74,7 +102,9 @@ struct OnboardingView: View {
                 .frame(width: 16, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(detail).font(.caption).foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
@@ -85,43 +115,34 @@ struct OnboardingView: View {
     // MARK: - 2. 권한
 
     private var permission: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Spacer()
-            Image(systemName: "photo.on.rectangle.angled")
-                .font(.system(size: 44, weight: .ultraLight))
-            Text("Photo Library Access")
-                .font(.display(.title2))
-            Text("Access is needed to show and sort the photos and videos in your library.\nYour photos never leave your device.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.muted)
-            privacyPromise
-            if library.authorization == .denied || library.authorization == .restricted {
-                Button("Allow in Settings") {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+        VStack(spacing: 0) {
+            fitting {
+                VStack(alignment: .leading, spacing: 16) {
+                    Spacer(minLength: 0)
+                    Image(systemName: "photo.on.rectangle.angled")
+                        .font(.system(size: 44, weight: .ultraLight))
+                    Text("Photo Library Access")
+                        .font(.display(.title2))
+                    Text("Access is needed to show and sort the photos and videos in your library.\nYour photos never leave your device.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    privacyPromise
+                    Spacer(minLength: 0)
                 }
-                .buttonStyle(.ruleCompact)
-            } else if library.isLimited {
-                // '선택한 사진만 허용'도 진행은 되지만, 보관함 전체를 정리하려면 전체 접근이 필요하다고 분명히 알린다.
-                Text("You allowed only some photos, so only those can be sorted. Allow full access in Settings to sort your whole library.")
-                    .font(.footnote.weight(.semibold))
-                Button("Open Settings") {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-                }
-                .buttonStyle(.ruleCompact)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Spacer()
-            if library.canRead {
-                primaryButton("Next") { step = 2 }
-            } else {
-                primaryButton("Allow Photo Access") {
-                    Task {
+            // 버튼은 시스템 권한 창을 띄우기만 하고, 허용하든 거부하든 다음 단계로 넘어간다.
+            // 거부한 뒤 다시 허용해 달라고 하거나 버튼에 '허용'을 쓰면 심사에서 반려된다. (가이드라인 5.1.1(iv), 2026-10-30)
+            primaryButton("Continue") {
+                Task {
+                    if library.authorization == .notDetermined {
                         await library.requestAccess()
-                        if library.canRead { step = 2 }
                     }
+                    step = 2
                 }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 24)
     }
 
@@ -236,19 +257,27 @@ struct OnboardingView: View {
     // MARK: - 4. 모델
 
     private var modelStep: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Spacer()
-            Image(systemName: "cpu")
-                .font(.system(size: 44, weight: .ultraLight))
-            Text("Get the AI Model")
-                .font(.display(.title2))
-            Text("Auto-sorting uses Google's EmbeddingGemma 2 model (\(ModelDownloadCard.sizeText)). Download it now so auto-sorting can start as soon as you've sorted a few photos.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.muted)
-            privacyPromise
-            ModelDownloadCard()
-                .padding(.top, 8)
-            Spacer()
+        VStack(spacing: 0) {
+            fitting {
+                VStack(alignment: .leading, spacing: 16) {
+                    Spacer(minLength: 0)
+                    Image(systemName: "cpu")
+                        .font(.system(size: 44, weight: .ultraLight))
+                    Text("Get the AI Model")
+                        .font(.display(.title2))
+                    // 심사에서 '제3자 AI 서비스로 데이터를 보낸다'고 오해하지 않도록, 모델을 어디서 받고 사진이 어디로도 가지 않는다는 것을 밝힌다.
+                    // (가이드라인 5.1.1(i)·5.1.2(i), 2026-10-30)
+                    Text("Auto-sorting uses Google's EmbeddingGemma 2 model (\(ModelDownloadCard.sizeText)), downloaded once from Hugging Face. The model runs only on this device, so your photos are never sent to Google, Hugging Face, or any other AI service.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    privacyPromise
+                    ModelDownloadCard()
+                        .padding(.top, 8)
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
             // 자동 분류가 앱의 핵심이라 모델 다운로드는 건너뛸 수 없다. (용량은 위에서 알린다)
             // 다운로드는 백그라운드로 이어지므로 그동안 직접 분류를 시작할 수 있다.
             if modelStore.state == .notDownloaded {
@@ -260,7 +289,6 @@ struct OnboardingView: View {
                 primaryButton("Start") { settings.hasCompletedOnboarding = true }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 24)
     }
 
@@ -279,6 +307,16 @@ struct OnboardingView: View {
     }
 
     // MARK: -
+
+    /// 화면에 다 들어가면 그대로 두고, 넘치면(작은 화면, 큰 글자) 스크롤한다. 아래 버튼은 스크롤 밖에 둔다.
+    private func fitting<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        let content = content()
+        return ViewThatFits(in: .vertical) {
+            content
+            ScrollView { content }
+                .scrollBounceBehavior(.basedOnSize)
+        }
+    }
 
     private func primaryButton(_ title: LocalizedStringKey, disabled: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {

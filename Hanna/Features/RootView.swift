@@ -82,7 +82,10 @@ struct MainTabView: View {
         }
         .task {
             // 처음(또는 안내가 바뀐 뒤 처음) 한 번은 화면이 자리 잡은 뒤 자동으로 안내한다.
-            guard settings.seenTutorialVersion < TutorialCenter.version else { return }
+            guard settings.seenTutorialVersion < TutorialCenter.version else {
+                settings.hasIntroducedAds = true
+                return
+            }
             try? await Task.sleep(for: .seconds(0.6))
             tutorial.start()
         }
@@ -92,5 +95,8 @@ struct MainTabView: View {
         settings.seenTutorialVersion = TutorialCenter.version
         tutorial.stop()
         tab = .labeling
+        // 첫 실행 안내를 끝내거나 건너뛰면 광고 동의와 추적 허용(ATT)을 묻는다.
+        // 사진 권한이나 분류 여부와 상관없이 뜨게 해서, 심사에서 ATT 요청을 항상 찾을 수 있게 한다. (가이드라인 2.1, 2026-10-30)
+        settings.hasIntroducedAds = true
     }
 }

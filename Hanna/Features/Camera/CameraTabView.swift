@@ -47,13 +47,13 @@ struct CameraTabView: View {
                 savedCounts[photoClass.id, default: 0] += 1
             }
         }
-        .alert("Camera access needed", isPresented: $showCameraDenied) {
+        .alert("Camera access is off", isPresented: $showCameraDenied) {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Allow camera access in Settings to take photos into a class.")
+            Text("Taking photos into a class uses the camera. You can change this anytime in Settings.")
         }
         .sheet(isPresented: $showClassEditor) { ClassEditorView(photoClass: nil) }
         .sheet(isPresented: $showPaywall) { PaywallView() }
@@ -130,12 +130,12 @@ struct CameraTabView: View {
             case .authorized:
                 target = photoClass
             case .notDetermined:
+                // 방금 시스템 창에서 거부했다면 그 선택을 존중하고 아무것도 띄우지 않는다. (가이드라인 5.1.1(iv))
                 if await AVCaptureDevice.requestAccess(for: .video) {
                     target = photoClass
-                } else {
-                    showCameraDenied = true
                 }
             default:
+                // 이미 꺼 둔 상태에서 카메라를 쓰려고 할 때만, 왜 열리지 않는지와 설정 위치를 알린다.
                 showCameraDenied = true
             }
         }

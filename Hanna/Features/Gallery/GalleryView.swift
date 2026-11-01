@@ -130,7 +130,15 @@ struct GalleryView: View {
             }
             .overlay {
                 if !library.canRead {
-                    EmptyStateView(symbol: "photo.on.rectangle", title: "Photo access needed", message: "Please allow photo access in Settings.")
+                    EmptyStateView(
+                        symbol: "photo.on.rectangle",
+                        title: "No photo access",
+                        message: "Photos can't be shown or sorted without access to your library. You can change this anytime in Settings.",
+                        actionTitle: "Open Settings",
+                        action: {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                        }
+                    )
                 } else if filter != .all, filtered.isEmpty {
                     EmptyStateView(symbol: "tray", title: "No photos", message: emptyMessage)
                 }
