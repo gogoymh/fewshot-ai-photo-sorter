@@ -6,6 +6,8 @@ struct AssetImageView: View {
     let asset: PHAsset
     var targetSize: CGSize
     var contentMode: ContentMode = .fill
+    /// 불러오는 동안 회색 판을 보여 줄지. 전체 화면 보기에서는 빈 화면이 낫다.
+    var showsPlaceholder = true
 
     @Environment(PhotoLibrary.self) private var library
     @Environment(\.displayScale) private var displayScale
@@ -17,7 +19,7 @@ struct AssetImageView: View {
                 Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
-            } else {
+            } else if showsPlaceholder {
                 Rectangle().fill(.quaternary)
             }
         }

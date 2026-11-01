@@ -12,6 +12,8 @@ struct ClassChipBar: View {
     var onAdd: (() -> Void)?
     /// 분류 덱에서만 true: 튜토리얼이 첫 칩을 누르는 모습을 보여 줄 수 있게 위치를 알린다.
     var marksTutorialTarget = false
+    /// 강조한 칩이 바뀔 때 햅틱. 사진 보기처럼 넘길 때마다 칩이 바뀌는 곳에서는 끈다.
+    var playsPredictionFeedback = true
 
     var body: some View {
         FlowLayout(spacing: 8, lineSpacing: 8) {
@@ -37,7 +39,7 @@ struct ClassChipBar: View {
         }
         .disabled(isDisabled)
         .opacity(isDisabled ? 0.4 : 1)
-        .sensoryFeedback(.selection, trigger: prediction)
+        .sensoryFeedback(.selection, trigger: playsPredictionFeedback ? prediction : nil)
     }
 
     private func chip(for photoClass: PhotoClass) -> some View {

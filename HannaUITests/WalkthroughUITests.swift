@@ -180,6 +180,79 @@ final class WalkthroughUITests: XCTestCase {
         screenshot("denied-gallery")
     }
 
+    /// 갤러리 사진 보기: 누른 사진에서 열리고, 좌우로 넘기고, 누르면 막대가 숨고, 아래로 쓸면 닫힌다.
+    /// 사진 권한을 허용하고(`xcrun simctl privacy <기기> grant photos com.minhyeong.albumate`) 사진이 3장 이상 있을 때 돌린다.
+    func testGalleryViewer() throws {
+        app.launchArguments.append("-disableAds")
+        app.launch()
+        let primary = app.buttons["onboarding.primary"]
+        if primary.waitForExistence(timeout: 5) {
+            primary.tap()
+            primary.tap()
+            dismissSystemAlerts(wait: 2)
+            XCTAssertTrue(app.buttons["suggestion.0"].waitForExistence(timeout: 5))
+            app.buttons["suggestion.0"].tap()
+            app.buttons["suggestion.1"].tap()
+            primary.tap()
+            primary.tap()
+        }
+        tab(3)
+
+        let cells = app.buttons.matching(identifier: "gallery.cell")
+        XCTAssertTrue(cells.element(boundBy: 2).waitForExistence(timeout: 5), "사진이 3장 이상 있어야 한다")
+        cells.element(boundBy: 2).tap()
+        let close = app.buttons["viewer.close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 3), "사진 보기가 열려야 한다")
+        screenshot("viewer-third")
+
+        // 누른 사진(세 번째)에서 열리고, 오른쪽으로 넘기면 앞 사진, 첫 사진에서는 더 넘어가지 않는다.
+        let pager = app.descendants(matching: .any)["viewer.pager"]
+        func page() -> String { (pager.value as? String)?.components(separatedBy: " / ").first ?? "" }
+        // 사람이 넘기듯 화면 가운데에서 가로로 쓸어 넘긴다.
+        func swipe(_ direction: CGFloat) {
+            let start = pager.coordinate(withNormalizedOffset: CGVector(dx: 0.5 - direction * 0.25, dy: 0.5))
+            let end = pager.coordinate(withNormalizedOffset: CGVector(dx: 0.5 + direction * 0.25, dy: 0.5))
+            start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+            Thread.sleep(forTimeInterval: 0.6)
+        }
+        XCTAssertEqual(page(), "3", "누른 사진에서 열려야 한다")
+        swipe(1)
+        XCTAssertEqual(page(), "2", "오른쪽으로 넘기면 앞 사진이 나와야 한다")
+        swipe(1)
+        XCTAssertEqual(page(), "1")
+        swipe(1)
+        XCTAssertEqual(page(), "1", "첫 사진에서는 더 넘어가지 않아야 한다")
+        swipe(-1)
+        XCTAssertEqual(page(), "2", "왼쪽으로 넘기면 다음 사진이 나와야 한다")
+        screenshot("viewer-second")
+
+        // 보면서 바로 분류를 바꾼다.
+        app.buttons["chip.0"].firstMatch.tap()
+        screenshot("viewer-sorted")
+
+        // 한 번 누르면 막대를 숨기고, 다시 누르면 보인다.
+        pager.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 2), "누르면 막대가 숨어야 한다")
+        screenshot("viewer-no-bars")
+        pager.tap()
+        XCTAssertTrue(close.waitForExistence(timeout: 2))
+
+        // 아래로 쓸면 닫힌다.
+        pager.swipeDown(velocity: .fast)
+        XCTAssertTrue(close.waitForNonExistence(timeout: 3), "아래로 쓸면 닫혀야 한다")
+        screenshot("viewer-closed")
+
+        // 한참 아래에 있는 사진도 그 자리에서 열린다. (전체 보관함은 수천 장일 수 있다)
+        for _ in 0..<6 { app.swipeUp(velocity: .fast) }
+        Thread.sleep(forTimeInterval: 1)
+        let farCell = cells.allElementsBoundByIndex.first { $0.isHittable && $0.frame.midY > 300 }
+        XCTAssertNotNil(farCell)
+        farCell?.tap()
+        XCTAssertTrue(close.waitForExistence(timeout: 3))
+        XCTAssertGreaterThan(Int(page()) ?? 0, 30, "아래쪽 사진을 누르면 그 사진에서 열려야 한다")
+        screenshot("viewer-far")
+    }
+
     // MARK: - 도우미
 
     private func tab(_ index: Int) {

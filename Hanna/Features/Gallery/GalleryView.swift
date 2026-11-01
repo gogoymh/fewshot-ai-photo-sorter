@@ -36,7 +36,12 @@ struct GalleryView: View {
     @State private var filter: Filter
     @State private var filtered: [PHAsset] = []
     @State private var badges: [String: Badge] = [:]
-    @State private var selected: PHAsset?
+    /// 전체 화면 사진 보기
+    @State private var viewer: ViewerRequest?
+    /// 사진 보기에서 지금 보는 사진. 닫을 때 이 칸으로 줄어들도록 그리드도 이 칸으로 스크롤해 둔다.
+    @State private var viewerAssetID: String?
+    @State private var gridScrollTarget: GridScrollTarget?
+    @Namespace private var zoomNamespace
     /// 여러 장 선택: 건너뛴 사진 등을 한꺼번에 분류하거나 분류 탭으로 되돌린다.
     @State private var isSelecting = false
     @State private var selection: Set<String> = []
@@ -49,6 +54,18 @@ struct GalleryView: View {
     struct ShareProgress: Equatable {
         var done: Int
         let total: Int
+    }
+
+    struct ViewerRequest: Identifiable {
+        let id = UUID()
+        let assets: PhotoViewer.Assets
+        let startIndex: Int
+    }
+
+    /// 그리드 칸의 ID. '전체'는 순번, 나머지 필터는 사진 ID로 칸을 구분한다.
+    enum GridScrollTarget: Equatable {
+        case index(Int)
+        case asset(String)
     }
 
     /// 한 줄에 보이는 사진 수. 두 손가락으로 벌리면 줄고(크게) 오므리면 는다(작게).
@@ -68,23 +85,32 @@ struct GalleryView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                if engine.isRunning {
-                    sortingProgress
-                        .padding(.horizontal, 16)
-                        .padding(.top, 8)
-                        .transition(.opacity)
+            ScrollViewReader { scrollProxy in
+                ScrollView {
+                    if engine.isRunning {
+                        sortingProgress
+                            .padding(.horizontal, 16)
+                            .padding(.top, 8)
+                            .transition(.opacity)
+                    }
+                    filterBar
+                        .padding(.vertical, 8)
+                        .tutorialTarget(isSheet ? nil : .galleryFilters)
+                    grid
+                        .tutorialTarget(isSheet ? nil : .galleryGrid)
                 }
-                filterBar
-                    .padding(.vertical, 8)
-                    .tutorialTarget(isSheet ? nil : .galleryFilters)
-                grid
-                    .tutorialTarget(isSheet ? nil : .galleryGrid)
-            }
-            // 아래로 당기면 다시 읽고, 새로 찍은 사진이 있으면 자동 분류도 이어서 한다.
-            .refreshable {
-                reload()
-                engine.start()
+                // 아래로 당기면 다시 읽고, 새로 찍은 사진이 있으면 자동 분류도 이어서 한다.
+                .refreshable {
+                    reload()
+                    engine.start()
+                }
+                .onChange(of: gridScrollTarget) { _, target in
+                    switch target {
+                    case .index(let index): scrollProxy.scrollTo(index, anchor: .center)
+                    case .asset(let id): scrollProxy.scrollTo(id, anchor: .center)
+                    case nil: break
+                    }
+                }
             }
             .animation(.easeInOut(duration: 0.25), value: engine.isRunning)
             .simultaneousGesture(pinchToZoom)
@@ -143,8 +169,11 @@ struct GalleryView: View {
                     EmptyStateView(symbol: "tray", title: "No photos", message: emptyMessage)
                 }
             }
-            .sheet(item: $selected) { asset in
-                AssetDetailView(asset: asset)
+            .fullScreenCover(item: $viewer) { request in
+                PhotoViewer(assets: request.assets, startIndex: request.startIndex) { index in
+                    viewerPageChanged(request, index: index)
+                }
+                .photoZoomTransition(sourceID: viewerAssetID ?? "", in: zoomNamespace)
             }
         }
         .task(id: reloadKey) {
@@ -270,17 +299,17 @@ struct GalleryView: View {
             if filter == .all {
                 let assets = library.assets
                 ForEach(0..<assets.count, id: \.self) { index in
-                    cell(assets.object(at: index))
+                    cell(assets.object(at: index), index: index)
                 }
             } else {
-                ForEach(filtered, id: \.localIdentifier) { asset in
-                    cell(asset)
+                ForEach(Array(filtered.enumerated()), id: \.element.localIdentifier) { index, asset in
+                    cell(asset, index: index)
                 }
             }
         }
     }
 
-    private func cell(_ asset: PHAsset) -> some View {
+    private func cell(_ asset: PHAsset, index: Int) -> some View {
         let badge = badges[asset.localIdentifier]
         let photoClass = badge.flatMap { badge in classes.first { $0.id == badge.classID } }
         let isChosen = selection.contains(asset.localIdentifier)
@@ -292,10 +321,11 @@ struct GalleryView: View {
                     selection.insert(asset.localIdentifier)
                 }
             } else {
-                selected = asset
+                openViewer(at: index)
             }
         } label: {
             AssetThumbnail(asset: asset, photoClass: photoClass, isPrediction: badge?.isPrediction ?? false, side: thumbnailSide)
+                .photoZoomSource(id: asset.localIdentifier, in: zoomNamespace)
                 .overlay {
                     if isSelecting, isChosen {
                         Color.black.opacity(0.28)
@@ -315,6 +345,26 @@ struct GalleryView: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("gallery.cell")
         .accessibilityAddTraits(isSelecting && isChosen ? .isSelected : [])
+    }
+
+    // MARK: - 사진 보기
+
+    /// 누른 사진부터 지금 필터의 사진을 좌우로 넘겨 본다.
+    private func openViewer(at index: Int) {
+        let assets: PhotoViewer.Assets = filter == .all ? .library(library.assets) : .list(filtered)
+        guard index < assets.count else { return }
+        viewerAssetID = assets[index].localIdentifier
+        viewer = ViewerRequest(assets: assets, startIndex: index)
+    }
+
+    private func viewerPageChanged(_ request: ViewerRequest, index: Int) {
+        guard index >= 0, index < request.assets.count else { return }
+        let id = request.assets[index].localIdentifier
+        viewerAssetID = id
+        switch request.assets {
+        case .library: gridScrollTarget = .index(index)
+        case .list: gridScrollTarget = .asset(id)
+        }
     }
 
     // MARK: - 여러 장 선택
