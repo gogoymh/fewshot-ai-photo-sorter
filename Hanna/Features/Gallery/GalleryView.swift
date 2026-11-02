@@ -519,7 +519,7 @@ struct GalleryView: View {
         case .all: ""
         case .sorted: "Photos you sort show up here, newest first. Tap one to change its class."
         case .photoClass: "Photos you sort into this class in the Sort tab collect here."
-        case .pending: "Photos the AI has sorted show up here while they wait for review."
+        case .pending: "Photos you move back to Sort show up here with the AI's suggestion until you review them."
         case .skipped: "Photos you skip while sorting collect here."
         }
     }

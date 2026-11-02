@@ -40,7 +40,7 @@ struct SwipeDeckView: View {
                 statusHeader
                     .tutorialTarget(mode == .labeling ? .status : nil)
                 cardArea
-                    .tutorialTarget(mode == .labeling ? .card : .reviewDeck)
+                    .tutorialTarget(mode == .labeling ? .card : nil)
                 controls
             }
             .padding(.horizontal, 16)
@@ -99,11 +99,11 @@ struct SwipeDeckView: View {
             } else if !activation.isReady {
                 ActivationBanner(activation: activation)
             } else {
-                EngineStatusBanner()
+                EngineStatusBanner(onUpgrade: { showPaywall = true })
             }
         case .review:
             if activation.isReady, modelStore.isReady {
-                EngineStatusBanner(stats: reviewStats, showsFreeLimit: true, onUpgrade: { showPaywall = true })
+                EngineStatusBanner(stats: reviewStats, onUpgrade: { showPaywall = true })
             }
         }
     }
@@ -449,16 +449,13 @@ private struct ActivationBanner: View {
     }
 }
 
-/// 자동 분류 진행 상태 + 검수 대기 수
+/// 자동 분류 진행 상태 + 검수 대기 수 + 무료 플랜의 하루 한도
 private struct EngineStatusBanner: View {
     var stats: LabelStore.ReviewStats?
-    /// 검토 탭: 무료 플랜의 검토 대기 한도가 찼으면 알려 준다.
-    var showsFreeLimit = false
-    /// 검토 탭: 무료 플랜이면 무제한 자동 분류(Pro)로 안내하는 버튼을 보여 준다.
+    /// 무료 플랜에서 오늘 한도를 다 쓰면 무제한 자동 분류(Pro)로 안내하는 버튼을 보여 준다.
     var onUpgrade: (() -> Void)?
 
     @Environment(ClassificationEngine.self) private var engine
-    @Environment(PurchaseManager.self) private var purchases
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -482,7 +479,7 @@ private struct EngineStatusBanner: View {
             if let progress {
                 GraduatedScale(value: progress)
             }
-            if showsFreeLimit, !purchases.isPro, let onUpgrade {
+            if isFreeLimitReached, let onUpgrade {
                 Rectangle().fill(Theme.rule).frame(height: 1)
                 // 한 줄에 들어가면 나란히, 문구가 긴 언어에서는 버튼을 아래로 내려 잘리지 않게 한다.
                 ViewThatFits(in: .horizontal) {
@@ -512,17 +509,29 @@ private struct EngineStatusBanner: View {
         Button("Upgrade to Pro", action: action)
             .buttonStyle(.inkCompact)
             .fixedSize()
-            .accessibilityIdentifier("review.upgrade")
+            .accessibilityIdentifier("status.upgrade")
     }
 
     private var progress: Double? { engine.statusProgress }
 
     private var title: String { engine.statusTitle }
 
+    /// 무료 플랜이고 오늘 자동 분류 한도를 다 썼다.
+    private var isFreeLimitReached: Bool {
+        engine.autoSortsLeftToday == 0 && !engine.isRunning
+    }
+
     private var subtitle: String? {
-        if showsFreeLimit, !purchases.isPro, !engine.isRunning,
-           engine.pendingReviewCount >= AppConfig.Free.maxPendingReview {
-            return String(localized: "Free plan: up to \(AppConfig.Free.maxPendingReview) AI picks at a time. Review these to get more.")
+        if let left = engine.autoSortsLeftToday {
+            let limit = engine.freeAutoSortLimit
+            let daily = AppConfig.Free.dailyAutoSortLimit
+            if left == 0, !engine.isRunning {
+                return String(localized: "Free plan: today's \(limit) photos are sorted. The AI continues tomorrow.")
+            }
+            // 첫날은 넉넉한 한도와 다음 날부터의 한도를 함께 알린다.
+            return limit > daily
+                ? String(localized: "Free plan: the AI sorts up to \(limit) photos today, then \(daily) a day.")
+                : String(localized: "Free plan: the AI sorts up to \(limit) photos a day.")
         }
         if let accuracy = stats?.accuracy, let reviewed = stats?.reviewed, reviewed >= 5 {
             let percent = accuracy.formatted(.percent.precision(.fractionLength(0)))
@@ -558,11 +567,11 @@ private struct LimitedAccessBanner: View {
 }
 
 /// 검수할 사진이 없을 때 이유와 할 일을 보여 준다.
+/// AI가 분류한 사진은 바로 클래스에 들어가므로, 검토 탭에는 사용자가 분류 탭으로 되돌린 사진만 나온다.
 private struct ReviewEmptyState: View {
     @Environment(ClassificationEngine.self) private var engine
     @Environment(EmbeddingModelStore.self) private var modelStore
     @Environment(AppSettings.self) private var settings
-    @Environment(PurchaseManager.self) private var purchases
 
     var body: some View {
         let activation = engine.activationStatus()
@@ -581,29 +590,11 @@ private struct ReviewEmptyState: View {
                 )
                 ModelDownloadCard()
             }
-        } else if purchases.isPro {
-            // Pro는 AI가 분류한 사진을 바로 클래스에 넣으므로 검토할 사진이 거의 없다.
-            EmptyStateView(
-                symbol: "sparkles",
-                title: "Pro sorts photos straight into classes",
-                message: "Photos the AI sorts go directly into their classes in the Gallery. Tap a photo there to change its class."
-            )
-        } else if engine.isRunning {
-            VStack(spacing: 12) {
-                ProgressView()
-                Text("AI is sorting your photos")
-                    .font(.headline)
-                Text("Photos to review will appear in a moment.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
         } else {
             EmptyStateView(
                 symbol: "checkmark.seal",
                 title: "Nothing to review",
-                message: "Photos the AI wasn't sure about stay in the Sort tab.",
-                actionTitle: "Auto-sort again",
-                action: { engine.start() }
+                message: "Photos the AI sorts go directly into their classes in the Gallery. Tap a photo there to change its class."
             )
         }
     }

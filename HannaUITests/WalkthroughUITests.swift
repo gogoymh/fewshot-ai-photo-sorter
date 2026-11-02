@@ -84,29 +84,20 @@ final class WalkthroughUITests: XCTestCase {
                 Thread.sleep(forTimeInterval: 0.7)
             }
             screenshot("sort-after-skips")
+            // 무료 플랜 첫날: AI가 하루 한도(10장)보다 많이, 첫날 한도까지 바로 클래스로 확정한다.
+            tab(4)
+            XCTAssertTrue(waitForAutoSorted(moreThan: 10, timeout: 300), "첫날에는 AI가 10장보다 많이 자동 분류해야 한다")
+            screenshot("settings-after-auto")
+            tab(0)
+            Thread.sleep(forTimeInterval: 1)
+            screenshot("sort-after-auto")
         }
         dismissInterruptions()
 
-        // 검수 탭
+        // 검수 탭: AI가 분류한 사진은 플랜과 상관없이 바로 클래스로 들어가므로, 분류 탭으로 되돌린 사진이 없으면 비어 있다.
         tab(1)
-        if environment["HANNA_UI_LABEL"] == "1" {
-            // AI가 첫 묶음을 분류할 때까지 기다린다.
-            _ = app.buttons["chip.0"].waitForExistence(timeout: 180)
-            Thread.sleep(forTimeInterval: 2)
-        } else {
-            Thread.sleep(forTimeInterval: 1.5)
-        }
+        Thread.sleep(forTimeInterval: 1.5)
         screenshot("review")
-        if environment["HANNA_UI_LABEL"] == "1" {
-            XCTAssertTrue(app.buttons["chip.0"].exists, "AI가 분류한 사진이 검수 덱에 나와야 한다")
-        }
-        if app.buttons["chip.0"].exists {
-            for _ in 0..<2 {
-                swipeUpOnCard()
-                Thread.sleep(forTimeInterval: 0.8)
-            }
-            screenshot("review-after-accepting")
-        }
 
         tab(2)
         Thread.sleep(forTimeInterval: 1)
@@ -125,6 +116,25 @@ final class WalkthroughUITests: XCTestCase {
             Thread.sleep(forTimeInterval: 2)
             screenshot("paywall")
         }
+    }
+
+    /// 설정의 '오늘 자동 분류 N / 한도' 값이 기준보다 커질 때까지 기다린다. (통계는 설정 아래쪽에 있어 스크롤한다)
+    private func waitForAutoSorted(moreThan minimum: Int, timeout: TimeInterval) -> Bool {
+        let row = app.descendants(matching: .any)["settings.autoSortedToday"]
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if !row.exists || !row.isHittable { app.swipeUp() }
+            if row.exists {
+                let text = "\(row.label) \(row.value as? String ?? "")"
+                if let before = text.components(separatedBy: " / ").first,
+                   let count = before.split(separator: " ").last.flatMap({ Int($0) }),
+                   count > minimum {
+                    return true
+                }
+            }
+            Thread.sleep(forTimeInterval: 3)
+        }
+        return false
     }
 
     /// 2026-10-30 심사 반려 대응 확인 (가이드라인 4, 5.1.1(iv), 2.1).

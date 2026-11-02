@@ -42,10 +42,18 @@ nonisolated enum AppConfig {
     /// 무료 사용자 제한
     enum Free {
         static let maxClasses = 4
-        /// AI가 분류해 검토를 기다리는 사진을 최대 몇 장까지 쌓아 두는지. 검토하면 다시 채운다.
-        static let maxPendingReview = 100
-        /// 검토 대기가 이만큼 줄면 다시 채운다.
-        static let pendingRefillBatch = 10
+        /// AI가 검토 없이 클래스로 확정하는 사진 수 (하루, 기기 시간으로 자정에 다시 채워진다)
+        static let dailyAutoSortLimit = 10
+        /// AI가 처음 자동 분류한 날의 한도. 직접 분류한 몇 장보다 AI가 훨씬 많이 정리하는 것을 첫날 보여 준다.
+        static let firstDayAutoSortLimit = 100
+
+        /// 오늘의 무료 자동 분류 한도. 아직 자동 분류한 적이 없거나 처음 자동 분류한 날이면 첫날 한도를 쓴다.
+        static func autoSortLimit(firstAutoSortDay: Date?, now: Date = .now, calendar: Calendar = .current) -> Int {
+            guard let firstAutoSortDay, !calendar.isDate(firstAutoSortDay, inSameDayAs: now) else {
+                return firstDayAutoSortLimit
+            }
+            return dailyAutoSortLimit
+        }
     }
 
     enum Model {

@@ -8,7 +8,8 @@ import SwiftData
 ///
 /// 1. 라벨링된 샘플의 임베딩을 계산해 분류기를 만든다.
 /// 2. 아직 손대지 않은 사진/동영상의 임베딩을 계산해 클래스를 예측한다.
-/// 3. 신뢰도가 기준 이상이면 검수 대기열에 올리고, 아니면 분류 덱에 남긴다.
+/// 3. 신뢰도가 기준 이상이면 검토 없이 클래스로 확정하고, 아니면 분류 덱에 남긴다.
+///    무료 플랜은 하루 `AppConfig.Free.dailyAutoSortLimit`장까지만 확정한다.
 /// 4. 라벨이 쌓일 때마다 분류기를 다시 만들어 예측을 갱신한다. (샘플이 늘수록 정확해진다)
 @Observable
 final class ClassificationEngine {
@@ -21,16 +22,18 @@ final class ClassificationEngine {
 
     enum StopReason: Equatable {
         case finished
-        /// 무료 플랜: 검토 대기가 한도만큼 찼다. 검토해서 줄어들면 다시 채운다.
-        case pendingLimitReached
+        /// 무료 플랜: 오늘 자동 분류 한도를 다 썼다. 다음 날 앱을 열면 이어서 분류한다.
+        case dailyLimitReached
         case cancelled
         case failed(String)
     }
 
     private(set) var phase: Phase = .idle
     private(set) var lastStopReason: StopReason?
-    /// 검수 대기 장수
+    /// 검수 대기 장수 (분류 탭으로 되돌린 사진 가운데 AI 예측이 있는 것)
     private(set) var pendingReviewCount = 0
+    /// 오늘 AI가 검토 없이 확정한 사진 수. 무료 한도 계산용이라 한도까지만 센다.
+    private(set) var autoSortedToday = 0
     /// 예측이 갱신될 때마다 올라간다. 검수 덱이 이 값을 보고 다시 채운다.
     private(set) var predictionsVersion = 0
     /// 라벨이 바뀔 때마다 올라간다. 활성화 상태 표시용.
@@ -61,7 +64,7 @@ final class ClassificationEngine {
         self.runtime = runtime
         self.settings = settings
         self.purchases = purchases
-        updatePendingCount()
+        updateCounts()
     }
 
     var isRunning: Bool { runTask != nil }
@@ -88,18 +91,47 @@ final class ClassificationEngine {
         return counts
     }
 
-    /// Pro는 AI 예측을 검토 없이 확정한다. 검토 대기는 사용자가 분류 탭으로 되돌린 사진만 남는다.
-    var autoAppliesPredictions: Bool { purchases.isPro }
+    /// 오늘의 무료 자동 분류 한도 (AI가 처음 자동 분류한 날은 `AppConfig.Free.firstDayAutoSortLimit`)
+    var freeAutoSortLimit: Int {
+        AppConfig.Free.autoSortLimit(firstAutoSortDay: settings.firstAutoSortDay)
+    }
 
-    func updatePendingCount() {
-        let descriptor = autoAppliesPredictions
-            ? FetchDescriptor<AssetRecord>(predicate: #Predicate {
-                $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort
-            })
-            : FetchDescriptor<AssetRecord>(predicate: #Predicate {
-                $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped
-            })
+    /// 무료 플랜에서 오늘 더 자동으로 확정할 수 있는 장수. Pro는 nil (한도 없음).
+    var autoSortsLeftToday: Int? {
+        purchases.isPro ? nil : max(0, freeAutoSortLimit - autoSortedToday)
+    }
+
+    /// 검토 대기 수와 오늘 자동 확정한 수를 다시 센다.
+    /// AI 예측은 플랜과 상관없이 검토 없이 확정하므로, 검토 대기는 사용자가 분류 탭으로 되돌린 사진만 남는다.
+    func updateCounts() {
+        let descriptor = FetchDescriptor<AssetRecord>(predicate: #Predicate {
+            $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort
+        })
         pendingReviewCount = (try? context.fetchCount(descriptor)) ?? 0
+        let today = Calendar.current.startOfDay(for: .now)
+        autoSortedToday = Self.autoSortedCount(since: today, upTo: freeAutoSortLimit, in: context)
+        // 처음 자동 분류한 날을 기록한다. 오늘 자동 분류한 사진이 있으면 오늘이 첫날이고,
+        // 예전에만 있으면(예: Pro를 쓰다 이 버전으로 올라온 경우) 첫날은 이미 지난 것으로 둔다.
+        if settings.firstAutoSortDay == nil {
+            if autoSortedToday > 0 {
+                settings.firstAutoSortDay = today
+            } else if Self.autoSortedCount(since: .distantPast, upTo: 1, in: context) > 0 {
+                settings.firstAutoSortDay = .distantPast
+            }
+        }
+    }
+
+    /// `start` 시각 이후 AI가 검토 없이 확정한 사진 수. 한도 계산에만 쓰므로 `limit`장까지만 센다.
+    /// 사용자가 다른 클래스로 고치거나 분류 탭으로 되돌린 사진은 빠진다. (AI가 틀린 사진은 한도에서 빼 준다)
+    static func autoSortedCount(since start: Date, upTo limit: Int, in context: ModelContext) -> Int {
+        let auto: String? = LabelSource.auto.rawValue
+        var descriptor = FetchDescriptor<AssetRecord>(
+            predicate: #Predicate { $0.labelSourceRaw == auto },
+            sortBy: [SortDescriptor(\.labeledAt, order: .reverse)]
+        )
+        descriptor.fetchLimit = limit
+        let recent = (try? context.fetch(descriptor)) ?? []
+        return recent.filter { ($0.labeledAt ?? .distantPast) >= start }.count
     }
 
     /// 지금 자동 분류를 돌릴 수 있는 조건인지
@@ -110,17 +142,17 @@ final class ClassificationEngine {
     // MARK: - 실행
 
     /// 자동 분류를 시작한다.
-    /// 무료 사용자는 검토 대기가 `AppConfig.Free.maxPendingReview`장이 될 때까지만 분류하고 멈춘다.
+    /// 무료 사용자는 오늘 `AppConfig.Free.dailyAutoSortLimit`장을 확정하면 멈추고, 다음 날 앱을 열 때 이어서 한다.
     func start() {
         guard runTask == nil, canRun else { return }
-        let room = purchases.isPro ? Int.max : AppConfig.Free.maxPendingReview - pendingReviewCount
-        guard room > 0 else {
-            lastStopReason = .pendingLimitReached
+        updateCounts()
+        guard autoSortsLeftToday != 0 else {
+            lastStopReason = .dailyLimitReached
             return
         }
         runTask = Task { [weak self] in
             guard let self else { return }
-            let reason = await self.run(pendingRoom: room)
+            let reason = await self.run()
             self.finish(reason)
         }
     }
@@ -134,7 +166,7 @@ final class ClassificationEngine {
         guard runTask == nil, canRun, purchases.isPro else { return }
         let task = Task { [weak self] in
             guard let self else { return }
-            let reason = await self.run(pendingRoom: .max)
+            let reason = await self.run()
             self.finish(reason)
         }
         runTask = task
@@ -149,15 +181,14 @@ final class ClassificationEngine {
         runTask = nil
         phase = .idle
         lastStopReason = reason
-        updatePendingCount()
+        updateCounts()
         if restartWhenFinished {
             restartWhenFinished = false
             start()
         }
     }
 
-    /// - Parameter pendingRoom: 이번에 새로 검토 대기에 올릴 수 있는 장수 (Pro는 무제한)
-    private func run(pendingRoom: Int) async -> StopReason {
+    private func run() async -> StopReason {
         phase = .preparing
 
         // 1. 학습 샘플 임베딩
@@ -180,6 +211,10 @@ final class ClassificationEngine {
         guard let classifier = buildClassifier() else { return .finished }
         refreshPredictions(using: classifier)
 
+        // 무료: 임베딩해 둔 사진의 예측만으로 오늘 한도를 다 썼으면 새 사진은 다음 날 분류한다.
+        let room = autoSortsLeftToday ?? .max
+        if room <= 0 { return .dailyLimitReached }
+
         // 3. 새 사진 임베딩 + 예측
         let records = fetchRecords(nil)
         var byID: [String: AssetRecord] = [:]
@@ -196,23 +231,23 @@ final class ClassificationEngine {
         }
 
         var processed = 0
-        /// 이번 실행에서 새로 검토 대기에 올린 장수
+        /// 이번 실행에서 새로 예측한(곧 확정할) 장수
         var added = 0
         var reason: StopReason = .finished
         let threshold = settings.strictness.threshold
-        let isLimited = pendingRoom != .max
+        let isLimited = room != .max
         for asset in candidates {
             if Task.isCancelled {
                 reason = .cancelled
                 break
             }
-            if isLimited, added >= pendingRoom {
-                reason = .pendingLimitReached
+            if isLimited, added >= room {
+                reason = .dailyLimitReached
                 break
             }
-            // 무료는 검토 대기 한도까지 얼마나 찼는지, Pro는 전체 중 몇 장을 처리했는지 보여 준다.
+            // 무료는 오늘 남은 한도 가운데 몇 장을 확정했는지, Pro는 전체 중 몇 장을 처리했는지 보여 준다.
             phase = isLimited
-                ? .classifying(done: added, total: pendingRoom)
+                ? .classifying(done: added, total: room)
                 : .classifying(done: processed, total: candidates.count)
 
             let record = byID[asset.localIdentifier] ?? insertRecord(for: asset)
@@ -238,42 +273,43 @@ final class ClassificationEngine {
 
             processed += 1
             if processed % 5 == 0 {
-                // Pro는 화면에 '검토 대기'로 알리기 전에 확정해, 검토 탭에 잠깐 나타났다 사라지지 않게 한다.
-                autoApplyIfPro()
+                // 몇 장마다 확정해 갤러리와 사진 앱 앨범에 바로 보이게 한다.
+                applyPredictions()
                 save()
-                updatePendingCount()
+                updateCounts()
                 predictionsVersion += 1
             }
         }
 
-        autoApplyIfPro()
+        applyPredictions()
         save()
         predictionsVersion += 1
         return reason
     }
 
-    // MARK: - Pro 자동 확정
+    // MARK: - 자동 확정
 
-    /// Pro: 검토 대기 예측을 검토 없이 클래스로 확정한다. (AppEnvironment가 LabelStore와 연결)
-    @ObservationIgnored var autoApply: (() -> Void)?
+    /// AI 예측을 검토 없이 클래스로 확정한다. 인자는 이번에 확정할 수 있는 최대 장수(Pro는 nil).
+    /// (AppEnvironment가 LabelStore와 연결)
+    @ObservationIgnored var autoApply: ((Int?) -> Void)?
     @ObservationIgnored private var restartWhenFinished = false
 
-    private func autoApplyIfPro() {
-        guard purchases.isPro else { return }
-        autoApply?()
+    /// 무료 플랜은 오늘 남은 한도만큼만 확정하고, 넘친 예측은 지워 분류 탭에 남긴다.
+    private func applyPredictions() {
+        autoApply?(autoSortsLeftToday)
     }
 
     /// 자동 확정 뒤 화면을 갱신한다. 사람이 확인한 라벨이 아니라 분류기 갱신은 하지 않는다.
     func noteAutoApplied() {
         labelsVersion += 1
-        updatePendingCount()
+        updateCounts()
         predictionsVersion += 1
     }
 
     /// Pro가 되었을 때: 무료 한도로 돌던 분류를 멈추고 남은 사진 전체로 다시 시작한다.
     func restartForPro() {
         guard purchases.isPro else { return }
-        autoApplyIfPro()
+        applyPredictions()
         if runTask != nil {
             restartWhenFinished = true
             runTask?.cancel()
@@ -294,8 +330,7 @@ final class ClassificationEngine {
         guard !assetIDs.isEmpty else { return }
         labelsVersion += 1
         labelsSinceRefresh += assetIDs.count
-        updatePendingCount()
-        refillPendingIfNeeded()
+        updateCounts()
 
         guard modelStore.isReady else { return }
         pendingSampleIDs.append(contentsOf: assetIDs)
@@ -306,17 +341,10 @@ final class ClassificationEngine {
         returnedToSortVersion += 1
     }
 
-    /// 무료 플랜: 검토 대기가 한도에서 몇 장 빠지면 다시 채운다. (한 장마다 돌리면 매번 준비 비용이 들어 묶어서 채운다)
-    private func refillPendingIfNeeded() {
-        guard !purchases.isPro, lastStopReason == .pendingLimitReached,
-              pendingReviewCount <= AppConfig.Free.maxPendingReview - AppConfig.Free.pendingRefillBatch else { return }
-        start()
-    }
-
     func noteLabelsReset() {
         labelsVersion += 1
         labelsSinceRefresh = 0
-        updatePendingCount()
+        updateCounts()
         predictionsVersion += 1
     }
 
@@ -398,9 +426,9 @@ final class ClassificationEngine {
                 record.predictedAt = nil
             }
         }
-        autoApplyIfPro()
+        applyPredictions()
         save()
-        updatePendingCount()
+        updateCounts()
         predictionsVersion += 1
     }
 

@@ -36,6 +36,12 @@ final class AppSettings {
         didSet { defaults.set(seenTutorialVersion, forKey: Keys.tutorialVersion) }
     }
 
+    /// AI가 처음으로 사진을 자동 분류한 날 (그날 0시). 무료 플랜은 이날만 한도를 넉넉하게 준다.
+    /// 플랜과 상관없이 기록해, Pro를 쓰다 무료로 돌아와도 첫날 한도를 다시 받지 않게 한다.
+    var firstAutoSortDay: Date? {
+        didSet { defaults.set(firstAutoSortDay, forKey: Keys.firstAutoSortDay) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
@@ -45,6 +51,7 @@ final class AppSettings {
         albumSyncEnabled = defaults.object(forKey: Keys.albumSync) as? Bool ?? true
         hasIntroducedAds = defaults.bool(forKey: Keys.adsIntroduced)
         seenTutorialVersion = defaults.integer(forKey: Keys.tutorialVersion)
+        firstAutoSortDay = defaults.object(forKey: Keys.firstAutoSortDay) as? Date
         // 예전 버전의 하루 자동 분류 사용량 기록은 더 이상 쓰지 않는다.
         defaults.removeObject(forKey: "autoClassifiedDay")
         defaults.removeObject(forKey: "autoClassifiedCount")
@@ -57,5 +64,6 @@ final class AppSettings {
         static let albumSync = "albumSyncEnabled"
         static let adsIntroduced = "hasIntroducedAds"
         static let tutorialVersion = "seenTutorialVersion"
+        static let firstAutoSortDay = "firstAutoSortDay"
     }
 }

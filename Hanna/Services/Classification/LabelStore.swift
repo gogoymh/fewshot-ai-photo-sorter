@@ -44,15 +44,13 @@ final class LabelStore {
         return Dictionary(records.map { ($0.assetID, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
-    /// 검수 대기 중인 레코드 (신뢰도 높은 순)
-    /// 검토 대기 사진. Pro는 곧 자동 확정될 예측은 빼고, 분류 탭으로 되돌린 사진만 보여 준다.
-    /// (자동 분류 도중 검토 탭에 사진이 잠깐 나타났다 사라지지 않게)
+    /// 검토 대기 사진 (신뢰도 높은 순). AI 예측은 검토 없이 확정하므로, 사용자가 분류 탭으로 되돌린 사진만 남는다.
+    /// 곧 자동 확정될 예측은 빼서 자동 분류 도중 검토 탭에 사진이 잠깐 나타났다 사라지지 않게 한다.
     func pendingReviewRecords(limit: Int) -> [AssetRecord] {
-        let predicate: Predicate<AssetRecord> = engine.autoAppliesPredictions
-            ? #Predicate { $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort }
-            : #Predicate { $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped }
         var descriptor = FetchDescriptor<AssetRecord>(
-            predicate: predicate,
+            predicate: #Predicate {
+                $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort
+            },
             sortBy: [SortDescriptor(\.predictionConfidence, order: .reverse)]
         )
         descriptor.fetchLimit = limit
@@ -66,12 +64,11 @@ final class LabelStore {
         )
         let records = (try? context.fetch(descriptor)) ?? []
         var badges: [String: GalleryView.Badge] = [:]
-        let autoApplies = engine.autoAppliesPredictions
         for record in records {
             if let id = record.labelClassID {
                 badges[record.assetID] = .init(classID: id, isPrediction: false)
-            } else if autoApplies, !record.excludedFromAutoSort {
-                // Pro: 곧 확정될 예측은 배지를 달지 않는다.
+            } else if !record.excludedFromAutoSort {
+                // 곧 확정되거나 (무료 한도를 넘어) 지워질 예측은 배지를 달지 않는다.
                 continue
             } else if let id = record.predictedClassID {
                 badges[record.assetID] = .init(classID: id, isPrediction: true)
@@ -115,7 +112,7 @@ final class LabelStore {
         record.predictionConfidence = 0
         record.predictedAt = nil
         save()
-        engine.updatePendingCount()
+        engine.updateCounts()
     }
 
     /// 라벨을 붙인다. 되돌리기용 스냅샷을 돌려준다.
@@ -146,7 +143,7 @@ final class LabelStore {
         record.predictionConfidence = 0
         record.predictedAt = nil
         save()
-        engine.updatePendingCount()
+        engine.updateCounts()
         return snapshot
     }
 
@@ -198,18 +195,29 @@ final class LabelStore {
         engine.noteReturnedToSort()
     }
 
-    // MARK: - Pro 자동 확정
+    // MARK: - 자동 확정
 
-    /// Pro: AI 예측을 검토 없이 바로 클래스로 확정하고 사진 앱 앨범에도 넣는다.
+    /// AI 예측을 검토 없이 바로 클래스로 확정하고 사진 앱 앨범에도 넣는다.
     /// 출처는 `.auto`라 학습 샘플로 쓰지 않는다. 사용자가 분류 탭으로 되돌린 사진은 검토 탭에 남긴다.
-    func autoApplyPredictions() {
-        let descriptor = FetchDescriptor<AssetRecord>(predicate: #Predicate {
-            $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && !$0.excludedFromAutoSort
-        })
+    /// - Parameter limit: 이번에 확정할 수 있는 최대 장수 (무료 플랜의 오늘 남은 한도, Pro는 nil).
+    ///   신뢰도 높은 예측부터 확정하고, 넘친 예측은 지워 분류 탭에 다시 나오게 한다.
+    ///   임베딩은 남아 있어 다음 날 다시 예측해 확정한다.
+    func autoApplyPredictions(limit: Int?) {
+        let descriptor = FetchDescriptor<AssetRecord>(
+            predicate: #Predicate {
+                $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && !$0.excludedFromAutoSort
+            },
+            sortBy: [SortDescriptor(\.predictionConfidence, order: .reverse)]
+        )
         let pending = (try? context.fetch(descriptor)) ?? []
         guard !pending.isEmpty else { return }
+        let (applying, overflow) = Self.splitForAutoApply(pending, limit: limit)
+        for record in overflow {
+            record.predictedClassID = nil
+            record.predictedAt = nil
+        }
         var byClass: [UUID: [String]] = [:]
-        for record in pending {
+        for record in applying {
             guard let classID = record.predictedClassID else { continue }
             record.applyLabel(classID, source: .auto)
             byClass[classID, default: []].append(record.assetID)
@@ -217,6 +225,13 @@ final class LabelStore {
         save()
         queueAutoAlbumMoves(byClass)
         engine.noteAutoApplied()
+    }
+
+    /// 신뢰도 높은 순으로 정렬된 예측을 이번에 확정할 것과 한도를 넘친 것으로 나눈다. `limit`이 nil이면 모두 확정한다.
+    static func splitForAutoApply<T>(_ sorted: [T], limit: Int?) -> (apply: [T], overflow: [T]) {
+        guard let limit else { return (sorted, []) }
+        let count = min(max(0, limit), sorted.count)
+        return (Array(sorted.prefix(count)), Array(sorted.dropFirst(count)))
     }
 
     /// 자동 확정은 몇 장마다 일어나므로 사진 앱 앨범 반영은 2초 단위로 모아서 한다.

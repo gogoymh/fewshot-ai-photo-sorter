@@ -87,7 +87,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 0) {
                 stepRow(1, "Look at photos one by one and tap a class", "Swipe up to skip")
                 stepRow(2, "Once each class has \(settings.minSamplesPerClass) photos, the AI learns", "Everything runs on your device")
-                stepRow(3, "Swipe through the AI's picks to review them", "The more you review, the smarter it gets")
+                stepRow(3, "The AI sorts the rest into your classes", "Change any photo's class in the Gallery")
             }
             .padding(.top, 24)
             Spacer(minLength: 16)

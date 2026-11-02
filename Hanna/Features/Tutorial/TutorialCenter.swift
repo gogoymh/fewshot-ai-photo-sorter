@@ -12,7 +12,7 @@ final class TutorialCenter {
     static let version = 2
 
     enum Target: Hashable {
-        case card, chips, firstChip, status, reviewDeck, cameraClasses, firstCameraTile
+        case card, chips, firstChip, status, cameraClasses, firstCameraTile
         case galleryFilters, galleryGrid, tutorialRow
         /// 화면 맨 위 내비게이션 줄. 툴바 버튼은 위치를 알릴 수 없어 줄 전체를 비춘다.
         case topBar
@@ -74,12 +74,6 @@ final class TutorialCenter {
             message: "Top left: undo the last photo or jump to a date. Top right: see the photos you've sorted and change their class.",
             // 되돌리기 → 날짜 이동 → 분류한 사진 (오른쪽→왼쪽 언어에서는 좌우를 뒤집는다)
             hints: [.tap(at: UnitPoint(x: 0.083, y: 0.5)), .tap(at: UnitPoint(x: 0.228, y: 0.5)), .tap(at: UnitPoint(x: 0.86, y: 0.5))]
-        ),
-        Step(
-            tab: .review, target: .reviewDeck,
-            title: "Review the AI's picks",
-            message: "The AI's guess is highlighted. Swipe up if it's right, or tap another class to fix it. Reviewing makes it more accurate.",
-            hints: [.swipeUp]
         ),
         Step(
             tab: .camera, target: .cameraClasses,

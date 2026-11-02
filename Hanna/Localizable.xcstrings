@@ -8047,214 +8047,6 @@
         }
       }
     },
-    "AI is sorting your photos" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يصنّف الذكاء الاصطناعي صورك"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA està classificant les teves fotos"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI třídí vaše fotky"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI sorterer dine fotos"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KI sortiert deine Fotos"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Η AI ταξινομεί τις φωτογραφίες σας"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA está clasificando tus fotos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA está clasificando tus fotos"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tekoäly lajittelee kuviasi"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’IA trie vos photos"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ה-AI ממיין את התמונות שלך"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI आपकी फ़ोटो छाँट रहा है"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI razvrstava vaše fotografije"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az MI besorolja a fotóit"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI sedang memilah foto Anda"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'IA sta smistando le tue foto"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIが写真を仕分けています"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI가 사진을 분류하고 있어요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI sedang mengisih foto anda"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KI sorterer bildene dine"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI sorteert je foto's"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI sortuje Twoje zdjęcia"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A IA está classificando suas fotos"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A IA está a classificar as tuas fotos"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI-ul îți sortează pozele"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ИИ сортирует ваши фото"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI triedi vaše fotky"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI sorterar dina bilder"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI กำลังคัดแยกรูปภาพของคุณ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YZ fotoğraflarınızı sınıflandırıyor"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ШІ сортує ваші фото"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI đang phân loại ảnh của bạn"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 正在为你分类照片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 正在為你分類照片"
-          }
-        }
-      }
-    },
     "AI model needed" : {
       "localizations" : {
         "ar" : {
@@ -10961,214 +10753,6 @@
         }
       }
     },
-    "Auto-sort again" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إعادة التصنيف التلقائي"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Torna a classificar amb IA"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Znovu automaticky roztřídit"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortér automatisk igen"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erneut automatisch sortieren"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Νέα αυτόματη ταξινόμηση"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Volver a clasificar con IA"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Volver a clasificar con IA"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lajittele automaattisesti uudelleen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relancer le tri automatique"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "מיון אוטומטי מחדש"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फिर से ऑटो-छँटाई करें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ponovno automatski razvrstaj"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Automatikus besorolás újra"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilah otomatis lagi"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Smista di nuovo con l'IA"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "もう一度自動仕分け"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 자동 분류"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Isih automatik semula"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autosorter på nytt"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opnieuw automatisch sorteren"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortuj automatycznie ponownie"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Classificar de novo com IA"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Classificar de novo com IA"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortează automat din nou"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Повторить автосортировку"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Znova automaticky roztriediť"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autosortera igen"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คัดแยกอัตโนมัติอีกครั้ง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yeniden otomatik sınıflandır"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Повторити автосортування"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự động phân loại lại"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再次自动分类"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再次自動分類"
-          }
-        }
-      }
-    },
     "Auto-sort now" : {
       "localizations" : {
         "ar" : {
@@ -11373,6 +10957,214 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立即自動分類"
+          }
+        }
+      }
+    },
+    "Auto-sorted today" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صُنّفت تلقائيًا اليوم"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classificades automàticament avui"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dnes automaticky roztříděno"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorteret automatisk i dag"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute automatisch sortiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτόματη ταξινόμηση σήμερα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clasificadas hoy automáticamente"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clasificadas hoy automáticamente"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lajiteltu automaattisesti tänään"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triées automatiquement aujourd’hui"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוינו אוטומטית היום"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज अपने-आप छाँटी गईं"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danas automatski razvrstano"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ma automatikusan besorolva"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipilah otomatis hari ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smistate automaticamente oggi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の自動仕分け"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 자동 분류"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diisih secara automatik hari ini"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autosortert i dag"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag automatisch gesorteerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dziś posortowane automatycznie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classificadas hoje automaticamente"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classificadas hoje automaticamente"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sortate automat azi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сегодня отсортировано автоматически"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dnes automaticky roztriedené"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autosorterade i dag"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คัดแยกอัตโนมัติวันนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün otomatik sınıflandırılan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сьогодні відсортовано автоматично"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tự động phân loại hôm nay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天自动分类"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天自動分類"
           }
         }
       }
@@ -14289,6 +14081,214 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更改所選照片"
+          }
+        }
+      }
+    },
+    "Change any photo's class in the Gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غيّر فئة أي صورة في أي وقت من «المعرض»"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canvia la categoria d'una foto quan vulguis a Galeria"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorii fotky můžete kdykoli změnit v Galerii"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skift et fotos kategori når som helst i Galleri"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kategorie eines Fotos kannst du jederzeit in der Galerie ändern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αλλάξτε την κατηγορία μιας φωτογραφίας οποιαδήποτε στιγμή στη Συλλογή"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia la categoría de una foto cuando quieras en Galería"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia la categoría de una foto cuando quieras en Galería"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaihda kuvan kategoria milloin tahansa Galleriassa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changez la catégorie d’une photo à tout moment dans Galerie"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר לשנות בכל עת את הקטגוריה של תמונה בגלריה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी भी फ़ोटो की श्रेणी गैलरी में कभी भी बदलें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategoriju fotografije možete promijeniti bilo kada u Galeriji"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egy fotó kategóriáját bármikor módosíthatja a Galériában"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubah kategori foto kapan saja di Galeri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia la categoria di una foto quando vuoi in Galleria"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリはギャラリーでいつでも変更できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "갤러리에서 언제든 클래스를 바꿀 수 있어요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tukar kategori foto bila-bila masa di Galeri"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endre kategorien til et bilde når som helst i Galleri"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wijzig de categorie van een foto altijd in Galerij"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategorię zdjęcia zmienisz w każdej chwili w Galerii"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mude a categoria de uma foto quando quiser na Galeria"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muda a categoria de uma foto quando quiseres na Galeria"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schimbă oricând categoria unei poze în Galerie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категорию фото можно изменить в любой момент в «Галерее»"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategóriu fotky môžete kedykoľvek zmeniť v Galérii"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byt kategori för en bild när som helst i Galleri"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปลี่ยนหมวดหมู่ของรูปได้ทุกเมื่อในแกลเลอรี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir fotoğrafın kategorisini istediğiniz zaman Galeri'de değiştirin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категорію фото можна будь-коли змінити в «Галереї»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi danh mục của ảnh bất cứ lúc nào trong Thư viện"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可随时在图库中更改照片的类别"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可隨時在圖庫中更改照片的類別"
           }
         }
       }
@@ -22625,667 +22625,734 @@
         }
       }
     },
-    "Free plan: up to %lld AI picks at a time. Review these to get more." : {
-      "comment" : "Review tab status banner subtitle shown when the free plan's pending AI-pick limit is full. %lld = the limit.",
+    "Free plan: the AI sorts up to %lld photos a day." : {
       "localizations" : {
         "ar" : {
           "variations" : {
             "plural" : {
-              "few" : {
+              "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "الخطة المجانية: ما يصل إلى %lld اقتراحات من الذكاء الاصطناعي في كل مرة. راجِع الاقتراحات الحالية للحصول على المزيد."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "الخطة المجانية: ما يصل إلى %lld اقتراح من الذكاء الاصطناعي في كل مرة. راجِع الاقتراحات الحالية للحصول على المزيد."
+                  "value" : "الخطة المجانية: يصنّف الذكاء الاصطناعي حتى %lld صورة يوميًا."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "الخطة المجانية: ما يصل إلى %lld اقتراح من الذكاء الاصطناعي في كل مرة. راجِع الاقتراحات الحالية للحصول على المزيد."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "الخطة المجانية: ما يصل إلى %lld اقتراح من الذكاء الاصطناعي في كل مرة. راجِع الاقتراحات الحالية للحصول على المزيد."
+                  "value" : "الخطة المجانية: يصنّف الذكاء الاصطناعي حتى %lld صورة يوميًا."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "الخطة المجانية: ما يصل إلى %lld اقتراحين من الذكاء الاصطناعي في كل مرة. راجِع الاقتراحات الحالية للحصول على المزيد."
+                  "value" : "الخطة المجانية: يصنّف الذكاء الاصطناعي حتى %lld صورة يوميًا."
                 }
               },
-              "zero" : {
+              "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "الخطة المجانية: ما يصل إلى %lld اقتراح من الذكاء الاصطناعي في كل مرة. راجِع الاقتراحات الحالية للحصول على المزيد."
+                  "value" : "الخطة المجانية: يصنّف الذكاء الاصطناعي حتى %lld صور يوميًا."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: يصنّف الذكاء الاصطناعي حتى %lld صورة يوميًا."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: يصنّف الذكاء الاصطناعي حتى %lld صورة يوميًا."
                 }
               }
             }
           }
         },
         "ca" : {
-          "variations" : {
-            "plural" : {
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Pla gratuït: fins a %lld de suggeriments de la IA alhora. Revisa'ls per rebre'n més."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Pla gratuït: fins a %lld suggeriment de la IA alhora. Revisa'l per rebre'n més."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Pla gratuït: fins a %lld suggeriments de la IA alhora. Revisa'ls per rebre'n més."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pla gratuït: la IA classifica fins a %lld fotos al dia."
           }
         },
         "cs" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verze: až %lld návrhy AI najednou. Po kontrole přibudou další."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verze: až %lld návrhu AI najednou. Po kontrole přibudou další."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verze: až %lld návrh AI najednou. Po kontrole přibudou další."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verze: až %lld návrhů AI najednou. Po kontrole přibudou další."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verze: AI roztřídí až %lld fotek denně."
           }
         },
         "da" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversion: op til %lld AI-forslag ad gangen. Gennemgå det for at få flere."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversion: op til %lld AI-forslag ad gangen. Gennemgå dem for at få flere."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: AI'en sorterer op til %lld fotos om dagen."
           }
         },
         "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversion: bis zu %lld KI-Vorschlag gleichzeitig. Prüfe ihn, um mehr zu bekommen."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversion: bis zu %lld KI-Vorschläge gleichzeitig. Prüfe sie, um mehr zu bekommen."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: Die KI sortiert bis zu %lld Fotos pro Tag."
           }
         },
         "el" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Δωρεάν πρόγραμμα: έως %lld πρόταση της AI κάθε φορά. Ελέγξτε την για να λάβετε περισσότερες."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Δωρεάν πρόγραμμα: έως %lld προτάσεις της AI κάθε φορά. Ελέγξτε τις για να λάβετε περισσότερες."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δωρεάν πρόγραμμα: η AI ταξινομεί έως %lld φωτογραφίες την ημέρα."
           }
         },
         "es" : {
-          "variations" : {
-            "plural" : {
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plan gratuito: hasta %lld de sugerencias de la IA a la vez. Revísalas para recibir más."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plan gratuito: hasta %lld sugerencia de la IA a la vez. Revísala para recibir más."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plan gratuito: hasta %lld sugerencias de la IA a la vez. Revísalas para recibir más."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan gratuito: la IA clasifica hasta %lld fotos al día."
           }
         },
         "es-419" : {
-          "variations" : {
-            "plural" : {
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plan gratuito: hasta %lld de sugerencias de la IA a la vez. Revísalas para recibir más."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plan gratuito: hasta %lld sugerencia de la IA a la vez. Revísala para recibir más."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plan gratuito: hasta %lld sugerencias de la IA a la vez. Revísalas para recibir más."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan gratuito: la IA clasifica hasta %lld fotos al día."
           }
         },
         "fi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ilmaisversio: enintään %lld tekoälyn ehdotus kerrallaan. Tarkista se, niin saat lisää."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ilmaisversio: enintään %lld tekoälyn ehdotusta kerrallaan. Tarkista ne, niin saat lisää."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilmaisversio: tekoäly lajittelee enintään %lld kuvaa päivässä."
           }
         },
         "fr" : {
-          "variations" : {
-            "plural" : {
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Version gratuite : jusqu’à %lld de suggestions de l’IA à la fois. Vérifiez-les pour en obtenir d’autres."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Version gratuite : jusqu’à %lld suggestion de l’IA à la fois. Vérifiez-la pour en obtenir d’autres."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Version gratuite : jusqu’à %lld suggestions de l’IA à la fois. Vérifiez-les pour en obtenir d’autres."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version gratuite : l’IA trie jusqu’à %lld photos par jour."
           }
         },
         "he" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "תוכנית חינמית: עד %lld הצעת AI בכל פעם. בדקו אותה כדי לקבל עוד."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "תוכנית חינמית: עד %lld הצעות AI בכל פעם. בדקו אותן כדי לקבל עוד."
-                }
-              },
-              "two" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "תוכנית חינמית: עד %lld הצעות AI בכל פעם. בדקו אותן כדי לקבל עוד."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תוכנית חינמית: ה-AI ממיין עד %lld תמונות ביום."
           }
         },
         "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "मुफ़्त प्लान: एक समय में %lld तक AI सुझाव। और पाने के लिए इसकी समीक्षा करें।"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "मुफ़्त प्लान: एक समय में %lld तक AI सुझाव। और पाने के लिए इनकी समीक्षा करें।"
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुफ़्त प्लान: AI हर दिन %lld तक फ़ोटो छाँटता है।"
           }
         },
         "hr" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Besplatna verzija: do %lld prijedloga AI-ja odjednom. Nakon pregleda stižu novi."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Besplatna verzija: do %lld prijedloga AI-ja odjednom. Nakon pregleda stižu novi."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Besplatna verzija: do %lld prijedloga AI-ja odjednom. Nakon pregleda stižu novi."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besplatna verzija: AI razvrstava do %lld fotografija dnevno."
           }
         },
         "hu" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ingyenes csomag: egyszerre legfeljebb %lld MI-javaslat. Újakért ellenőrizze a meglévőket."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ingyenes csomag: egyszerre legfeljebb %lld MI-javaslat. Újakért ellenőrizze a meglévőket."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingyenes csomag: az MI naponta legfeljebb %lld fotót sorol be."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paket gratis: hingga %lld saran AI sekaligus. Tinjau saran ini untuk mendapatkan lagi."
+            "value" : "Paket gratis: AI memilah hingga %lld foto per hari."
           }
         },
         "it" : {
-          "variations" : {
-            "plural" : {
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Piano gratuito: fino a %lld suggerimenti dell'IA alla volta. Rivedili per riceverne altri."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Piano gratuito: fino a %lld suggerimento dell'IA alla volta. Rivedilo per riceverne altri."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Piano gratuito: fino a %lld suggerimenti dell'IA alla volta. Rivedili per riceverne altri."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piano gratuito: l'IA smista fino a %lld foto al giorno."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無料プラン：AIの提案は一度に最大%lld件まで。確認すると次の提案が届きます。"
+            "value" : "無料プラン：AIが仕分けるのは1日最大%lld枚までです。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "무료 플랜: AI 제안은 한 번에 최대 %lld개까지예요. 검토하면 더 받을 수 있어요."
+            "value" : "무료 플랜: AI가 하루 최대 %lld장까지 분류해요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pelan percuma: sehingga %lld cadangan AI pada satu masa. Semak cadangan ini untuk mendapatkan lagi."
+            "value" : "Pelan percuma: AI mengisih sehingga %lld foto sehari."
           }
         },
         "nb" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversjon: opptil %lld KI-forslag om gangen. Gjennomgå det for å få flere."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversjon: opptil %lld KI-forslag om gangen. Gjennomgå dem for å få flere."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversjon: KI-en sorterer opptil %lld bilder om dagen."
           }
         },
         "nl" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratis versie: maximaal %lld AI-suggestie tegelijk. Controleer die om meer te krijgen."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratis versie: maximaal %lld AI-suggesties tegelijk. Controleer ze om meer te krijgen."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis versie: de AI sorteert tot %lld foto's per dag."
           }
         },
         "pl" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Wersja bezpłatna: do %lld sugestii AI naraz. Przejrzyj je, aby dostać kolejne."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Wersja bezpłatna: do %lld sugestii AI naraz. Przejrzyj je, aby dostać kolejne."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Wersja bezpłatna: do %lld sugestii AI naraz. Przejrzyj ją, aby dostać kolejne."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Wersja bezpłatna: do %lld sugestii AI naraz. Przejrzyj je, aby dostać kolejne."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja bezpłatna: AI sortuje do %lld zdjęć dziennie."
           }
         },
         "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plano grátis: até %lld de sugestões da IA por vez. Revise-as para receber mais."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plano grátis: até %lld sugestão da IA por vez. Revise-a para receber mais."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plano grátis: até %lld sugestões da IA por vez. Revise-as para receber mais."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano grátis: a IA classifica até %lld fotos por dia."
           }
         },
         "pt-PT" : {
-          "variations" : {
-            "plural" : {
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plano gratuito: até %lld de sugestões da IA de cada vez. Revê-as para receberes mais."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plano gratuito: até %lld sugestão da IA de cada vez. Revê-a para receberes mais."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plano gratuito: até %lld sugestões da IA de cada vez. Revê-as para receberes mais."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano gratuito: a IA classifica até %lld fotos por dia."
           }
         },
         "ro" : {
           "variations" : {
             "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Plan gratuit: până la %lld sugestii AI simultan. Verifică-le ca să primești altele."
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Plan gratuit: până la %lld sugestie AI simultan. Verific-o ca să primești altele."
+                  "value" : "Plan gratuit: AI-ul sortează până la %lld poză pe zi."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Plan gratuit: AI-ul sortează până la %lld poze pe zi."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Plan gratuit: până la %lld de sugestii AI simultan. Verifică-le ca să primești altele."
+                  "value" : "Plan gratuit: AI-ul sortează până la %lld de poze pe zi."
                 }
               }
             }
           }
         },
         "ru" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Бесплатная версия: до %lld предложений ИИ за раз. После проверки появятся новые."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Бесплатная версия: до %lld предложений ИИ за раз. После проверки появятся новые."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Бесплатная версия: до %lld предложения ИИ за раз. После проверки появятся новые."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Бесплатная версия: до %lld предложения ИИ за раз. После проверки появятся новые."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатная версия: ИИ сортирует до %lld фото в день."
           }
         },
         "sk" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verzia: až %lld návrhy AI naraz. Po kontrole pribudnú ďalšie."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verzia: až %lld návrhu AI naraz. Po kontrole pribudnú ďalšie."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verzia: až %lld návrh AI naraz. Po kontrole pribudnú ďalšie."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Bezplatná verzia: až %lld návrhov AI naraz. Po kontrole pribudnú ďalšie."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verzia: AI roztriedi až %lld fotiek denne."
           }
         },
         "sv" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversion: upp till %lld AI-förslag åt gången. Granska det för att få fler."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Gratisversion: upp till %lld AI-förslag åt gången. Granska dem för att få fler."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: AI:n sorterar upp till %lld bilder om dagen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แพ็กเกจฟรี: คำแนะนำจาก AI สูงสุดครั้งละ %lld รายการ ตรวจสอบรายการเหล่านี้เพื่อรับเพิ่ม"
+            "value" : "แพ็กเกจฟรี: AI คัดแยกได้สูงสุดวันละ %lld รูป"
           }
         },
         "tr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ücretsiz plan: aynı anda en fazla %lld YZ önerisi. Daha fazlası için bunları inceleyin."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ücretsiz plan: aynı anda en fazla %lld YZ önerisi. Daha fazlası için bunları inceleyin."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz plan: YZ günde en fazla %lld fotoğraf sınıflandırır."
           }
         },
         "uk" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Безкоштовна версія: до %lld пропозицій ШІ за раз. Після перевірки з’являться нові."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Безкоштовна версія: до %lld пропозицій ШІ за раз. Після перевірки з’являться нові."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Безкоштовна версія: до %lld пропозиції ШІ за раз. Після перевірки з’являться нові."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Безкоштовна версія: до %lld пропозиції ШІ за раз. Після перевірки з’являться нові."
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовна версія: ШІ сортує до %lld фото на день."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gói miễn phí: tối đa %lld gợi ý của AI mỗi lần. Duyệt các gợi ý này để nhận thêm."
+            "value" : "Gói miễn phí: AI phân loại tối đa %lld ảnh mỗi ngày."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "免费版：一次最多 %lld 条 AI 建议。审核这些建议即可获得更多。"
+            "value" : "免费版：AI 每天最多分类 %lld 张照片。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "免費方案：一次最多 %lld 則 AI 建議。審核這些建議即可取得更多。"
+            "value" : "免費方案：AI 每天最多分類 %lld 張照片。"
+          }
+        }
+      }
+    },
+    "Free plan: the AI sorts up to %lld photos today, then %lld a day." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطة المجانية: يصنّف الذكاء الاصطناعي اليوم حتى %1$lld صورة، ثم %2$lld صور يوميًا."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pla gratuït: avui la IA classifica fins a %1$lld fotos i després %2$lld al dia."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verze: AI dnes roztřídí až %1$lld fotek, potom %2$lld denně."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: AI'en sorterer op til %1$lld fotos i dag og derefter %2$lld om dagen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: Die KI sortiert heute bis zu %1$lld Fotos, danach %2$lld pro Tag."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δωρεάν πρόγραμμα: η AI ταξινομεί σήμερα έως %1$lld φωτογραφίες και μετά %2$lld την ημέρα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan gratuito: hoy la IA clasifica hasta %1$lld fotos y después %2$lld al día."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan gratuito: hoy la IA clasifica hasta %1$lld fotos y después %2$lld al día."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilmaisversio: tekoäly lajittelee tänään enintään %1$lld kuvaa, sen jälkeen %2$lld päivässä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version gratuite : l’IA trie jusqu’à %1$lld photos aujourd’hui, puis %2$lld par jour."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תוכנית חינמית: היום ה-AI ממיין עד %1$lld תמונות, ואחר כך %2$lld ביום."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुफ़्त प्लान: AI आज %1$lld तक फ़ोटो छाँटता है, उसके बाद हर दिन %2$lld।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besplatna verzija: AI danas razvrstava do %1$lld fotografija, a zatim %2$lld dnevno."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingyenes csomag: ma legfeljebb %1$lld fotót sorol be az MI, utána napi %2$lld fotót."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket gratis: hari ini AI memilah hingga %1$lld foto, lalu %2$lld foto per hari."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piano gratuito: oggi l'IA smista fino a %1$lld foto, poi %2$lld al giorno."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料プラン：今日はAIが最大%1$lld枚まで仕分けます。明日からは1日%2$lld枚までです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 플랜: 오늘은 AI가 최대 %1$lld장까지 분류해요. 내일부터는 하루 %2$lld장이에요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelan percuma: hari ini AI mengisih sehingga %1$lld foto, kemudian %2$lld foto sehari."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversjon: KI-en sorterer opptil %1$lld bilder i dag, deretter %2$lld om dagen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis versie: de AI sorteert vandaag tot %1$lld foto's, daarna %2$lld per dag."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja bezpłatna: dziś AI posortuje do %1$lld zdjęć, potem do %2$lld dziennie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano grátis: hoje a IA classifica até %1$lld fotos e depois %2$lld por dia."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano gratuito: hoje a IA classifica até %1$lld fotos e depois %2$lld por dia."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan gratuit: AI-ul sortează azi până la %1$lld de poze, apoi %2$lld poze pe zi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатная версия: сегодня ИИ отсортирует до %1$lld фото, а затем до %2$lld в день."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verzia: AI dnes roztriedi až %1$lld fotiek, potom %2$lld denne."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: AI:n sorterar upp till %1$lld bilder i dag, sedan %2$lld om dagen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แพ็กเกจฟรี: วันนี้ AI คัดแยกได้สูงสุด %1$lld รูป หลังจากนั้นวันละ %2$lld รูป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz plan: YZ bugün en fazla %1$lld fotoğraf, sonra günde %2$lld fotoğraf sınıflandırır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовна версія: сьогодні ШІ відсортує до %1$lld фото, а потім до %2$lld на день."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói miễn phí: hôm nay AI phân loại tối đa %1$lld ảnh, sau đó %2$lld ảnh mỗi ngày."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费版：今天 AI 最多分类 %1$lld 张照片，之后每天 %2$lld 张。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費方案：今天 AI 最多分類 %1$lld 張照片，之後每天 %2$lld 張。"
+          }
+        }
+      }
+    },
+    "Free plan: today's %lld photos are sorted. The AI continues tomorrow." : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: صُنّفت %lld صورة لهذا اليوم. يتابع الذكاء الاصطناعي غدًا."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: صُنّفت %lld صورة لهذا اليوم. يتابع الذكاء الاصطناعي غدًا."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: صُنّفت %lld صورة لهذا اليوم. يتابع الذكاء الاصطناعي غدًا."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: صُنّفت %lld صور لهذا اليوم. يتابع الذكاء الاصطناعي غدًا."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: صُنّفت %lld صورة لهذا اليوم. يتابع الذكاء الاصطناعي غدًا."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الخطة المجانية: صُنّفت %lld صورة لهذا اليوم. يتابع الذكاء الاصطناعي غدًا."
+                }
+              }
+            }
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pla gratuït: les %lld fotos d'avui ja estan classificades. La IA continua demà."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verze: dnešní limit %lld fotek je vyčerpaný. AI bude pokračovat zítra."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: Dagens %lld fotos er sorteret. AI'en fortsætter i morgen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: Die %lld Fotos für heute sind sortiert. Morgen macht die KI weiter."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δωρεάν πρόγραμμα: οι %lld φωτογραφίες της ημέρας ταξινομήθηκαν. Η AI συνεχίζει αύριο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan gratuito: las %lld fotos de hoy ya están clasificadas. La IA sigue mañana."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan gratuito: las %lld fotos de hoy ya están clasificadas. La IA sigue mañana."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilmaisversio: tämän päivän %lld kuvaa on lajiteltu. Tekoäly jatkaa huomenna."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version gratuite : les %lld photos du jour sont triées. L’IA continue demain."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תוכנית חינמית: %lld התמונות של היום מוינו. ה-AI ימשיך מחר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुफ़्त प्लान: आज की %lld फ़ोटो छाँटी जा चुकी हैं। AI कल आगे छाँटेगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besplatna verzija: današnji limit od %lld fotografija je iskorišten. AI nastavlja sutra."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingyenes csomag: a mai %lld fotó besorolása kész. Az MI holnap folytatja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket gratis: %lld foto hari ini sudah dipilah. AI lanjut besok."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piano gratuito: le %lld foto di oggi sono state smistate. L'IA continua domani."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料プラン：今日の%lld枚の仕分けが終わりました。続きは明日AIが仕分けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 플랜: 오늘 분량 %lld장을 모두 분류했어요. 내일 이어서 분류해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelan percuma: %lld foto hari ini sudah diisih. AI akan menyambung esok."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversjon: Dagens %lld bilder er sortert. KI-en fortsetter i morgen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis versie: de %lld foto's van vandaag zijn gesorteerd. Morgen gaat de AI verder."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja bezpłatna: dzisiejszy limit %lld zdjęć został wykorzystany. AI posortuje kolejne jutro."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano grátis: as %lld fotos de hoje já foram classificadas. A IA continua amanhã."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano gratuito: as %lld fotos de hoje já foram classificadas. A IA continua amanhã."
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Plan gratuit: %lld poză de azi e sortată. AI-ul continuă mâine."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Plan gratuit: cele %lld poze de azi sunt sortate. AI-ul continuă mâine."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Plan gratuit: cele %lld de poze de azi sunt sortate. AI-ul continuă mâine."
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатная версия: лимит на сегодня (%lld фото) исчерпан. ИИ продолжит завтра."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verzia: dnešný limit %lld fotiek je vyčerpaný. AI bude pokračovať zajtra."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversion: Dagens %lld bilder är sorterade. AI:n fortsätter i morgon."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แพ็กเกจฟรี: คัดแยกครบ %lld รูปของวันนี้แล้ว AI จะคัดแยกต่อพรุ่งนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz plan: Bugünkü %lld fotoğraf sınıflandırıldı. YZ yarın devam eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовна версія: ліміт на сьогодні (%lld фото) вичерпано. ШІ продовжить завтра."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói miễn phí: đã phân loại xong %lld ảnh của hôm nay. AI sẽ tiếp tục vào ngày mai."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费版：今天的 %lld 张已分类完毕，AI 明天继续。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費方案：今天的 %lld 張已分類完成，AI 明天繼續。"
           }
         }
       }
@@ -33951,214 +34018,6 @@
         }
       }
     },
-    "Photos the AI has sorted show up here while they wait for review." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تظهر هنا الصور التي صنّفها الذكاء الاصطناعي ريثما تتم مراجعتها."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les fotos que ha classificat la IA apareixen aquí mentre esperen la revisió."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tady se zobrazují fotky roztříděné pomocí AI, které čekají na kontrolu."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos, som AI'en har sorteret, vises her, mens de venter på gennemgang."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Von der KI sortierte Fotos erscheinen hier, bis du sie prüfst."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Οι φωτογραφίες που ταξινόμησε η AI εμφανίζονται εδώ όσο περιμένουν έλεγχο."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las fotos que ha clasificado la IA aparecen aquí mientras esperan revisión."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las fotos que clasificó la IA aparecen aquí mientras esperan revisión."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tekoälyn lajittelemat kuvat näkyvät täällä, kun ne odottavat tarkistusta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les photos triées par l’IA apparaissent ici en attendant d’être vérifiées."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "תמונות שה-AI מיין מופיעות כאן בזמן שהן ממתינות לבדיקה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI की छाँटी गई फ़ोटो समीक्षा के इंतज़ार में यहाँ दिखती हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ovdje se prikazuju fotografije koje je razvrstao AI dok čekaju pregled."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az MI által besorolt fotók itt jelennek meg, amíg ellenőrzésre várnak."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto yang dipilah AI muncul di sini selagi menunggu ditinjau."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le foto smistate dall'IA appaiono qui in attesa di revisione."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIが仕分けた写真は、確認待ちの間ここに表示されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI가 분류한 사진은 검토를 기다리는 동안 여기에 표시돼요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto yang telah diisih oleh AI dipaparkan di sini sementara menunggu semakan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilder som KI-en har sortert, vises her mens de venter på gjennomgang."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto's die de AI heeft gesorteerd, verschijnen hier totdat je ze controleert."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutaj pojawiają się zdjęcia posortowane przez AI, które czekają na przegląd."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotos classificadas pela IA aparecem aqui enquanto aguardam revisão."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotos classificadas pela IA aparecem aqui enquanto esperam pela revisão."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pozele sortate de AI apar aici cât timp așteaptă verificarea."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Здесь появляются фото, отсортированные ИИ, пока они ждут проверки."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu sa zobrazujú fotky roztriedené pomocou AI, ktoré čakajú na kontrolu."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilder som AI:n har sorterat visas här medan de väntar på granskning."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "รูปภาพที่ AI คัดแยกแล้วจะแสดงที่นี่ระหว่างรอการตรวจสอบ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YZ'nin sınıflandırdığı fotoğraflar, incelenmeyi beklerken burada görünür."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тут з’являються фото, відсортовані ШІ, поки вони чекають на перевірку."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ảnh do AI phân loại sẽ hiển thị ở đây trong lúc chờ duyệt."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 分类好的照片在等待审核时会显示在这里。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 分類好的照片在等待審核時會顯示在這裡。"
-          }
-        }
-      }
-    },
     "Photos the AI sorts go directly into their classes in the Gallery. Tap a photo there to change its class." : {
       "comment" : "Empty-state message in the Review tab for Pro users. Gallery is the tab name.",
       "localizations" : {
@@ -34368,422 +34227,6 @@
         }
       }
     },
-    "Photos the AI wasn't sure about stay in the Sort tab." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تبقى الصور التي لم يكن الذكاء الاصطناعي واثقًا منها في علامة التبويب «تصنيف»."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les fotos de les quals la IA no estava segura es queden a la pestanya Classificar."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotky, kterými si AI nebyla jistá, zůstanou na kartě „Třídění“."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos, som AI'en ikke var sikker på, bliver i fanen Sortér."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos, bei denen sich die KI nicht sicher war, bleiben im Tab „Sortieren“."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Οι φωτογραφίες για τις οποίες η AI δεν ήταν σίγουρη μένουν στην καρτέλα Ταξινόμηση."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las fotos de las que la IA no estaba segura se quedan en la pestaña Clasificar."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las fotos de las que la IA no estaba segura se quedan en la pestaña Clasificar."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kuvat, joista tekoäly ei ollut varma, jäävät Lajittelu-välilehdelle."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les photos dont l’IA n’était pas sûre restent dans l’onglet Trier."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "תמונות שה-AI לא היה בטוח לגביהן נשארות בכרטיסייה \"מיון\"."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जिन फ़ोटो के बारे में AI को यकीन नहीं था, वे “छाँटें” टैब में रहती हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografije u koje AI nije bio siguran ostaju na kartici „Razvrstavanje“."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Azok a fotók, amelyekben az MI nem volt biztos, a Besorolás lapon maradnak."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto yang tidak diyakini AI tetap berada di tab Pilah."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le foto di cui l'IA non era sicura restano nella scheda Smista."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIが判断できなかった写真は「仕分け」タブに残ります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI가 확신하지 못한 사진은 분류 탭에 남아 있어요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto yang AI kurang pasti kekal dalam tab Isih."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilder KI-en var usikker på, blir værende i Sorter-fanen."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto's waar de AI niet zeker van was, blijven in het tabblad Sorteren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zdjęcia, co do których AI nie ma pewności, zostają na karcie „Sortowanie”."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotos sobre as quais a IA não tinha certeza continuam na aba Classificar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotos de que a IA não tinha a certeza ficam no separador Classificar."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pozele de care AI-ul nu a fost sigur rămân în fila Sortare."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото, в которых ИИ не уверен, остаются на вкладке «Сортировка»."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotky, ktorými si AI nebola istá, zostanú na karte „Triedenie“."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilder som AI:n var osäker på stannar kvar på fliken Sortera."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "รูปภาพที่ AI ไม่มั่นใจจะยังคงอยู่ในแท็บคัดแยก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YZ'nin emin olmadığı fotoğraflar Sınıflandır sekmesinde kalır."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото, у яких ШІ не впевнений, залишаються на вкладці «Сортування»."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ảnh mà AI không chắc chắn sẽ vẫn nằm trong tab Phân loại."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 没有把握的照片会留在“分类”标签页中。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI 沒有把握的照片會留在「分類」標籤頁中。"
-          }
-        }
-      }
-    },
-    "Photos to review will appear in a moment." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ستظهر الصور المراد مراجعتها بعد لحظات."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les fotos per revisar apareixeran d'aquí a un moment."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotky ke kontrole se za chvíli zobrazí."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos til gennemgang vises om et øjeblik."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zu prüfende Fotos erscheinen gleich."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Οι φωτογραφίες για έλεγχο θα εμφανιστούν σε λίγο."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las fotos por revisar aparecerán en un momento."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las fotos por revisar aparecerán en un momento."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarkistettavat kuvat tulevat näkyviin hetken kuluttua."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les photos à vérifier vont apparaître dans un instant."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "התמונות לבדיקה יופיעו בעוד רגע."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "समीक्षा के लिए फ़ोटो थोड़ी देर में दिखेंगी।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografije za pregled uskoro će se prikazati."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az ellenőrizendő fotók hamarosan megjelennek."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto untuk ditinjau akan segera muncul."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le foto da rivedere appariranno tra un attimo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確認する写真がまもなく表示されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "검토할 사진이 곧 표시돼요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto untuk disemak akan muncul sebentar lagi."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilder til gjennomgang vises om et øyeblikk."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te controleren foto's verschijnen zo."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zdjęcia do przeglądu pojawią się za chwilę."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotos para revisar vão aparecer em instantes."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As fotos por rever vão aparecer dentro de momentos."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pozele de verificat vor apărea imediat."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото для проверки появятся через мгновение."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotky na kontrolu sa o chvíľu zobrazia."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilder att granska visas om ett ögonblick."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "รูปภาพที่ต้องตรวจสอบจะปรากฏในอีกสักครู่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İncelenecek fotoğraflar birazdan görünecek."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фото для перевірки з’являться за мить."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ảnh cần duyệt sẽ xuất hiện trong giây lát."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "待审核的照片稍后就会显示。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "待審核的照片稍後就會顯示。"
-          }
-        }
-      }
-    },
     "Photos you jump over stay unsorted. They come back after the rest, and the AI can still sort them." : {
       "localizations" : {
         "ar" : {
@@ -34988,6 +34431,214 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跳過的照片會保持未分類。它們會在其餘照片之後再次出現，AI 也仍然可以為它們分類。"
+          }
+        }
+      }
+    },
+    "Photos you move back to Sort show up here with the AI's suggestion until you review them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر هنا الصور التي تعيدها إلى «تصنيف» مع اقتراح الذكاء الاصطناعي إلى أن تراجعها."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fotos que tornes a Classificar apareixen aquí amb el suggeriment de la IA fins que les revisis."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotky, které vrátíte do Třídění, se tu zobrazují s návrhem AI, dokud je nezkontrolujete."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos, du flytter tilbage til Sortér, vises her med AI'ens forslag, indtil du gennemgår dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos, die du zurück zu „Sortieren“ schiebst, erscheinen hier mit dem Vorschlag der KI, bis du sie prüfst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι φωτογραφίες που επιστρέφετε στην Ταξινόμηση εμφανίζονται εδώ με την πρόταση της AI μέχρι να τις ελέγξετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos que devuelves a Clasificar aparecen aquí con la sugerencia de la IA hasta que las revises."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos que devuelves a Clasificar aparecen aquí con la sugerencia de la IA hasta que las revises."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lajittelu-välilehdelle palauttamasi kuvat näkyvät täällä tekoälyn ehdotuksen kanssa, kunnes tarkistat ne."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les photos que vous renvoyez dans Trier apparaissent ici avec la suggestion de l’IA jusqu’à ce que vous les vérifiiez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תמונות שהחזרתם למיון מופיעות כאן עם ההצעה של ה-AI עד שתבדקו אותן."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जिन फ़ोटो को आप वापस “छाँटें” में भेजते हैं, वे समीक्षा होने तक AI के सुझाव के साथ यहाँ दिखती हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografije koje vratite u Razvrstavanje prikazuju se ovdje s prijedlogom AI-ja dok ih ne pregledate."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Besorolás lapra visszatett fotók itt jelennek meg az MI javaslatával, amíg nem ellenőrzi őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto yang Anda kembalikan ke Pilah muncul di sini dengan saran AI sampai Anda meninjaunya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le foto che riporti in Smista appaiono qui con il suggerimento dell'IA finché non le rivedi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「仕分け」タブに戻した写真は、確認するまでAIの提案と一緒にここに表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분류 탭으로 되돌린 사진은 검토할 때까지 AI 제안과 함께 여기에 표시돼요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto yang anda alihkan kembali ke Isih dipaparkan di sini bersama cadangan AI sehingga anda menyemaknya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder du flytter tilbake til Sorter, vises her med KI-ens forslag til du har gjennomgått dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto's die je terugzet naar Sorteren, verschijnen hier met de suggestie van de AI totdat je ze controleert."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcia przeniesione z powrotem do Sortowania pojawiają się tutaj z sugestią AI, dopóki ich nie sprawdzisz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos que você devolve para Classificar aparecem aqui com a sugestão da IA até você revisá-las."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As fotos que devolves a Classificar aparecem aqui com a sugestão da IA até as reveres."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozele pe care le muți înapoi în Sortare apar aici cu sugestia AI-ului până le verifici."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото, которые вы вернули во вкладку «Сортировка», появляются здесь с предложением ИИ, пока вы их не проверите."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotky, ktoré vrátite do Triedenia, sa tu zobrazujú s návrhom AI, kým ich neskontrolujete."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder som du flyttar tillbaka till Sortera visas här med AI:ns förslag tills du granskar dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รูปที่คุณย้ายกลับไปที่แท็บคัดแยกจะแสดงที่นี่พร้อมคำแนะนำจาก AI จนกว่าคุณจะตรวจสอบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sınıflandır sekmesine geri taşıdığınız fotoğraflar, siz inceleyene kadar YZ önerisiyle burada görünür."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото, які ви повернули на вкладку «Сортування», з’являються тут із пропозицією ШІ, доки ви їх не перевірите."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ảnh bạn chuyển lại về Phân loại sẽ hiển thị ở đây cùng gợi ý của AI cho đến khi bạn duyệt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你移回“分类”标签页的照片会连同 AI 的建议显示在这里，直到你审核。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你移回「分類」標籤頁的照片會連同 AI 的建議顯示在這裡，直到你審核。"
           }
         }
       }
@@ -37488,215 +37139,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro 已啟用"
-          }
-        }
-      }
-    },
-    "Pro sorts photos straight into classes" : {
-      "comment" : "Empty-state title in the Review tab for Pro users, whose AI results skip review.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مع Pro، تُصنَّف الصور مباشرةً في فئاتها"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro classifica les fotos directament a les categories"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro třídí fotky rovnou do kategorií"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro sorterer fotos direkte i kategorier"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro sortiert Fotos direkt in Kategorien"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το Pro ταξινομεί τις φωτογραφίες κατευθείαν σε κατηγορίες"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro clasifica las fotos directamente en categorías"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro clasifica las fotos directo en categorías"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro lajittelee kuvat suoraan kategorioihin"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro trie les photos directement dans les catégories"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro ממיין תמונות ישירות לקטגוריות"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro फ़ोटो को सीधे श्रेणियों में छाँटता है"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro razvrstava fotografije izravno u kategorije"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A Pro egyenesen kategóriákba sorolja a fotókat"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro memilah foto langsung ke kategori"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro smista le foto direttamente nelle categorie"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proなら写真を直接カテゴリに仕分け"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro는 사진을 바로 클래스로 분류해요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro mengisih foto terus ke dalam kategori"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro sorterer bilder rett inn i kategorier"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro sorteert foto's direct in categorieën"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro sortuje zdjęcia od razu do kategorii"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Pro classifica as fotos direto nas categorias"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Pro classifica as fotos diretamente nas categorias"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro sortează pozele direct în categorii"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro сортирует фото сразу по категориям"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro triedi fotky rovno do kategórií"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro sorterar bilder direkt i kategorier"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro คัดแยกรูปภาพลงหมวดหมู่โดยตรง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro fotoğrafları doğrudan kategorilere ayırır"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro сортує фото одразу по категоріях"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro phân loại ảnh thẳng vào danh mục"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro 直接将照片分入类别"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro 直接將照片分入類別"
           }
         }
       }
@@ -40237,215 +39679,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "審核"
-          }
-        }
-      }
-    },
-    "Review the AI's picks" : {
-      "comment" : "Tutorial step title (Review tab)",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "راجع اختيارات الذكاء الاصطناعي"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisa les tries de la IA"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zkontrolujte výběr AI"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gennemgå AI'ens valg"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prüfe die Vorschläge der KI"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ελέγξτε τις επιλογές της AI"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisa las elecciones de la IA"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisa las elecciones de la IA"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarkista tekoälyn valinnat"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifiez les choix de l’IA"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "בדקו את הבחירות של ה-AI"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI की पसंद की समीक्षा करें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pregledajte odabir AI-ja"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ellenőrizze az MI választásait"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tinjau pilihan AI"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rivedi le scelte dell'IA"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIの判定を確認"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI의 선택 검토하기"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Semak pilihan AI"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gjennomgå KI-ens valg"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Controleer de keuzes van de AI"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sprawdź wybory AI"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revise as escolhas da IA"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revê as escolhas da IA"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verifică alegerile AI-ului"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверьте выбор ИИ"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skontrolujte výber AI"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Granska AI:ns val"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ตรวจสอบสิ่งที่ AI เลือก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YZ'nin seçimlerini inceleyin"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Перевірте вибір ШІ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duyệt lựa chọn của AI"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "审核 AI 的分类"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "審核 AI 的分類"
           }
         }
       }
@@ -50041,214 +49274,6 @@
         }
       }
     },
-    "Swipe through the AI's picks to review them" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسحب بين اختيارات الذكاء الاصطناعي لمراجعتها"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Llisca per revisar les propostes de la IA"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Přejížděním prstem zkontrolujte výběr AI"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bladr gennem AI'ens valg for at gennemgå dem"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wische durch die Vorschläge der KI, um sie zu prüfen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Σαρώστε τις επιλογές της AI για να τις ελέγξετε"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desliza para revisar las propuestas de la IA"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desliza para revisar las propuestas de la IA"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarkista tekoälyn valinnat pyyhkäisemällä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Balayez les choix de l’IA pour les vérifier"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "החליקו בין הבחירות של ה-AI כדי לבדוק אותן"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI के चुनावों की समीक्षा के लिए स्वाइप करें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povlačenjem prsta pregledajte odabir AI-ja"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legyintve lapozza végig és ellenőrizze az MI választásait"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gesek pilihan AI untuk meninjaunya"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scorri le scelte dell'IA per rivederle"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIが選んだ写真をスワイプして確認します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI가 고른 사진을 넘기며 검토해요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leret pilihan AI untuk menyemaknya"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sveip gjennom KI-ens valg for å gjennomgå dem"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veeg door de keuzes van de AI om ze te controleren"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przesuwaj palcem, aby sprawdzić wybory AI"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deslize para revisar as escolhas da IA"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desliza para rever as escolhas da IA"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glisează prin alegerile AI-ului ca să le verifici"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверяйте выбор ИИ, смахивая фото"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Potiahnutím prstom skontrolujte výber AI"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Svep igenom AI:ns val för att granska dem"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ปัดดูรูปที่ AI เลือกเพื่อตรวจสอบ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YZ'nin seçimlerini kaydırarak inceleyin"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Перевіряйте вибір ШІ, гортаючи фото"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vuốt qua các lựa chọn của AI để duyệt"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑动浏览 AI 的选择，逐一审核"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑動瀏覽 AI 的選擇，逐一審核"
-          }
-        }
-      }
-    },
     "Swipe through your photos without interruptions." : {
       "localizations" : {
         "ar" : {
@@ -52956,211 +51981,210 @@
         }
       }
     },
-    "The AI's guess is highlighted. Swipe up if it's right, or tap another class to fix it. Reviewing makes it more accurate." : {
-      "comment" : "Tutorial step message (Review tab)",
+    "The AI sorts the rest into your classes" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتم تمييز تخمين الذكاء الاصطناعي. اسحب لأعلى إن كان صحيحًا، أو اضغط على فئة أخرى لتصحيحه. كلما راجعت أكثر، أصبح أدق."
+            "value" : "يصنّف الذكاء الاصطناعي البقية في فئاتك"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La proposta de la IA apareix ressaltada. Llisca cap amunt si és correcta o toca una altra categoria per corregir-la. Com més revises, més precisa es torna."
+            "value" : "La IA classifica la resta a les teves categories"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odhad AI je zvýrazněný. Pokud sedí, přejeďte nahoru, jinak ho opravte klepnutím na jinou kategorii. Čím víc kontrolujete, tím je AI přesnější."
+            "value" : "Zbytek AI roztřídí do vašich kategorií"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI'ens gæt er fremhævet. Skub op, hvis det er rigtigt, eller tryk på en anden kategori for at rette det. Jo mere du gennemgår, jo mere præcis bliver den."
+            "value" : "AI'en sorterer resten i dine kategorier"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Tipp der KI ist hervorgehoben. Wische nach oben, wenn er stimmt, oder tippe zum Korrigieren auf eine andere Kategorie. Je mehr du prüfst, desto genauer wird die KI."
+            "value" : "Den Rest sortiert die KI in deine Kategorien"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η πρόβλεψη της AI επισημαίνεται. Σαρώστε προς τα πάνω αν είναι σωστή ή αγγίξτε άλλη κατηγορία για να τη διορθώσετε. Όσο περισσότερο ελέγχετε, τόσο πιο ακριβής γίνεται."
+            "value" : "Η AI ταξινομεί τις υπόλοιπες στις κατηγορίες σας"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sugerencia de la IA aparece resaltada. Desliza hacia arriba si es correcta o toca otra categoría para corregirla. Cuanto más revisas, más precisa se vuelve."
+            "value" : "La IA clasifica el resto en tus categorías"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sugerencia de la IA aparece resaltada. Desliza hacia arriba si es correcta o toca otra categoría para corregirla. Cuanto más revisas, más precisa se vuelve."
+            "value" : "La IA clasifica el resto en tus categorías"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekoälyn arvaus on korostettu. Pyyhkäise ylös, jos se on oikein, tai korjaa napauttamalla toista kategoriaa. Mitä enemmän tarkistat, sitä tarkemmaksi se tulee."
+            "value" : "Tekoäly lajittelee loput kategorioihisi"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La suggestion de l’IA est mise en évidence. Balayez vers le haut si elle est correcte, ou touchez une autre catégorie pour la corriger. Plus vous vérifiez, plus l’IA devient précise."
+            "value" : "L’IA trie le reste dans vos catégories"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הניחוש של ה-AI מודגש. החליקו למעלה אם הוא נכון, או הקישו על קטגוריה אחרת כדי לתקן. ככל שבודקים יותר, הוא מדייק יותר."
+            "value" : "ה-AI ממיין את השאר לקטגוריות שלך"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI का अनुमान हाइलाइट होता है। सही हो तो ऊपर स्वाइप करें, नहीं तो सुधारने के लिए दूसरी श्रेणी टैप करें। आप जितनी समीक्षा करेंगे, यह उतना सटीक होगा।"
+            "value" : "बाकी फ़ोटो AI आपकी श्रेणियों में छाँटता है"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pretpostavka AI-ja je istaknuta. Povucite prema gore ako je točna ili dodirnite drugu kategoriju da biste je ispravili. Što više pregledavate, AI je točniji."
+            "value" : "Ostatak AI razvrstava u vaše kategorije"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az MI tippje ki van emelve. Ha helyes, legyintsen felfelé, ha nem, koppintson egy másik kategóriára a javításhoz. Minél többet ellenőriz, annál pontosabb lesz."
+            "value" : "A többit az MI sorolja be a kategóriáiba"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tebakan AI disorot. Gesek ke atas jika benar, atau ketuk kategori lain untuk memperbaikinya. Makin sering Anda meninjau, makin akurat AI-nya."
+            "value" : "AI memilah sisanya ke kategori Anda"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La proposta dell'IA è evidenziata. Scorri in alto se è giusta, oppure tocca un'altra categoria per correggerla. Più rivedi, più l'IA diventa precisa."
+            "value" : "L'IA smista il resto nelle tue categorie"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AIの推測がハイライトされます。正しければ上にスワイプ、違っていれば別のカテゴリをタップして修正します。確認するほど精度が上がります。"
+            "value" : "残りはAIがカテゴリに仕分けます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI가 추측한 클래스가 강조돼요. 맞으면 위로 스와이프하고, 틀리면 다른 클래스를 탭해 고치세요. 검토할수록 더 정확해져요."
+            "value" : "나머지는 AI가 클래스별로 분류해요"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekaan AI diserlahkan. Leret ke atas jika betul, atau ketik kategori lain untuk membetulkannya. Lebih banyak anda semak, lebih tepat jadinya."
+            "value" : "AI mengisih selebihnya ke dalam kategori anda"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "KI-ens gjetning er uthevet. Sveip opp hvis den stemmer, eller trykk på en annen kategori for å rette den. Jo mer du gjennomgår, desto mer nøyaktig blir den."
+            "value" : "KI-en sorterer resten i kategoriene dine"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De gok van de AI is gemarkeerd. Veeg omhoog als die klopt, of tik op een andere categorie om te corrigeren. Hoe meer je controleert, hoe nauwkeuriger het wordt."
+            "value" : "De AI sorteert de rest in je categorieën"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Propozycja AI jest wyróżniona. Przesuń w górę, jeśli jest trafna, lub stuknij inną kategorię, aby ją poprawić. Im więcej sprawdzasz, tym trafniej działa AI."
+            "value" : "Resztę AI posortuje do Twoich kategorii"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O palpite da IA fica destacado. Deslize para cima se estiver certo ou toque em outra categoria para corrigir. Quanto mais você revisa, mais precisa a IA fica."
+            "value" : "A IA classifica o resto nas suas categorias"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A sugestão da IA aparece destacada. Desliza para cima se estiver certa ou toca noutra categoria para a corrigir. Quanto mais revês, mais precisa fica."
+            "value" : "A IA classifica o resto nas tuas categorias"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Presupunerea AI-ului e evidențiată. Glisează în sus dacă e corectă sau apasă pe altă categorie pentru a o corecta. Cu cât verifici mai mult, cu atât devine mai precis."
+            "value" : "AI-ul sortează restul în categoriile tale"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вариант ИИ выделен. Смахните вверх, если он верный, или коснитесь другой категории, чтобы исправить. Чем больше проверок, тем точнее ИИ."
+            "value" : "Остальное ИИ разложит по вашим категориям"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odhad AI je zvýraznený. Ak sedí, potiahnite nahor, inak ho opravte ťuknutím na inú kategóriu. Čím viac kontrolujete, tým je AI presnejšia."
+            "value" : "Zvyšok AI roztriedi do vašich kategórií"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI:ns gissning är markerad. Svep uppåt om den stämmer eller tryck på en annan kategori för att rätta den. Ju mer du granskar, desto träffsäkrare blir den."
+            "value" : "AI:n sorterar resten i dina kategorier"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "หมวดหมู่ที่ AI คาดเดาจะถูกไฮไลต์ ปัดขึ้นหากถูกต้อง หรือแตะหมวดหมู่อื่นเพื่อแก้ไข ยิ่งตรวจสอบมาก ยิ่งแม่นยำขึ้น"
+            "value" : "AI คัดแยกรูปที่เหลือลงหมวดหมู่ของคุณ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "YZ'nin tahmini vurgulanır. Doğruysa yukarı kaydırın, değilse düzeltmek için başka bir kategoriye dokunun. İnceledikçe YZ daha isabetli hâle gelir."
+            "value" : "Kalanını YZ kategorilerinize sınıflandırır"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Варіант ШІ виділено. Проведіть угору, якщо він правильний, або торкніться іншої категорії, щоб виправити. Що більше перевірок, то точніший ШІ."
+            "value" : "Решту ШІ розкладе по ваших категоріях"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dự đoán của AI được làm nổi bật. Vuốt lên nếu đúng, hoặc chạm vào danh mục khác để sửa. Càng duyệt nhiều, AI càng chính xác."
+            "value" : "AI phân loại phần còn lại vào các danh mục của bạn"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI 猜测的类别会高亮显示。正确就向上轻扫，不对就轻点其他类别进行更正。审核越多，越准确。"
+            "value" : "其余照片由 AI 放入对应类别"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI 猜測的類別會反白顯示。正確就向上滑動，不對就點一下其他類別來更正。審核越多，越準確。"
+            "value" : "其餘照片由 AI 放入對應類別"
           }
         }
       }
@@ -54527,6 +53551,214 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "免費方案每天最多自動分類 %lld 張照片。Pro 可一次分類所有照片。"
+          }
+        }
+      }
+    },
+    "The free plan auto-sorts up to %lld photos on the first day, then %lld a day. Pro sorts all your photos at once." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصنّف الخطة المجانية تلقائيًا حتى %1$lld صورة في اليوم الأول، ثم %2$lld صور يوميًا. أما Pro فيصنّف كل صورك دفعة واحدة."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El pla gratuït classifica automàticament fins a %1$lld fotos el primer dia i després %2$lld al dia. Pro classifica totes les teves fotos de cop."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verze automaticky roztřídí první den až %1$lld fotek, potom %2$lld denně. Pro roztřídí všechny vaše fotky najednou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversionen sorterer automatisk op til %1$lld fotos den første dag og derefter %2$lld om dagen. Pro sorterer alle dine fotos på én gang."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gratisversion sortiert am ersten Tag bis zu %1$lld Fotos automatisch, danach %2$lld pro Tag. Pro sortiert alle deine Fotos auf einmal."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το δωρεάν πρόγραμμα ταξινομεί αυτόματα έως %1$lld φωτογραφίες την πρώτη ημέρα και μετά %2$lld την ημέρα. Το Pro ταξινομεί όλες τις φωτογραφίες σας μονομιάς."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El plan gratuito clasifica automáticamente hasta %1$lld fotos el primer día y después %2$lld al día. Pro clasifica todas tus fotos de una vez."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El plan gratuito clasifica automáticamente hasta %1$lld fotos el primer día y después %2$lld al día. Pro clasifica todas tus fotos de una vez."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilmaisversio lajittelee automaattisesti ensimmäisenä päivänä enintään %1$lld kuvaa, sen jälkeen %2$lld päivässä. Pro lajittelee kaikki kuvasi kerralla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La version gratuite trie automatiquement jusqu’à %1$lld photos le premier jour, puis %2$lld par jour. Pro trie toutes vos photos d’un coup."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התוכנית החינמית ממיינת אוטומטית עד %1$lld תמונות ביום הראשון, ואחר כך %2$lld ביום. Pro ממיין את כל התמונות שלך בבת אחת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुफ़्त प्लान में पहले दिन %1$lld तक और उसके बाद हर दिन %2$lld फ़ोटो अपने-आप छाँटी जाती हैं। Pro आपकी सभी फ़ोटो एक साथ छाँटता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besplatna verzija prvi dan automatski razvrstava do %1$lld fotografija, a zatim %2$lld dnevno. Pro razvrstava sve vaše fotografije odjednom."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az ingyenes csomag az első napon legfeljebb %1$lld, utána napi %2$lld fotót sorol be automatikusan. A Pro az összes fotóját egyszerre besorolja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paket gratis memilah otomatis hingga %1$lld foto pada hari pertama, lalu %2$lld foto per hari. Pro memilah semua foto Anda sekaligus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il piano gratuito smista automaticamente fino a %1$lld foto il primo giorno, poi %2$lld al giorno. Pro smista tutte le tue foto in una volta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料プランでは初日に最大%1$lld枚、その後は1日%2$lld枚まで自動で仕分けます。Proなら、すべての写真を一度に仕分けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 플랜에서는 AI가 첫날 최대 %1$lld장, 다음 날부터 하루 %2$lld장까지 자동으로 분류해요. Pro는 모든 사진을 한 번에 분류해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelan percuma mengisih secara automatik sehingga %1$lld foto pada hari pertama, kemudian %2$lld foto sehari. Pro mengisih semua foto anda sekali gus."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversjonen autosorterer opptil %1$lld bilder den første dagen, deretter %2$lld om dagen. Pro sorterer alle bildene dine på én gang."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De gratis versie sorteert de eerste dag automatisch tot %1$lld foto's, daarna %2$lld per dag. Pro sorteert al je foto's in één keer."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja bezpłatna automatycznie sortuje do %1$lld zdjęć pierwszego dnia, a potem do %2$lld dziennie. Pro sortuje wszystkie zdjęcia od razu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O plano grátis classifica automaticamente até %1$lld fotos no primeiro dia e depois %2$lld por dia. O Pro classifica todas as suas fotos de uma vez."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O plano gratuito classifica automaticamente até %1$lld fotos no primeiro dia e depois %2$lld por dia. O Pro classifica todas as tuas fotos de uma vez."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planul gratuit sortează automat până la %1$lld de poze în prima zi, apoi %2$lld poze pe zi. Pro sortează toate pozele tale deodată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В бесплатной версии ИИ автоматически сортирует до %1$lld фото в первый день, а затем до %2$lld в день. Pro сортирует все ваши фото сразу."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná verzia automaticky roztriedi prvý deň až %1$lld fotiek, potom %2$lld denne. Pro roztriedi všetky vaše fotky naraz."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratisversionen autosorterar upp till %1$lld bilder den första dagen, sedan %2$lld om dagen. Pro sorterar alla dina bilder på en gång."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แพ็กเกจฟรีคัดแยกอัตโนมัติได้สูงสุด %1$lld รูปในวันแรก หลังจากนั้นวันละ %2$lld รูป ส่วน Pro คัดแยกรูปภาพทั้งหมดของคุณได้ในครั้งเดียว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz plan ilk gün en fazla %1$lld, sonra günde %2$lld fotoğrafı otomatik sınıflandırır. Pro tüm fotoğraflarınızı tek seferde sınıflandırır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У безкоштовній версії ШІ автоматично сортує до %1$lld фото в перший день, а потім до %2$lld на день. Pro сортує всі ваші фото одразу."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói miễn phí tự động phân loại tối đa %1$lld ảnh vào ngày đầu tiên, sau đó %2$lld ảnh mỗi ngày. Pro phân loại tất cả ảnh của bạn cùng lúc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费版第一天最多自动分类 %1$lld 张照片，之后每天 %2$lld 张。Pro 可一次分类全部照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費方案第一天最多自動分類 %1$lld 張照片，之後每天 %2$lld 張。Pro 可一次分類所有照片。"
           }
         }
       }
@@ -57242,215 +56474,6 @@
         }
       }
     },
-    "The free plan keeps up to %lld AI picks waiting for your review. Pro sorts all your photos at once and puts them straight into their classes, no review needed." : {
-      "comment" : "Paywall benefit detail. %lld is the free plan's AI pick limit (always 100). Pro places AI results directly into classes without manual review.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تُبقي الخطة المجانية ما يصل إلى %lld اقتراح من الذكاء الاصطناعي بانتظار مراجعتك. أما Pro فيصنّف كل صورك دفعة واحدة ويضعها مباشرةً في فئاتها، دون الحاجة إلى مراجعة."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El pla gratuït manté fins a %lld suggeriments de la IA pendents de la teva revisió. Pro classifica totes les teves fotos de cop i les posa directament a les seves categories, sense haver de revisar res."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V bezplatné verzi vám AI připraví ke kontrole až %lld návrhů současně. Pro roztřídí všechny vaše fotky najednou a zařadí je rovnou do jejich kategorií, bez nutnosti kontroly."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratisversionen holder op til %lld AI-forslag klar til din gennemgang. Pro sorterer alle dine fotos på én gang og lægger dem direkte i deres kategorier, uden gennemgang."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Gratisversion hält bis zu %lld KI-Vorschläge zur Prüfung für dich bereit. Pro sortiert alle deine Fotos auf einmal und legt sie direkt in ihre Kategorien, ganz ohne Prüfen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το δωρεάν πρόγραμμα κρατά έως %lld προτάσεις της AI σε αναμονή για τον έλεγχό σας. Το Pro ταξινομεί όλες τις φωτογραφίες σας μονομιάς και τις βάζει κατευθείαν στις κατηγορίες τους, χωρίς να χρειάζεται έλεγχος."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El plan gratuito mantiene hasta %lld sugerencias de la IA pendientes de tu revisión. Pro clasifica todas tus fotos de una vez y las coloca directamente en sus categorías, sin necesidad de revisarlas."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El plan gratuito mantiene hasta %lld sugerencias de la IA pendientes de tu revisión. Pro clasifica todas tus fotos de una vez y las pone directo en sus categorías, sin necesidad de revisarlas."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ilmaisversiossa tarkistustasi odottaa enintään %lld tekoälyn ehdotusta kerrallaan. Pro lajittelee kaikki kuvasi kerralla ja vie ne suoraan oikeisiin kategorioihin ilman tarkistusta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La version gratuite garde jusqu’à %lld suggestions de l’IA en attente de votre vérification. Pro trie toutes vos photos d’un coup et les place directement dans leurs catégories, sans vérification."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "בתוכנית החינמית ממתינות לבדיקתך עד %lld הצעות AI בכל פעם. Pro ממיין את כל התמונות שלך בבת אחת ומכניס אותן ישירות לקטגוריות שלהן, בלי צורך בבדיקה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मुफ़्त प्लान में एक समय में %lld तक AI सुझाव आपकी समीक्षा का इंतज़ार करते हैं। Pro आपकी सभी फ़ोटो एक साथ छाँटता है और उन्हें सीधे उनकी श्रेणियों में रख देता है, समीक्षा की ज़रूरत नहीं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Besplatna verzija drži do %lld prijedloga AI-ja na čekanju za vaš pregled. Pro razvrstava sve vaše fotografije odjednom i stavlja ih izravno u njihove kategorije, bez pregledavanja."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az ingyenes csomagban legfeljebb %lld MI-javaslat várhat az Ön ellenőrzésére. A Pro az összes fotóját egyszerre besorolja, és egyenesen a megfelelő kategóriákba teszi őket, ellenőrzés nélkül."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paket gratis menyimpan hingga %lld saran AI yang menunggu Anda tinjau. Pro memilah semua foto Anda sekaligus dan langsung memasukkannya ke kategorinya masing-masing, tanpa perlu ditinjau."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il piano gratuito tiene fino a %lld suggerimenti dell'IA in attesa della tua revisione. Pro smista tutte le tue foto in una volta e le mette direttamente nelle rispettive categorie, senza bisogno di rivederle."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料プランでは、確認待ちのAIの提案は最大%lld件までです。Proなら、すべての写真を一度に仕分けて、確認なしでそのまま各カテゴリに入れます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 플랜에서는 검토를 기다리는 AI 제안이 최대 %lld개까지 쌓여요. Pro는 모든 사진을 한 번에 분류하고, 검토 없이 바로 각 클래스에 넣어 줘요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pelan percuma menyimpan sehingga %lld cadangan AI yang menunggu semakan anda. Pro mengisih semua foto anda sekali gus dan terus memasukkannya ke dalam kategori masing-masing, tanpa perlu disemak."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratisversjonen holder opptil %lld KI-forslag klare til gjennomgang for deg. Pro sorterer alle bildene dine på én gang og legger dem rett i kategoriene sine, uten gjennomgang."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De gratis versie houdt tot %lld AI-suggesties klaar voor jouw controle. Pro sorteert al je foto's in één keer en zet ze meteen in hun categorie, zonder controle."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "W wersji bezpłatnej na przegląd czeka naraz do %lld sugestii AI. Pro sortuje wszystkie zdjęcia od razu i umieszcza je bezpośrednio w ich kategoriach, bez przeglądania."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O plano grátis mantém até %lld sugestões da IA aguardando a sua revisão. O Pro classifica todas as suas fotos de uma vez e as coloca direto nas categorias certas, sem precisar revisar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O plano gratuito mantém até %lld sugestões da IA à espera da tua revisão. O Pro classifica todas as tuas fotos de uma vez e coloca-as diretamente nas respetivas categorias, sem precisares de rever."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planul gratuit păstrează până la %lld de sugestii AI în așteptarea verificării tale. Pro sortează toate pozele tale deodată și le pune direct în categoriile lor, fără să mai fie nevoie de verificare."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В бесплатной версии ИИ готовит для вашей проверки до %lld предложений за раз. Pro сортирует все ваши фото сразу и раскладывает их прямо по категориям — без проверки."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V bezplatnej verzii vám AI pripraví na kontrolu až %lld návrhov súčasne. Pro roztriedi všetky vaše fotky naraz a zaradí ich rovno do ich kategórií, bez nutnosti kontroly."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratisversionen håller upp till %lld AI-förslag redo för din granskning. Pro sorterar alla dina bilder på en gång och lägger dem direkt i sina kategorier, utan granskning."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แพ็กเกจฟรีเก็บคำแนะนำจาก AI ที่รอให้คุณตรวจสอบไว้ได้สูงสุด %lld รายการ ส่วน Pro คัดแยกรูปภาพทั้งหมดของคุณได้ในครั้งเดียว และใส่ลงหมวดหมู่ให้โดยตรงโดยไม่ต้องตรวจสอบ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz plan, incelemenizi bekleyen en fazla %lld YZ önerisi tutar. Pro ise tüm fotoğraflarınızı tek seferde sınıflandırır ve inceleme gerekmeden doğrudan kategorilerine yerleştirir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У безкоштовній версії ШІ готує для вашої перевірки до %lld пропозицій за раз. Pro сортує всі ваші фото одразу й розкладає їх безпосередньо по категоріях — без перевірки."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gói miễn phí giữ tối đa %lld gợi ý của AI chờ bạn duyệt. Pro phân loại tất cả ảnh của bạn cùng lúc và đưa thẳng vào danh mục tương ứng, không cần duyệt."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免费版最多同时保留 %lld 条待你审核的 AI 建议。Pro 可一次分类全部照片，并直接放入对应类别，无需审核。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免費方案最多同時保留 %lld 則待你審核的 AI 建議。Pro 可一次分類所有照片，並直接放入對應類別，無需審核。"
-          }
-        }
-      }
-    },
     "The google/embeddinggemma-2 model turns each photo into an embedding and compares it with the samples you sorted. Everything runs on your device." : {
       "localizations" : {
         "ar" : {
@@ -57863,214 +56886,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "模型檔案已損毀，請重新下載。"
-          }
-        }
-      }
-    },
-    "The more you review, the smarter it gets" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كلما راجعت أكثر، أصبح أذكى"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Com més revises, més intel·ligent es torna"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čím víc kontrolujete, tím je AI chytřejší"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jo mere du gennemgår, jo klogere bliver den"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je mehr du prüfst, desto schlauer wird die KI"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Όσο περισσότερο ελέγχετε, τόσο πιο έξυπνο γίνεται"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuanto más revisas, más inteligente se vuelve"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuanto más revisas, más inteligente se vuelve"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mitä enemmän tarkistat, sitä fiksummaksi se tulee"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plus vous vérifiez, plus elle devient intelligente"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ככל שבודקים יותר, הוא נעשה חכם יותר"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आप जितनी समीक्षा करेंगे, यह उतना स्मार्ट होगा"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Što više pregledavate, AI postaje pametniji"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minél többet ellenőriz, annál okosabb lesz"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Makin sering Anda meninjau, makin pintar AI-nya"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Più rivedi, più diventa intelligente"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "確認するほど賢くなります"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "검토할수록 더 똑똑해져요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lebih banyak anda semak, lebih pintar jadinya"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jo mer du gjennomgår, desto smartere blir den"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoe meer je controleert, hoe slimmer het wordt"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Im więcej sprawdzasz, tym lepiej działa AI"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quanto mais você revisa, mais inteligente ela fica"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quanto mais revês, mais inteligente fica"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cu cât verifici mai mult, cu atât devine mai inteligent"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Чем больше проверок, тем умнее ИИ"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čím viac kontrolujete, tým je AI múdrejšia"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ju mer du granskar, desto smartare blir den"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ยิ่งตรวจสอบมาก ยิ่งฉลาดขึ้น"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İnceledikçe daha akıllı hâle gelir"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Що більше перевірок, то розумніший ШІ"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Càng duyệt nhiều, AI càng thông minh"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "审核越多，越聪明"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "審核越多，越聰明"
           }
         }
       }

@@ -15,7 +15,7 @@ struct PaywallView: View {
         [
             ("nosign", String(localized: "No ads"), String(localized: "Swipe through your photos without interruptions.")),
             ("square.grid.3x3.fill", String(localized: "Unlimited classes"), String(localized: "The free plan includes up to \(AppConfig.Free.maxClasses) classes.")),
-            ("sparkles", String(localized: "Unlimited auto-sorting"), String(localized: "The free plan keeps up to \(AppConfig.Free.maxPendingReview) AI picks waiting for your review. Pro sorts all your photos at once and puts them straight into their classes, no review needed.")),
+            ("sparkles", String(localized: "Unlimited auto-sorting"), String(localized: "The free plan auto-sorts up to \(AppConfig.Free.firstDayAutoSortLimit) photos on the first day, then \(AppConfig.Free.dailyAutoSortLimit) a day. Pro sorts all your photos at once.")),
             ("bolt.batteryblock.fill", String(localized: "Background sorting while charging"), String(localized: "Your remaining photos get sorted overnight while your phone charges.")),
         ]
     }

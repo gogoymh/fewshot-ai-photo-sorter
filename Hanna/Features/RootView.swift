@@ -71,11 +71,6 @@ struct MainTabView: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: tutorial.isRunning)
-        .onChange(of: tab) { _, newTab in
-            if newTab == .review, engine.pendingReviewCount < 10 {
-                engine.start()
-            }
-        }
         // 단계마다 설명할 화면이 있는 탭으로 넘어간다.
         .onChange(of: tutorial.index) { _, _ in
             if let step = tutorial.step { tab = step.tab }

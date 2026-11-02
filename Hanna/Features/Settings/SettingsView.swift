@@ -72,7 +72,8 @@ struct SettingsView: View {
                                 Label("Auto-sort now", systemImage: "sparkles")
                             }
                         }
-                        .disabled(!engine.isRunning && !engine.canRun)
+                        // 무료 플랜에서 오늘 한도를 다 썼으면 눌러도 분류하지 않으므로 끈다.
+                        .disabled(!engine.isRunning && (!engine.canRun || engine.autoSortsLeftToday == 0))
                         Button("Delete Model", role: .destructive) { confirmDeleteModel = true }
                     }
                 } header: {
@@ -95,13 +96,15 @@ struct SettingsView: View {
 
                 Section("Statistics") {
                     LabeledContent("Sorted photos", value: labeledTotal.formatted())
-                    // 무료 플랜은 검토 대기 한도를 함께 보여 준다.
-                    LabeledContent(
-                        "Waiting for review",
-                        value: purchases.isPro
-                            ? engine.pendingReviewCount.formatted()
-                            : "\(engine.pendingReviewCount.formatted()) / \(AppConfig.Free.maxPendingReview.formatted())"
-                    )
+                    // 무료 플랜은 오늘 AI가 자동으로 분류한 장수를 하루 한도와 함께 보여 준다.
+                    if engine.autoSortsLeftToday != nil {
+                        LabeledContent(
+                            "Auto-sorted today",
+                            value: "\(engine.autoSortedToday.formatted()) / \(engine.freeAutoSortLimit.formatted())"
+                        )
+                        .accessibilityIdentifier("settings.autoSortedToday")
+                    }
+                    LabeledContent("Waiting for review", value: engine.pendingReviewCount.formatted())
                     if let accuracy = stats?.accuracy {
                         LabeledContent("Recent review accuracy", value: accuracy.formatted(.percent.precision(.fractionLength(0))))
                     }
