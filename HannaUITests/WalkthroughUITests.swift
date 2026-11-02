@@ -19,6 +19,9 @@ final class WalkthroughUITests: XCTestCase {
     private var consentHandled = false
 
     private var language: String { environment["HANNA_UI_LANG"] ?? "en" }
+    /// HANNA_UI_REWARDED 확인에서 쓸 무료 한도. 개발 빌드는 -freeAutoSortLimit로 줄이고,
+    /// Release 빌드(옵션이 없다)는 첫날이 지난 것으로 설정해 하루 한도(10)로 확인한다.
+    private var freeLimit: Int { Int(environment["HANNA_UI_FREE_LIMIT"] ?? "") ?? 5 }
     private var classIndices: [Int] {
         (environment["HANNA_UI_CLASSES"] ?? "3,6,7").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
     }
@@ -36,7 +39,7 @@ final class WalkthroughUITests: XCTestCase {
             app.launchArguments.append("-disableAds")
         }
         if environment["HANNA_UI_REWARDED"] == "1" {
-            app.launchArguments += ["-freeAutoSortLimit", "5"]
+            app.launchArguments += ["-freeAutoSortLimit", "\(freeLimit)"]
         }
     }
 
@@ -145,6 +148,8 @@ final class WalkthroughUITests: XCTestCase {
         XCTAssertTrue(rewarded.exists, "한도에 닿으면 보상형 광고 버튼이 나와야 한다")
         screenshot("sort-limit-rewarded")
         rewarded.tap()
+        Thread.sleep(forTimeInterval: 2)
+        screenshot("rewarded-tapped")
 
         // Google 테스트 보상형 광고: 광고가 뜬 뒤 끝까지 기다렸다가 닫기 버튼을 누른다. 광고가 닫히면 분류 칩이 다시 눌린다.
         let chips = app.buttons["chip.0"]
@@ -160,7 +165,7 @@ final class WalkthroughUITests: XCTestCase {
         }
         screenshot("after-rewarded-ad")
         tab(4)
-        XCTAssertTrue(waitForAutoSorted(moreThan: 5, timeout: 240), "광고를 본 뒤에는 AI가 한도(5장)보다 더 분류해야 한다")
+        XCTAssertTrue(waitForAutoSorted(moreThan: freeLimit, timeout: 240), "광고를 본 뒤에는 AI가 한도보다 더 분류해야 한다")
         screenshot("settings-after-rewarded")
         tab(0)
         Thread.sleep(forTimeInterval: 1)
@@ -328,6 +333,12 @@ final class WalkthroughUITests: XCTestCase {
 
     /// 광고 동의(UMP) 웹뷰 메시지가 떠 있으면 첫 버튼(계속)을 누르고, 이어지는 시스템 알림도 닫는다.
     private func dismissInterruptions() {
+        // Release 빌드: AdMob 콘솔의 추적 안내 메시지('Continue')가 ATT 창보다 먼저 뜬다.
+        let explainer = app.buttons.matching(NSPredicate(format: "label == 'Continue' AND identifier != 'onboarding.primary'")).firstMatch
+        if explainer.exists, explainer.isHittable {
+            explainer.tap()
+            dismissSystemAlerts(wait: 4)
+        }
         // 광고 카드 안에도 웹뷰가 있을 수 있으므로 동의 메시지는 한 번만 처리한다.
         let consent = app.webViews.firstMatch
         if !consentHandled, consent.waitForExistence(timeout: 1),

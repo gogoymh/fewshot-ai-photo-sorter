@@ -3,6 +3,7 @@ import Foundation
 import GoogleMobileAds
 import Observation
 import OSLog
+import StoreKit
 import UIKit
 import UserMessagingPlatform
 
@@ -51,6 +52,7 @@ final class AdManager: NSObject {
         _ = await MobileAds.shared.start()
         isStarted = true
         preload()
+        showsErrorDetail = await Self.isTestBuild()
     }
 
     /// 사진 카드 한 장을 넘겼을 때 (분류·검토 탭 공통)
@@ -72,9 +74,14 @@ final class AdManager: NSObject {
         case rewarded
         /// 보상을 받기 전에 닫았다.
         case closedEarly
-        /// 보여 줄 광고를 불러오지 못했다. (네트워크, 광고 없음 등)
+        /// 광고를 불러오거나 띄우지 못했다. (네트워크, 광고 없음 등)
         case unavailable
     }
+
+    /// 마지막으로 보상형 광고를 보여 주지 못한 이유. TestFlight·개발 빌드에서만 안내 창에 함께 보여 준다.
+    private(set) var lastRewardedError: String?
+    /// 광고 오류 내용을 사용자에게 보여 줘도 되는 빌드인지 (TestFlight, Xcode 개발 빌드)
+    private(set) var showsErrorDetail = false
 
     /// 보상형 광고를 불러오거나 보여 주는 중
     private(set) var isShowingRewarded = false
@@ -82,6 +89,8 @@ final class AdManager: NSObject {
     @ObservationIgnored private var rewardedLoad: Task<Void, Never>?
     @ObservationIgnored private var rewardedDismissal: CheckedContinuation<Void, Never>?
     @ObservationIgnored private var rewardEarned = false
+    @ObservationIgnored private var rewardedPresentFailed = false
+    @ObservationIgnored private var rewardedDidPresent = false
 
     /// 보상형 광고를 제안할 수 있는지. 광고 동의가 없거나 광고를 끈 개발 빌드에서는 SDK가 시작되지 않아 버튼을 숨긴다.
     var canOfferRewarded: Bool { isStarted }
@@ -89,11 +98,15 @@ final class AdManager: NSObject {
     /// 보상형 광고를 미리 불러 둔다. 무료 한도를 다 쓴 사용자가 버튼을 누르면 바로 보여 주기 위해서다.
     func preloadRewarded() {
         guard isStarted, rewardedAd == nil, rewardedLoad == nil else { return }
+        let unitID = AppConfig.Ads.rewardedAdUnitID
+        logger.info("보상형 광고 로드 시작 \(unitID)")
         rewardedLoad = Task {
             do {
-                rewardedAd = try await RewardedAd.load(with: AppConfig.Ads.rewardedAdUnitID, request: Request())
+                rewardedAd = try await RewardedAd.load(with: unitID, request: Request())
+                logger.info("보상형 광고 로드 완료")
             } catch {
                 logger.error("보상형 광고 로드 실패: \(error.localizedDescription)")
+                lastRewardedError = error.localizedDescription
             }
             rewardedLoad = nil
         }
@@ -103,24 +116,56 @@ final class AdManager: NSObject {
     func showRewarded() async -> RewardedResult {
         guard isStarted, !isShowingRewarded else { return .unavailable }
         isShowingRewarded = true
+        lastRewardedError = nil
         defer {
             isShowingRewarded = false
             preloadRewarded()
         }
         if rewardedAd == nil {
             preloadRewarded()
-            await rewardedLoad?.value
-        }
-        guard let ad = rewardedAd, let root = Self.topViewController() else { return .unavailable }
-        rewardedAd = nil
-        rewardEarned = false
-        ad.fullScreenContentDelegate = self
-        await withCheckedContinuation { continuation in
-            rewardedDismissal = continuation
-            ad.present(from: root) { [weak self] in
-                self?.rewardEarned = true
+            // 광고 서버 응답이 늦으면 버튼이 계속 돌기만 하므로 15초까지만 기다린다.
+            let deadline = ContinuousClock.now + .seconds(15)
+            while rewardedAd == nil, rewardedLoad != nil, ContinuousClock.now < deadline {
+                try? await Task.sleep(for: .milliseconds(200))
             }
         }
+        guard let ad = rewardedAd else {
+            logger.error("보여 줄 보상형 광고가 없다")
+            if lastRewardedError == nil { lastRewardedError = "The ad took too long to load." }
+            return .unavailable
+        }
+        rewardedAd = nil
+        // 띄울 화면은 SDK가 앱의 맨 위 화면을 찾아 고른다. (SwiftUI 앱에서 Google이 권하는 방식)
+        do {
+            try ad.canPresent(from: nil)
+        } catch {
+            logger.error("보상형 광고를 띄울 수 없다: \(error.localizedDescription)")
+            lastRewardedError = error.localizedDescription
+            return .unavailable
+        }
+        rewardEarned = false
+        rewardedPresentFailed = false
+        rewardedDidPresent = false
+        ad.fullScreenContentDelegate = self
+        logger.info("보상형 광고 표시")
+        await withCheckedContinuation { continuation in
+            rewardedDismissal = continuation
+            ad.present(from: nil) { [weak self] in
+                self?.rewardEarned = true
+            }
+            // SDK가 뜨지도, 실패를 알리지도 않으면 버튼이 로딩 상태로 멈춘다. 8초 안에 뜨지 않으면 실패로 끝낸다.
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(8))
+                guard let self, !self.rewardedDidPresent, self.rewardedDismissal != nil else { return }
+                self.logger.error("보상형 광고가 8초 안에 뜨지 않았다")
+                self.rewardedPresentFailed = true
+                self.lastRewardedError = "The ad did not appear."
+                self.finishRewarded()
+            }
+        }
+        logger.info("보상형 광고 닫힘: 보상 \(self.rewardEarned), 표시 실패 \(self.rewardedPresentFailed)")
+        // 광고를 띄우지 못했으면 사용자가 아무 반응 없이 버튼만 누른 셈이므로 다시 시도하라고 알린다.
+        if rewardedPresentFailed { return .unavailable }
         return rewardEarned ? .rewarded : .closedEarly
     }
 
@@ -179,6 +224,18 @@ final class AdManager: NSObject {
         self.loader = loader
     }
 
+    /// TestFlight나 Xcode로 설치한 빌드인지. App Store 빌드에서는 광고 오류 내용을 보여 주지 않는다.
+    private static func isTestBuild() async -> Bool {
+        guard case .verified(let transaction)? = try? await AppTransaction.shared else {
+            #if DEBUG
+            return true
+            #else
+            return false
+            #endif
+        }
+        return transaction.environment != .production
+    }
+
     /// 앱이 활성 상태가 아닐 때 ATT를 요청하면 창이 뜨지 않고 그대로 끝난다. (실행 직후, 다른 시스템 창이 닫히는 중 등)
     private static func waitUntilActive() async {
         while UIApplication.shared.applicationState != .active, !Task.isCancelled {
@@ -214,12 +271,18 @@ extension AdManager: NativeAdLoaderDelegate {
 }
 
 extension AdManager: FullScreenContentDelegate {
+    func adWillPresentFullScreenContent(_ ad: any FullScreenPresentingAd) {
+        rewardedDidPresent = true
+    }
+
     func adDidDismissFullScreenContent(_ ad: any FullScreenPresentingAd) {
         finishRewarded()
     }
 
     func ad(_ ad: any FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: any Error) {
         logger.error("보상형 광고 표시 실패: \(error.localizedDescription)")
+        rewardedPresentFailed = true
+        lastRewardedError = error.localizedDescription
         finishRewarded()
     }
 }

@@ -509,6 +509,11 @@ private struct EngineStatusBanner: View {
         }
         .alert("No ad is available right now. Try again in a moment.", isPresented: $showsNoAd) {
             Button("OK") {}
+        } message: {
+            // TestFlight·개발 빌드에서만 실패 이유를 보여 줘서 기기에서 생긴 문제를 확인할 수 있게 한다.
+            if ads.showsErrorDetail, let detail = ads.lastRewardedError {
+                Text(verbatim: detail)
+            }
         }
     }
 
