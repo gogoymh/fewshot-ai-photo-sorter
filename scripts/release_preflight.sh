@@ -25,6 +25,7 @@ RELEASE_SETTINGS=$(xcodebuild -project Hanna.xcodeproj -scheme Hanna -configurat
 release_setting() { echo "$RELEASE_SETTINGS" | awk -F' = ' -v key="$1" '$1 ~ "^ +"key"$" {print $2; exit}'; }
 GAD_APP=$(release_setting GAD_APPLICATION_ID)
 GAD_UNIT=$(release_setting GAD_NATIVE_AD_UNIT_ID)
+GAD_REWARDED=$(release_setting GAD_REWARDED_AD_UNIT_ID)
 if [[ "$GAD_APP" == ca-app-pub-*~* && "$GAD_APP" != *3940256099942544* ]]; then
   ok "AdMob 앱 ID (Release) $GAD_APP"
 else
@@ -34,6 +35,11 @@ if [[ "$GAD_UNIT" == ca-app-pub-*/* && "$GAD_UNIT" != *3940256099942544* ]]; the
   ok "AdMob 네이티브 광고 단위 ID (Release) $GAD_UNIT"
 else
   fail "Release 빌드의 네이티브 광고 단위 ID가 아직 테스트 값이다 (Config/App.xcconfig의 GAD_NATIVE_AD_UNIT_ID[config=Release])"
+fi
+if [[ "$GAD_REWARDED" == ca-app-pub-*/* && "$GAD_REWARDED" != *3940256099942544* ]]; then
+  ok "AdMob 보상형 광고 단위 ID (Release) $GAD_REWARDED"
+else
+  fail "Release 빌드의 보상형 광고 단위 ID가 아직 테스트 값이다 (Config/App.xcconfig의 GAD_REWARDED_AD_UNIT_ID[config=Release])"
 fi
 VERSION=$(grep -m1 "MARKETING_VERSION" Hanna.xcodeproj/project.pbxproj | sed 's/.*= \(.*\);/\1/')
 BUILD=$(grep -m1 "CURRENT_PROJECT_VERSION" Hanna.xcodeproj/project.pbxproj | sed 's/.*= \(.*\);/\1/')

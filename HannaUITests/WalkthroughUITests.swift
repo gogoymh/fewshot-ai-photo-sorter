@@ -10,6 +10,8 @@ import XCTest
 ///   (보관함에 최신 사진부터 이 순서로 사진을 넣어 둔 경우에만 의미가 있다. scripts/screenshots.sh 참고)
 /// - HANNA_SCREENSHOT_DIR: 스크린샷 PNG를 저장할 폴더
 /// - HANNA_UI_NO_ADS=1: 광고와 광고 동의 창을 띄우지 않는다 (스토어 스크린샷용, 개발 빌드에서만 동작)
+/// - HANNA_UI_REWARDED=1: 무료 한도를 5장으로 줄이고(개발 빌드의 -freeAutoSortLimit), 한도에 닿으면 보상형 테스트 광고를 끝까지 본 뒤
+///   AI가 더 분류하는지 확인한다. HANNA_UI_LABEL=1과 함께 쓰고, 광고가 나와야 하므로 HANNA_UI_NO_ADS는 쓰지 않는다.
 final class WalkthroughUITests: XCTestCase {
     private let environment = ProcessInfo.processInfo.environment
     private var app: XCUIApplication!
@@ -32,6 +34,9 @@ final class WalkthroughUITests: XCTestCase {
         ]
         if environment["HANNA_UI_NO_ADS"] == "1" {
             app.launchArguments.append("-disableAds")
+        }
+        if environment["HANNA_UI_REWARDED"] == "1" {
+            app.launchArguments += ["-freeAutoSortLimit", "5"]
         }
     }
 
@@ -71,6 +76,13 @@ final class WalkthroughUITests: XCTestCase {
             for step in 0..<(5 * classIndices.count) {
                 dismissInterruptions()
                 let chip = app.buttons["chip.\(step % classIndices.count)"]
+                if !chip.waitForExistence(timeout: 3) {
+                    // 광고를 켠 실행에서는 사진 12장마다 광고 카드가 나오고 그동안 칩이 숨는다. 위로 넘기고 다시 찾는다.
+                    screenshot("sort-no-chips")
+                    swipeUpOnCard()
+                    Thread.sleep(forTimeInterval: 1)
+                    dismissInterruptions()
+                }
                 XCTAssertTrue(chip.waitForExistence(timeout: 5))
                 chip.tap()
                 Thread.sleep(forTimeInterval: 0.7)
@@ -84,13 +96,17 @@ final class WalkthroughUITests: XCTestCase {
                 Thread.sleep(forTimeInterval: 0.7)
             }
             screenshot("sort-after-skips")
-            // 무료 플랜 첫날: AI가 하루 한도(10장)보다 많이, 첫날 한도까지 바로 클래스로 확정한다.
-            tab(4)
-            XCTAssertTrue(waitForAutoSorted(moreThan: 10, timeout: 300), "첫날에는 AI가 10장보다 많이 자동 분류해야 한다")
-            screenshot("settings-after-auto")
-            tab(0)
-            Thread.sleep(forTimeInterval: 1)
-            screenshot("sort-after-auto")
+            if environment["HANNA_UI_REWARDED"] == "1" {
+                checkRewardedAd()
+            } else {
+                // 무료 플랜 첫날: AI가 하루 한도(10장)보다 많이, 첫날 한도까지 바로 클래스로 확정한다.
+                tab(4)
+                XCTAssertTrue(waitForAutoSorted(moreThan: 10, timeout: 300), "첫날에는 AI가 10장보다 많이 자동 분류해야 한다")
+                screenshot("settings-after-auto")
+                tab(0)
+                Thread.sleep(forTimeInterval: 1)
+                screenshot("sort-after-auto")
+            }
         }
         dismissInterruptions()
 
@@ -116,6 +132,39 @@ final class WalkthroughUITests: XCTestCase {
             Thread.sleep(forTimeInterval: 2)
             screenshot("paywall")
         }
+    }
+
+    /// 한도(5장)에 닿으면 분류 탭 배너에 보상형 광고 버튼이 나오고, 광고를 끝까지 보면 AI가 더 분류한다.
+    private func checkRewardedAd() {
+        let rewarded = app.buttons["status.rewarded"]
+        let deadline = Date().addingTimeInterval(300)
+        while !rewarded.exists, Date() < deadline {
+            dismissInterruptions()
+            Thread.sleep(forTimeInterval: 2)
+        }
+        XCTAssertTrue(rewarded.exists, "한도에 닿으면 보상형 광고 버튼이 나와야 한다")
+        screenshot("sort-limit-rewarded")
+        rewarded.tap()
+
+        // Google 테스트 보상형 광고: 광고가 뜬 뒤 끝까지 기다렸다가 닫기 버튼을 누른다. 광고가 닫히면 분류 칩이 다시 눌린다.
+        let chips = app.buttons["chip.0"]
+        Thread.sleep(forTimeInterval: 6)
+        screenshot("rewarded-ad")
+        // 영상이 끝나 보상이 주어질 때까지 기다린다. 그 전에 닫으면 보상을 받지 못한다.
+        Thread.sleep(forTimeInterval: 34)
+        let adDeadline = Date().addingTimeInterval(90)
+        while Date() < adDeadline, !chips.isHittable {
+            // 보상이 주어지면 오른쪽 위에 'Reward granted ✕'가 나온다. 웹으로 그린 광고라 접근성 요소로 찾을 수 없어 ✕ 위치를 누른다.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.945, dy: 0.09)).tap()
+            Thread.sleep(forTimeInterval: 4)
+        }
+        screenshot("after-rewarded-ad")
+        tab(4)
+        XCTAssertTrue(waitForAutoSorted(moreThan: 5, timeout: 240), "광고를 본 뒤에는 AI가 한도(5장)보다 더 분류해야 한다")
+        screenshot("settings-after-rewarded")
+        tab(0)
+        Thread.sleep(forTimeInterval: 1)
+        screenshot("sort-after-rewarded")
     }
 
     /// 설정의 '오늘 자동 분류 N / 한도' 값이 기준보다 커질 때까지 기다린다. (통계는 설정 아래쪽에 있어 스크롤한다)

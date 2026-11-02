@@ -42,6 +42,27 @@ final class AppSettings {
         didSet { defaults.set(firstAutoSortDay, forKey: Keys.firstAutoSortDay) }
     }
 
+    /// 보상형 광고로 늘린 자동 분류 장수와 그 날짜 (그날 0시). 날이 바뀌면 0부터 다시 센다.
+    var rewardedAutoSortsDay: Date? {
+        didSet { defaults.set(rewardedAutoSortsDay, forKey: Keys.rewardedDay) }
+    }
+    var rewardedAutoSortsCount: Int {
+        didSet { defaults.set(rewardedAutoSortsCount, forKey: Keys.rewardedCount) }
+    }
+
+    /// 오늘 보상형 광고로 늘린 자동 분류 장수
+    func rewardedAutoSorts(on now: Date = .now, calendar: Calendar = .current) -> Int {
+        guard let day = rewardedAutoSortsDay, calendar.isDate(day, inSameDayAs: now) else { return 0 }
+        return rewardedAutoSortsCount
+    }
+
+    /// 보상형 광고를 끝까지 봤을 때 오늘 한도를 늘린다.
+    func addRewardedAutoSorts(_ count: Int, on now: Date = .now, calendar: Calendar = .current) {
+        let total = rewardedAutoSorts(on: now, calendar: calendar) + count
+        rewardedAutoSortsDay = calendar.startOfDay(for: now)
+        rewardedAutoSortsCount = total
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
@@ -52,6 +73,8 @@ final class AppSettings {
         hasIntroducedAds = defaults.bool(forKey: Keys.adsIntroduced)
         seenTutorialVersion = defaults.integer(forKey: Keys.tutorialVersion)
         firstAutoSortDay = defaults.object(forKey: Keys.firstAutoSortDay) as? Date
+        rewardedAutoSortsDay = defaults.object(forKey: Keys.rewardedDay) as? Date
+        rewardedAutoSortsCount = defaults.integer(forKey: Keys.rewardedCount)
         // 예전 버전의 하루 자동 분류 사용량 기록은 더 이상 쓰지 않는다.
         defaults.removeObject(forKey: "autoClassifiedDay")
         defaults.removeObject(forKey: "autoClassifiedCount")
@@ -65,5 +88,7 @@ final class AppSettings {
         static let adsIntroduced = "hasIntroducedAds"
         static let tutorialVersion = "seenTutorialVersion"
         static let firstAutoSortDay = "firstAutoSortDay"
+        static let rewardedDay = "rewardedAutoSortsDay"
+        static let rewardedCount = "rewardedAutoSortsCount"
     }
 }

@@ -452,10 +452,13 @@ private struct ActivationBanner: View {
 /// 자동 분류 진행 상태 + 검수 대기 수 + 무료 플랜의 하루 한도
 private struct EngineStatusBanner: View {
     var stats: LabelStore.ReviewStats?
-    /// 무료 플랜에서 오늘 한도를 다 쓰면 무제한 자동 분류(Pro)로 안내하는 버튼을 보여 준다.
+    /// 무료 플랜에서 오늘 한도를 다 쓰면 무제한 자동 분류(Pro)로 안내하는 버튼과,
+    /// 보상형 광고를 보고 더 분류하는 버튼을 보여 준다.
     var onUpgrade: (() -> Void)?
 
     @Environment(ClassificationEngine.self) private var engine
+    @Environment(AdManager.self) private var ads
+    @State private var showsNoAd = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -493,10 +496,56 @@ private struct EngineStatusBanner: View {
                         upgradeButton(onUpgrade)
                     }
                 }
+                if canWatchAd {
+                    rewardedButton
+                }
             }
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
+        // 버튼이 보이면 광고를 미리 불러 두어 누르자마자 보여 준다.
+        .task(id: canWatchAd) {
+            if canWatchAd { ads.preloadRewarded() }
+        }
+        .alert("No ad is available right now. Try again in a moment.", isPresented: $showsNoAd) {
+            Button("OK") {}
+        }
+    }
+
+    /// 한도 때문에 멈췄을 때만 광고를 제안한다. 분류할 사진이 남아 있지 않아 멈췄다면 광고를 봐도 더 분류할 것이 없다.
+    private var canWatchAd: Bool {
+        isFreeLimitReached && engine.lastStopReason == .dailyLimitReached && ads.canOfferRewarded
+    }
+
+    /// 사용자가 눌렀을 때만 보상형 광고를 보여 준다. 끝까지 보면 오늘 한도가 늘고 AI가 바로 이어서 분류한다.
+    private var rewardedButton: some View {
+        Button {
+            Task { await watchAd() }
+        } label: {
+            HStack(spacing: 8) {
+                if ads.isShowingRewarded {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Image(systemName: "play.rectangle")
+                }
+                Text("Watch an ad to sort \(AppConfig.Free.rewardedAutoSorts) more photos")
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.ruleCompact)
+        .disabled(ads.isShowingRewarded)
+        .accessibilityIdentifier("status.rewarded")
+    }
+
+    private func watchAd() async {
+        switch await ads.showRewarded() {
+        case .rewarded: engine.grantRewardedAutoSorts()
+        case .closedEarly: break
+        case .unavailable: showsNoAd = true
+        }
     }
 
     private var upgradeLabel: some View {

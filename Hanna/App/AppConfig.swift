@@ -33,6 +33,15 @@ nonisolated enum AppConfig {
             return value
         }
 
+        /// Google 공식 테스트 보상형 광고 단위. Info.plist 값이 비어 있을 때만 쓴다.
+        static let testRewardedAdUnitID = "ca-app-pub-3940256099942544/1712485313"
+
+        static var rewardedAdUnitID: String {
+            let value = Bundle.main.object(forInfoDictionaryKey: "HannaRewardedAdUnitID") as? String
+            guard let value, !value.isEmpty, !value.hasPrefix("$(") else { return testRewardedAdUnitID }
+            return value
+        }
+
         /// 사진 카드 몇 장마다 광고 카드를 끼워 넣을지
         static let cardInterval = 12
         /// 미리 로드해 둘 네이티브 광고 수
@@ -47,8 +56,16 @@ nonisolated enum AppConfig {
         /// AI가 처음 자동 분류한 날의 한도. 직접 분류한 몇 장보다 AI가 훨씬 많이 정리하는 것을 첫날 보여 준다.
         static let firstDayAutoSortLimit = 100
 
-        /// 오늘의 무료 자동 분류 한도. 아직 자동 분류한 적이 없거나 처음 자동 분류한 날이면 첫날 한도를 쓴다.
+        /// 보상형 광고를 한 번 끝까지 보면 오늘 더 자동 분류하는 장수. 하루에 볼 수 있는 횟수는 제한하지 않는다.
+        static let rewardedAutoSorts = 20
+
+        /// 오늘의 무료 자동 분류 한도 (광고 보상 제외). 아직 자동 분류한 적이 없거나 처음 자동 분류한 날이면 첫날 한도를 쓴다.
         static func autoSortLimit(firstAutoSortDay: Date?, now: Date = .now, calendar: Calendar = .current) -> Int {
+            #if DEBUG
+            // 개발 빌드 확인용: 한도에 닿는 상황을 사진 몇 장으로 만든다. (-freeAutoSortLimit 5)
+            let override = UserDefaults.standard.integer(forKey: "freeAutoSortLimit")
+            if override > 0 { return override }
+            #endif
             guard let firstAutoSortDay, !calendar.isDate(firstAutoSortDay, inSameDayAs: now) else {
                 return firstDayAutoSortLimit
             }

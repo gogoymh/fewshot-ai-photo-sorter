@@ -91,9 +91,17 @@ final class ClassificationEngine {
         return counts
     }
 
-    /// 오늘의 무료 자동 분류 한도 (AI가 처음 자동 분류한 날은 `AppConfig.Free.firstDayAutoSortLimit`)
+    /// 오늘의 무료 자동 분류 한도. AI가 처음 자동 분류한 날은 `AppConfig.Free.firstDayAutoSortLimit`,
+    /// 보상형 광고를 볼 때마다 `AppConfig.Free.rewardedAutoSorts`장씩 늘어난다.
     var freeAutoSortLimit: Int {
-        AppConfig.Free.autoSortLimit(firstAutoSortDay: settings.firstAutoSortDay)
+        AppConfig.Free.autoSortLimit(firstAutoSortDay: settings.firstAutoSortDay) + settings.rewardedAutoSorts()
+    }
+
+    /// 무료 플랜: 보상형 광고를 끝까지 보면 오늘 한도를 늘리고 바로 이어서 분류한다.
+    func grantRewardedAutoSorts() {
+        settings.addRewardedAutoSorts(AppConfig.Free.rewardedAutoSorts)
+        updateCounts()
+        start()
     }
 
     /// 무료 플랜에서 오늘 더 자동으로 확정할 수 있는 장수. Pro는 nil (한도 없음).

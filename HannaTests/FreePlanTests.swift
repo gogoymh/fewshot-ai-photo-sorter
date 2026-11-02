@@ -84,3 +84,26 @@ struct FreePlanLimitTests {
         #expect(AppConfig.Free.autoSortLimit(firstAutoSortDay: .distantPast, now: now, calendar: calendar) == daily)
     }
 }
+
+/// 보상형 광고: 볼 때마다 오늘 한도가 늘고, 날이 바뀌면 다시 0부터
+struct RewardedAutoSortTests {
+    private let calendar = Calendar(identifier: .gregorian)
+
+    @Test func rewardsAddUpTodayAndResetTomorrow() throws {
+        let settings = AppSettings(defaults: UserDefaults(suiteName: "test-\(UUID().uuidString)")!)
+        let morning = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 2, hour: 9)))
+        let night = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 2, hour: 23)))
+        let tomorrow = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 3, hour: 8)))
+        let bonus = AppConfig.Free.rewardedAutoSorts
+
+        #expect(settings.rewardedAutoSorts(on: morning, calendar: calendar) == 0)
+        settings.addRewardedAutoSorts(bonus, on: morning, calendar: calendar)
+        settings.addRewardedAutoSorts(bonus, on: night, calendar: calendar)
+        // 하루에 볼 수 있는 횟수는 제한하지 않는다.
+        #expect(settings.rewardedAutoSorts(on: night, calendar: calendar) == bonus * 2)
+        // 다음 날에는 남은 보상이 이어지지 않는다.
+        #expect(settings.rewardedAutoSorts(on: tomorrow, calendar: calendar) == 0)
+        settings.addRewardedAutoSorts(bonus, on: tomorrow, calendar: calendar)
+        #expect(settings.rewardedAutoSorts(on: tomorrow, calendar: calendar) == bonus)
+    }
+}

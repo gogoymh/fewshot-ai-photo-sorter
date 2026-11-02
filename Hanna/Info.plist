@@ -10,6 +10,8 @@
 	<string>$(GAD_APPLICATION_ID)</string>
 	<key>HannaNativeAdUnitID</key>
 	<string>$(GAD_NATIVE_AD_UNIT_ID)</string>
+	<key>HannaRewardedAdUnitID</key>
+	<string>$(GAD_REWARDED_AD_UNIT_ID)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>

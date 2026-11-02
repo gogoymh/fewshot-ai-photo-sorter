@@ -6,9 +6,10 @@ import OSLog
 import UIKit
 import UserMessagingPlatform
 
-/// Google AdMob 네이티브 광고 관리.
+/// Google AdMob 광고 관리: 사진 사이의 네이티브 광고, 무료 한도를 늘리는 보상형 광고.
 ///
 /// 순서: UMP 동의(유럽 등) → ATT 권한 → SDK 시작 → 네이티브 광고 미리 로드.
+/// 보상형 광고는 사용자가 버튼을 눌렀을 때만 보여 준다. (분류 중에 저절로 뜨는 광고는 AdMob 정책 위반)
 /// Pro 사용자는 아무것도 하지 않는다.
 @Observable
 final class AdManager: NSObject {
@@ -64,6 +65,70 @@ final class AdManager: NSObject {
         return ad
     }
 
+    // MARK: - 보상형 광고
+
+    enum RewardedResult {
+        /// 끝까지 봐서 보상을 받았다.
+        case rewarded
+        /// 보상을 받기 전에 닫았다.
+        case closedEarly
+        /// 보여 줄 광고를 불러오지 못했다. (네트워크, 광고 없음 등)
+        case unavailable
+    }
+
+    /// 보상형 광고를 불러오거나 보여 주는 중
+    private(set) var isShowingRewarded = false
+    @ObservationIgnored private var rewardedAd: RewardedAd?
+    @ObservationIgnored private var rewardedLoad: Task<Void, Never>?
+    @ObservationIgnored private var rewardedDismissal: CheckedContinuation<Void, Never>?
+    @ObservationIgnored private var rewardEarned = false
+
+    /// 보상형 광고를 제안할 수 있는지. 광고 동의가 없거나 광고를 끈 개발 빌드에서는 SDK가 시작되지 않아 버튼을 숨긴다.
+    var canOfferRewarded: Bool { isStarted }
+
+    /// 보상형 광고를 미리 불러 둔다. 무료 한도를 다 쓴 사용자가 버튼을 누르면 바로 보여 주기 위해서다.
+    func preloadRewarded() {
+        guard isStarted, rewardedAd == nil, rewardedLoad == nil else { return }
+        rewardedLoad = Task {
+            do {
+                rewardedAd = try await RewardedAd.load(with: AppConfig.Ads.rewardedAdUnitID, request: Request())
+            } catch {
+                logger.error("보상형 광고 로드 실패: \(error.localizedDescription)")
+            }
+            rewardedLoad = nil
+        }
+    }
+
+    /// 보상형 광고를 보여 주고, 광고가 닫힐 때까지 기다린다.
+    func showRewarded() async -> RewardedResult {
+        guard isStarted, !isShowingRewarded else { return .unavailable }
+        isShowingRewarded = true
+        defer {
+            isShowingRewarded = false
+            preloadRewarded()
+        }
+        if rewardedAd == nil {
+            preloadRewarded()
+            await rewardedLoad?.value
+        }
+        guard let ad = rewardedAd, let root = Self.topViewController() else { return .unavailable }
+        rewardedAd = nil
+        rewardEarned = false
+        ad.fullScreenContentDelegate = self
+        await withCheckedContinuation { continuation in
+            rewardedDismissal = continuation
+            ad.present(from: root) { [weak self] in
+                self?.rewardEarned = true
+            }
+        }
+        return rewardEarned ? .rewarded : .closedEarly
+    }
+
+    private func finishRewarded() {
+        rewardedDismissal?.resume()
+        rewardedDismissal = nil
+    }
+
     /// 광고 카드 하나를 꺼낸다. 꺼낸 뒤 다음 광고를 미리 로드한다.
     private func takeAd() -> NativeAd? {
         guard !queue.isEmpty else { return nil }
@@ -85,6 +150,7 @@ final class AdManager: NSObject {
     func discardAll() {
         queue.removeAll()
         loadedAdCount = 0
+        rewardedAd = nil
     }
 
     private func gatherConsent() async {
@@ -144,5 +210,16 @@ extension AdManager: NativeAdLoaderDelegate {
         if queue.count < AppConfig.Ads.preloadCount, !queue.isEmpty {
             preload()
         }
+    }
+}
+
+extension AdManager: FullScreenContentDelegate {
+    func adDidDismissFullScreenContent(_ ad: any FullScreenPresentingAd) {
+        finishRewarded()
+    }
+
+    func ad(_ ad: any FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: any Error) {
+        logger.error("보상형 광고 표시 실패: \(error.localizedDescription)")
+        finishRewarded()
     }
 }
