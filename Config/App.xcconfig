@@ -18,8 +18,9 @@ GAD_NATIVE_AD_UNIT_ID = ca-app-pub-3940256099942544/3986624511
 GAD_NATIVE_AD_UNIT_ID[config=Release] = ca-app-pub-3477630608005653/6433305074
 
 // 보상형 광고 단위 ID (무료 플랜: 광고를 끝까지 보면 AI가 사진을 더 분류한다)
-// 출시 전에 AdMob 콘솔에서 만든 실제 ID를 GAD_REWARDED_AD_UNIT_ID[config=Release]로 넣는다. 없으면 출시 점검이 실패한다.
+// AdMob 광고 단위 이름: fewshot_reward. 보상 장수는 앱 코드(AppConfig.Free.rewardedAutoSorts)가 정하고 콘솔의 리워드 설정은 읽지 않는다.
 GAD_REWARDED_AD_UNIT_ID = ca-app-pub-3940256099942544/1712485313
+GAD_REWARDED_AD_UNIT_ID[config=Release] = ca-app-pub-3477630608005653/7147618342
 
 // 코드 서명 팀 (Apple Developer 계정: MINHYEONG YU)
 DEVELOPMENT_TEAM = PS484654LQ
