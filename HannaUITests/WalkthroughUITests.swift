@@ -317,6 +317,35 @@ final class WalkthroughUITests: XCTestCase {
         screenshot("viewer-far")
     }
 
+    /// 세로로 긴 사진(스크린샷)이 분류 카드에 떠 있어도 카드 위 배너의 버튼이 눌린다.
+    /// 카드 배경을 채우려고 확대한 사진이 카드 위로 넘쳐서, 'Upgrade to Pro'와 광고 보기 버튼이 눌리지 않았다(1.0 (14)).
+    /// 모델이 없는 새 설치에서 돌린다. 온보딩이 모델을 내려받기 시작하므로, 같은 배너 자리의 '다운로드 취소' 버튼으로 확인한다.
+    /// 사진 권한을 허용하고 보관함 맨 앞(최신) 사진이 세로로 긴 스크린샷일 때 돌린다.
+    func testStatusBannerAboveTallPhoto() throws {
+        app.launchArguments.append("-disableAds")
+        app.launch()
+        let primary = app.buttons["onboarding.primary"]
+        XCTAssertTrue(primary.waitForExistence(timeout: 5), "모델이 없는 새 설치여야 한다")
+        primary.tap()
+        primary.tap()
+        dismissSystemAlerts(wait: 2)
+        XCTAssertTrue(app.buttons["suggestion.0"].waitForExistence(timeout: 5))
+        app.buttons["suggestion.0"].tap()
+        app.buttons["suggestion.1"].tap()
+        primary.tap()
+        primary.tap()
+        dismissSystemAlerts(wait: 2)
+
+        let cancel = app.buttons["Cancel download"]
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10), "모델을 내려받는 중이어야 한다")
+        XCTAssertTrue(app.descendants(matching: .any)["deck.top"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1.5)
+        screenshot("tall-photo-banner")
+        cancel.tap()
+        XCTAssertTrue(app.buttons["Get"].waitForExistence(timeout: 3), "카드 위 배너의 버튼이 눌려야 한다")
+        screenshot("tall-photo-banner-after-tap")
+    }
+
     // MARK: - 도우미
 
     private func tab(_ index: Int) {

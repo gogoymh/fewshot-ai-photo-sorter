@@ -25,6 +25,9 @@ struct PhotoCardView: View {
                         .blur(radius: 28)
                         .opacity(0.55)
                         .clipped()
+                        // 카드를 채우려고 확대한 배경이라 세로로 긴 사진이면 카드 위아래로 넘친다. clipped()는 그림만 자르므로
+                        // 터치를 받지 않게 해서, 넘친 부분이 위쪽 상태 배너의 버튼을 가리지 않게 한다.
+                        .allowsHitTesting(false)
                     Image(uiImage: image)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
@@ -66,6 +69,8 @@ struct PhotoCardView: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        // clipShape()도 그림만 자른다. 카드의 드래그와 탭은 보이는 카드 안에서만 받는다.
+        .contentShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
         .shadow(color: .black.opacity(isTop ? 0.25 : 0.1), radius: isTop ? 18 : 8, y: 8)
         .onChange(of: isTop) { _, top in
             if !top { stopVideo() }
