@@ -3,7 +3,7 @@ Fewshot mengisih pustaka foto anda ke dalam kategori pilihan anda, selepas anda 
 Cara ia berfungsi
 • Leret foto anda satu demi satu dan ketik satu kategori: Makanan, Haiwan Peliharaan, Pelancongan, Dokumen atau mana-mana kategori yang anda cipta.
 • Apabila setiap kategori mempunyai beberapa contoh, AI pada iPhone anda mempelajari rupa setiap kategori dan mengisih selebihnya dalam pustaka anda.
-• Semak pilihan AI dengan meleret. Leret ke atas jika betul, atau ketik kategori lain untuk membetulkannya. Setiap semakan menjadikannya lebih tepat.
+• Pilihan AI terus masuk ke kategorinya. Jika ada yang salah, tukar kategorinya dalam tab Galeri. Setiap pembetulan menjadikannya lebih tepat.
 
 Ambil gambar terus ke dalam kategori
 Pilih kategori dalam tab Kamera dan ambil gambar dengan kamera terbina dalam. Foto anda disimpan ke pustaka dalam keadaan sudah diisih.
@@ -15,7 +15,7 @@ Berfungsi dengan app Foto
 Setiap kategori mendapat album yang sepadan dalam app Foto. Foto asal anda tidak pernah dialihkan atau dipadamkan.
 
 Percuma dan Pro
-• Percuma: sehingga 4 kategori dan sehingga 100 pilihan AI yang menunggu semakan pada satu masa. Lebih banyak tiba apabila anda menyemaknya. Iklan dipaparkan di antara foto.
+• Percuma: sehingga 4 kategori. AI mengisih sehingga 100 foto pada hari pertama dan 10 foto sehari selepas itu, dan anda boleh menonton iklan untuk mengisih 20 foto lagi. Iklan dipaparkan di antara foto.
 • Pro: kategori tanpa had, seluruh pustaka anda diisih sekali gus, pengisihan di latar belakang semasa iPhone dicas, dan tiada iklan. Pilih langganan bulanan, tahunan dengan percubaan percuma 7 hari, atau pembelian sekali untuk seumur hidup.
 
 Langganan diperbaharui secara automatik melainkan dibatalkan sekurang-kurangnya 24 jam sebelum tempoh semasa tamat. Bayaran dicaj pada Akaun Apple anda. Anda boleh mengurus atau membatalkannya pada bila-bila masa dalam seting akaun App Store anda.

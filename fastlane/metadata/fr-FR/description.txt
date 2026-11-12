@@ -3,7 +3,7 @@ Fewshot trie votre photothèque selon les catégories de votre choix. Il vous su
 Comment ça marche
 • Faites défiler vos photos une à une et touchez une catégorie : Repas, Animaux, Voyages, Documents ou toute catégorie que vous créez.
 • Dès que chaque catégorie compte quelques exemples, l’IA de votre iPhone apprend à quoi ressemble chacune d’elles et trie le reste de votre photothèque.
-• Vérifiez les choix de l’IA en balayant. Balayez vers le haut si c’est juste, ou touchez une autre catégorie pour corriger. Chaque vérification la rend plus précise.
+• Les choix de l’IA vont directement dans leurs catégories. Si l’un d’eux est faux, changez sa catégorie dans l’onglet Galerie. Chaque correction la rend plus précise.
 
 Photographiez directement dans une catégorie
 Choisissez une catégorie dans l’onglet Appareil photo et prenez vos photos avec l’appareil photo intégré. Elles sont enregistrées dans votre photothèque, déjà triées.
@@ -15,7 +15,7 @@ Fonctionne avec l’app Photos
 Chaque catégorie dispose d’un album correspondant dans l’app Photos. Vos photos d’origine ne sont jamais déplacées ni supprimées.
 
 Gratuit et Pro
-• Gratuit : jusqu’à 4 catégories et jusqu’à 100 choix de l’IA en attente de vérification à la fois. D’autres arrivent à mesure que vous les vérifiez. Des publicités s’affichent entre les photos.
+• Gratuit : jusqu’à 4 catégories. L’IA trie jusqu’à 100 photos le premier jour, puis 10 par jour, et vous pouvez regarder une publicité pour en trier 20 de plus. Des publicités s’affichent entre les photos.
 • Pro : catégories illimitées, toute votre photothèque triée d’un coup, tri en arrière-plan pendant que votre iPhone se recharge, et aucune publicité. Choisissez l’abonnement mensuel, l’abonnement annuel avec 7 jours d’essai gratuit, ou un achat unique à vie.
 
 Les abonnements sont renouvelés automatiquement, sauf s’ils sont annulés au moins 24 heures avant la fin de la période en cours. Le paiement est débité de votre compte Apple. Vous pouvez gérer ou annuler votre abonnement à tout moment dans les réglages de votre compte App Store.

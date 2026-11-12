@@ -3,7 +3,7 @@ A Fewshot az Ön által választott kategóriákba sorolja a fotókönyvtárát.
 Így működik
 • Lapozza végig a fotóit egyenként, és koppintson egy kategóriára: Étel, Háziállatok, Utazás, Dokumentumok vagy bármilyen saját kategória.
 • Ha minden kategóriában van néhány minta, az iPhone-ján futó MI megtanulja, hogyan néznek ki az egyes kategóriák, és besorolja a könyvtára többi fotóját.
-• Ellenőrizze az MI javaslatait húzással. Húzza felfelé, ha helyes, vagy koppintson egy másik kategóriára a javításhoz. Minden ellenőrzéssel pontosabb lesz.
+• Az MI javaslatai egyből a kategóriájukba kerülnek. Ha valamelyik téves, módosítsa a kategóriáját a Galéria lapon. Minden javítással pontosabb lesz.
 
 Fotózzon egyenesen egy kategóriába
 Válasszon kategóriát a Kamera lapon, és fotózzon a beépített kamerával. A fotók már besorolva kerülnek a könyvtárába.
@@ -15,7 +15,7 @@ Együttműködik a Fotók appal
 Minden kategóriához tartozik egy megfelelő album a Fotók appban. Az eredeti fotóit sosem helyezi át és nem törli.
 
 Ingyenes és Pro
-• Ingyenes: legfeljebb 4 kategória és egyszerre legfeljebb 100 ellenőrzésre váró MI-javaslat. Újak érkeznek, ahogy ellenőrzi őket. A fotók között hirdetések jelennek meg.
+• Ingyenes: legfeljebb 4 kategória. Az MI az első napon legfeljebb 100, utána naponta 10 fotót sorol be, és egy hirdetés megnézésével további 20-at. A fotók között hirdetések jelennek meg.
 • Pro: korlátlan számú kategória, a teljes könyvtár egyszerre besorolva, besorolás a háttérben, amíg az iPhone töltődik, és nincsenek hirdetések. Választhat havi előfizetést, éves előfizetést 7 napos ingyenes próbaidővel, vagy egyszeri, örökös vásárlást.
 
 Az előfizetések automatikusan megújulnak, hacsak legalább 24 órával az aktuális időszak vége előtt le nem mondja őket. A díj az Apple-fiókját terheli. Előfizetéseit bármikor kezelheti vagy lemondhatja az App Store-fiókja beállításaiban.

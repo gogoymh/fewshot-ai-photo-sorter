@@ -3,7 +3,7 @@ Fewshot razvrstava vaše fotografije u kategorije po vašem izboru. Dovoljno je 
 Kako funkcionira
 • Listajte fotografije jednu po jednu i dodirnite kategoriju: Hrana, Ljubimci, Putovanja, Dokumenti ili bilo koju kategoriju koju sami stvorite.
 • Kad svaka kategorija ima nekoliko primjera, AI na vašem iPhoneu nauči kako koja kategorija izgleda i razvrsta ostatak vaših fotografija.
-• Pregledajte prijedloge AI-ja povlačenjem prsta. Povucite prema gore ako je točno ili dodirnite drugu kategoriju da ispravite. Svaki pregled čini AI točnijim.
+• Prijedlozi AI-ja idu izravno u svoje kategorije. Ako je neki pogrešan, promijenite mu kategoriju na kartici Galerija. Svaki ispravak čini AI točnijim.
 
 Snimajte izravno u kategoriju
 Odaberite kategoriju na kartici Kamera i snimajte ugrađenom kamerom. Fotografije se spremaju već razvrstane.
@@ -15,7 +15,7 @@ Radi s Appleovom aplikacijom za fotografije
 Svaka kategorija dobiva odgovarajući album u aplikaciji za fotografije. Vaše izvorne fotografije nikad se ne premještaju ni brišu.
 
 Besplatno i Pro
-• Besplatno: do 4 kategorije i do 100 prijedloga AI-ja koji istodobno čekaju pregled. Novi stižu kako ih pregledavate. Između fotografija prikazuju se oglasi.
+• Besplatno: do 4 kategorije. AI razvrstava do 100 fotografija prvog dana, a zatim 10 dnevno, a možete pogledati oglas da razvrsta još 20. Između fotografija prikazuju se oglasi.
 • Pro: neograničen broj kategorija, sve fotografije razvrstane odjednom, razvrstavanje u pozadini dok se iPhone puni i bez oglasa. Odaberite mjesečnu pretplatu, godišnju sa 7 dana besplatnog probnog razdoblja ili jednokratnu doživotnu kupnju.
 
 Pretplate se automatski obnavljaju ako se ne otkažu najmanje 24 sata prije kraja tekućeg razdoblja. Naplata se tereti vašem Apple računu. Pretplatama možete upravljati ili ih otkazati u bilo kojem trenutku u postavkama računa za App Store.

@@ -110,15 +110,15 @@ struct SettingsView: View {
                     }
                 }
 
-                // 광고가 나오지 않을 때 원인을 기기에서 확인한다. TestFlight·개발 빌드의 무료 플랜에서만 보이고, 번역하지 않는다.
-                if ads.showsErrorDetail, engine.autoSortsLeftToday != nil {
+                // 광고가 나오지 않을 때 원인을 기기에서 확인한다. 아래 버전 줄을 7번 누르면 보이고, 번역하지 않는다.
+                if ads.showsErrorDetail {
                     Section {
                         Text(verbatim: ads.diagnostics)
                             .font(.caption.monospaced())
                             .textSelection(.enabled)
                             .accessibilityIdentifier("settings.adDiagnostics")
                     } header: {
-                        Text(verbatim: "Ads (TestFlight only)")
+                        Text(verbatim: "Ads")
                     }
                 }
 
@@ -143,6 +143,9 @@ struct SettingsView: View {
                         Label("Terms of Use", systemImage: "doc.text")
                     }
                     LabeledContent("Version", value: Bundle.main.appVersion)
+                        .contentShape(Rectangle())
+                        .onTapGesture(count: 7) { ads.toggleErrorDetail() }
+                        .accessibilityIdentifier("settings.version")
                     LabeledContent("Embedding model", value: "EmbeddingGemma 2 · Apache 2.0")
                 } footer: {
                     // 가짜연구소 No-More-Slops 활동 결과물 표시 (Acknowledgement)

@@ -3,7 +3,6 @@ import Foundation
 import GoogleMobileAds
 import Observation
 import OSLog
-import StoreKit
 import UIKit
 import UserMessagingPlatform
 
@@ -39,7 +38,6 @@ final class AdManager: NSObject {
         #endif
         isStarting = true
         defer { isStarting = false }
-        showsErrorDetail = await Self.isTestBuild()
 
         await gatherConsent()
 
@@ -89,8 +87,13 @@ final class AdManager: NSObject {
 
     /// 마지막으로 보상형 광고를 보여 주지 못한 이유. TestFlight·개발 빌드에서만 안내 창에 함께 보여 준다.
     private(set) var lastRewardedError: String?
-    /// 광고 오류 내용을 사용자에게 보여 줘도 되는 빌드인지 (TestFlight, Xcode 개발 빌드)
+    /// 광고 오류 내용과 광고 상태를 화면에 보여 줄지. 설정 화면의 버전 줄을 7번 누르면 켜진다.
+    /// (TestFlight와 App Store 심사 빌드를 구분할 수 없어서 빌드 종류로 켜지 않는다)
     private(set) var showsErrorDetail = false
+
+    func toggleErrorDetail() {
+        showsErrorDetail.toggle()
+    }
     /// 마지막으로 네이티브 광고를 불러오지 못한 이유
     private(set) var lastNativeError: String?
 
@@ -118,7 +121,13 @@ final class AdManager: NSObject {
 
     /// 보상형 광고를 불러오거나 보여 주는 중
     private(set) var isShowingRewarded = false
-    @ObservationIgnored private var rewardedAd: RewardedAd?
+    @ObservationIgnored private var rewardedAd: RewardedAd? {
+        didSet { isRewardedReady = rewardedAd != nil }
+    }
+    /// 보상형 광고를 바로 보여 줄 수 있다. 광고가 준비됐을 때만 버튼을 보여 줘서, 눌렀는데 광고가 없는 일을 막는다.
+    private(set) var isRewardedReady = false
+    @ObservationIgnored private var failedRewardedLoads = 0
+    @ObservationIgnored private var rewardedRetry: Task<Void, Never>?
     @ObservationIgnored private var rewardedLoad: Task<Void, Never>?
     @ObservationIgnored private var rewardedDismissal: CheckedContinuation<Void, Never>?
     @ObservationIgnored private var rewardEarned = false
@@ -137,11 +146,22 @@ final class AdManager: NSObject {
             do {
                 rewardedAd = try await RewardedAd.load(with: unitID, request: Request())
                 logger.info("보상형 광고 로드 완료")
+                failedRewardedLoads = 0
+                rewardedLoad = nil
             } catch {
-                logger.error("보상형 광고 로드 실패: \(error.localizedDescription)")
                 lastRewardedError = error.localizedDescription
+                failedRewardedLoads += 1
+                rewardedLoad = nil
+                // 네이티브 광고와 같은 간격(30초부터 최대 10분)으로 기다렸다가 다시 요청한다.
+                let delay = Self.nativeRetryDelay(afterFailures: failedRewardedLoads)
+                logger.error("보상형 광고 로드 실패, \(delay)초 뒤 다시 요청: \(error.localizedDescription, privacy: .public)")
+                rewardedRetry?.cancel()
+                rewardedRetry = Task { [weak self] in
+                    try? await Task.sleep(for: .seconds(delay))
+                    guard !Task.isCancelled else { return }
+                    self?.preloadRewarded()
+                }
             }
-            rewardedLoad = nil
         }
     }
 
@@ -229,6 +249,8 @@ final class AdManager: NSObject {
         queue.removeAll()
         loadedAdCount = 0
         rewardedAd = nil
+        rewardedRetry?.cancel()
+        rewardedRetry = nil
         nativeRetry?.cancel()
         nativeRetry = nil
     }
@@ -258,18 +280,6 @@ final class AdManager: NSObject {
         loader.delegate = self
         loader.load(Request())
         self.loader = loader
-    }
-
-    /// TestFlight나 Xcode로 설치한 빌드인지. App Store 빌드에서는 광고 오류 내용을 보여 주지 않는다.
-    private static func isTestBuild() async -> Bool {
-        guard case .verified(let transaction)? = try? await AppTransaction.shared else {
-            #if DEBUG
-            return true
-            #else
-            return false
-            #endif
-        }
-        return transaction.environment != .production
     }
 
     /// 앱이 활성 상태가 아닐 때 ATT를 요청하면 창이 뜨지 않고 그대로 끝난다. (실행 직후, 다른 시스템 창이 닫히는 중 등)

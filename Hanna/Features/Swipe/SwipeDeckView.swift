@@ -496,21 +496,21 @@ private struct EngineStatusBanner: View {
                         upgradeButton(onUpgrade)
                     }
                 }
-                if canWatchAd {
+                if canWatchAd, ads.isRewardedReady || ads.isShowingRewarded {
                     rewardedButton
                 }
             }
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
-        // 버튼이 보이면 광고를 미리 불러 두어 누르자마자 보여 준다.
+        // 한도에 닿으면 광고를 미리 불러 두고, 광고가 준비된 뒤에 버튼을 보여 준다.
         .task(id: canWatchAd) {
             if canWatchAd { ads.preloadRewarded() }
         }
         .alert("No ad is available right now. Try again in a moment.", isPresented: $showsNoAd) {
             Button("OK") {}
         } message: {
-            // TestFlight·개발 빌드에서만 실패 이유를 보여 줘서 기기에서 생긴 문제를 확인할 수 있게 한다.
+            // 설정 화면의 버전 줄을 7번 눌러 광고 상태를 켰을 때만 실패 이유를 보여 준다.
             if ads.showsErrorDetail, let detail = ads.lastRewardedError {
                 Text(verbatim: detail)
             }

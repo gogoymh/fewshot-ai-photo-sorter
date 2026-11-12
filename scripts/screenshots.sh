@@ -35,7 +35,7 @@ ALL_LANGS="en ko ja zh-Hans zh-Hant es es-419 fr de it pt-BR pt-PT nl sv da nb f
 LANGS="${*:-$ALL_LANGS}"
 
 # 화면 이름 → 스토어 순서 (UI 테스트가 남기는 이름 중 스토어에 올릴 것만)
-CURATED="sort:01 review:02 camera:03 gallery:04 onboarding-intro:05 onboarding-classes:06"
+CURATED="sort:01 sort-after-auto:02 camera:03 gallery:04 onboarding-intro:05 onboarding-classes:06"
 
 mkdir -p "$WORK" "$OUT"
 
@@ -75,6 +75,8 @@ for LANG_CODE in $LANGS; do
 
   xcrun simctl uninstall "$SIM" "$BUNDLE_ID" 2>/dev/null || true
   xcrun simctl install "$SIM" "$APP"
+  # 다른 UI 테스트가 사진 권한을 거부해 두었을 수 있다.
+  xcrun simctl privacy "$SIM" grant photos "$BUNDLE_ID"
   DATA=$(xcrun simctl get_app_container "$SIM" "$BUNDLE_ID" data)
   mkdir -p "$DATA/Library/Application Support/Models"
   cp "$MODEL" "$DATA/Library/Application Support/Models/"
@@ -86,7 +88,7 @@ for LANG_CODE in $LANGS; do
   TEST_RUNNER_HANNA_SCREENSHOT_DIR="$RAW" \
   xcodebuild -project "$ROOT/Hanna.xcodeproj" -scheme Hanna -destination "id=$SIM" \
     -derivedDataPath "$DERIVED" test-without-building \
-    -only-testing:HannaUITests/WalkthroughUITests -quiet || echo "!! $LANG_CODE: UI 테스트 실패 (캡처된 화면만 사용)"
+    -only-testing:HannaUITests/WalkthroughUITests/testWalkthrough -quiet || echo "!! $LANG_CODE: UI 테스트 실패 (캡처된 화면만 사용)"
 
   rm -rf "${OUT:?}/$DIR" && mkdir -p "$OUT/$DIR"
   for item in $CURATED; do

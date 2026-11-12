@@ -3,7 +3,7 @@ Fewshot, yalnızca birkaç fotoğrafı kendiniz sınıflandırdıktan sonra foto
 Nasıl çalışır
 • Fotoğraflarınızı tek tek kaydırın ve bir kategoriye dokunun: Yemek, Evcil Hayvanlar, Seyahat, Belgeler ya da oluşturduğunuz herhangi bir kategori.
 • Her kategoride birkaç örnek olduğunda iPhone'unuzdaki YZ her kategorinin neye benzediğini öğrenir ve arşivinizin geri kalanını sınıflandırır.
-• YZ'nin seçimlerini kaydırarak inceleyin. Doğruysa yukarı kaydırın, düzeltmek için başka bir kategoriye dokunun. Her inceleme YZ'yi daha isabetli hâle getirir.
+• YZ'nin seçimleri doğrudan kategorilerine girer. Yanlış olan varsa kategorisini Galeri sekmesinden değiştirin. Her düzeltme YZ'yi daha isabetli hâle getirir.
 
 Doğrudan bir kategoriye çekin
 Kamera sekmesinde bir kategori seçin ve yerleşik kamerayla çekin. Fotoğraflarınız arşivinize zaten sınıflandırılmış olarak kaydedilir.
@@ -15,7 +15,7 @@ Fotoğraflar uygulamasıyla çalışır
 Her kategori için Fotoğraflar uygulamasında eşleşen bir albüm oluşturulur. Orijinal fotoğraflarınız asla taşınmaz veya silinmez.
 
 Ücretsiz ve Pro
-• Ücretsiz: en fazla 4 kategori ve aynı anda incelenmeyi bekleyen en fazla 100 YZ seçimi. Siz inceledikçe yenileri gelir. Fotoğrafların arasında reklamlar gösterilir.
+• Ücretsiz: en fazla 4 kategori. YZ ilk gün en fazla 100, sonraki günlerde günde 10 fotoğraf sınıflandırır; reklam izleyerek 20 fotoğraf daha sınıflandırabilirsiniz. Fotoğrafların arasında reklamlar gösterilir.
 • Pro: sınırsız kategori, tüm arşivinizin tek seferde sınıflandırılması, iPhone'unuz şarj olurken arka planda sınıflandırma ve reklamsız kullanım. Aylık, 7 günlük ücretsiz denemeli yıllık abonelik veya tek seferlik ömür boyu satın alma arasından seçim yapın.
 
 Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmedikçe otomatik olarak yenilenir. Ödeme Apple Hesabınızdan tahsil edilir. Aboneliklerinizi istediğiniz zaman App Store hesap ayarlarınızdan yönetebilir veya iptal edebilirsiniz.

@@ -3,7 +3,7 @@ Fewshot sorterar ditt bildbibliotek i de kategorier du väljer, efter att du sj�
 Så fungerar det
 • Svep igenom dina bilder en i taget och tryck på en kategori: Mat, Husdjur, Resor, Dokument eller vilken kategori du än skapar.
 • När varje kategori har några exempel lär sig AI:n på din iPhone hur varje kategori ser ut och sorterar resten av ditt bibliotek.
-• Granska AI:ns förslag genom att svepa. Svep uppåt om det stämmer, eller tryck på en annan kategori för att rätta det. Varje granskning gör den mer träffsäker.
+• AI:ns val hamnar direkt i sina kategorier. Om något är fel ändrar du kategorin under fliken Galleri. Varje rättning gör den mer träffsäker.
 
 Fota direkt till en kategori
 Välj en kategori på fliken Kamera och fota med den inbyggda kameran. Bilderna sparas i ditt bibliotek, redan sorterade.
@@ -15,7 +15,7 @@ Fungerar med appen Bilder
 Varje kategori får ett motsvarande album i appen Bilder. Dina originalbilder flyttas eller raderas aldrig.
 
 Gratis och Pro
-• Gratis: upp till 4 kategorier och upp till 100 AI-förslag åt gången som väntar på granskning. Fler kommer i takt med att du granskar dem. Annonser visas mellan bilderna.
+• Gratis: upp till 4 kategorier. AI:n sorterar upp till 100 bilder första dagen och sedan 10 om dagen, och du kan titta på en annons för att sortera 20 till. Annonser visas mellan bilderna.
 • Pro: obegränsat antal kategorier, hela ditt bibliotek sorterat på en gång, sortering i bakgrunden medan din iPhone laddas och inga annonser. Välj månadsvis, årsvis med 7 dagars kostnadsfri provperiod eller ett engångsköp för livstid.
 
 Prenumerationer förnyas automatiskt om de inte sägs upp minst 24 timmar innan den aktuella perioden slutar. Betalningen debiteras ditt Apple-konto. Du kan när som helst hantera eller säga upp dem i dina kontoinställningar för App Store.

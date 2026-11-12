@@ -3,7 +3,7 @@ Fewshot memilah perpustakaan foto Anda ke dalam kategori pilihan Anda, cukup set
 Cara kerjanya
 • Geser foto Anda satu per satu dan ketuk kategori: Makanan, Hewan Peliharaan, Perjalanan, Dokumen, atau kategori apa pun yang Anda buat.
 • Setelah setiap kategori memiliki beberapa contoh, AI di iPhone Anda mempelajari ciri setiap kategori dan memilah sisa perpustakaan Anda.
-• Tinjau pilihan AI dengan menggeser. Geser ke atas jika benar, atau ketuk kategori lain untuk memperbaikinya. Setiap tinjauan membuatnya makin akurat.
+• Pilihan AI langsung masuk ke kategorinya. Jika ada yang salah, ubah kategorinya di tab Galeri. Setiap perbaikan membuatnya makin akurat.
 
 Langsung memotret ke kategori
 Pilih kategori di tab Kamera dan potret dengan kamera bawaan. Foto Anda tersimpan di perpustakaan dalam keadaan sudah terpilah.
@@ -15,7 +15,7 @@ Bekerja dengan app Foto
 Setiap kategori mendapatkan album yang sesuai di app Foto. Foto asli Anda tidak pernah dipindahkan atau dihapus.
 
 Gratis dan Pro
-• Gratis: hingga 4 kategori dan hingga 100 pilihan AI yang menunggu ditinjau dalam satu waktu. Pilihan baru datang seiring Anda meninjaunya. Iklan muncul di antara foto.
+• Gratis: hingga 4 kategori. AI memilah hingga 100 foto pada hari pertama lalu 10 foto per hari, dan Anda dapat menonton iklan untuk memilah 20 foto lagi. Iklan muncul di antara foto.
 • Pro: kategori tanpa batas, seluruh perpustakaan terpilah sekaligus, pemilahan di latar belakang saat iPhone diisi daya, dan tanpa iklan. Pilih paket bulanan, tahunan dengan uji coba gratis 7 hari, atau pembelian sekali seumur hidup.
 
 Langganan diperpanjang secara otomatis kecuali dibatalkan setidaknya 24 jam sebelum periode saat ini berakhir. Pembayaran ditagihkan ke Akun Apple Anda. Anda dapat mengelola atau membatalkannya kapan saja di pengaturan akun App Store Anda.

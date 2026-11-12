@@ -82,7 +82,9 @@ final class WalkthroughUITests: XCTestCase {
                 if !chip.waitForExistence(timeout: 3) {
                     // 광고를 켠 실행에서는 사진 12장마다 광고 카드가 나오고 그동안 칩이 숨는다. 위로 넘기고 다시 찾는다.
                     screenshot("sort-no-chips")
-                    swipeUpOnCard()
+                    // 광고 카드 위에서 쓸면 광고가 눌린 것으로 처리될 수 있어, 카드 아래의 넘기기 버튼을 누른다.
+                    let adContinue = app.buttons["deck.adContinue"]
+                    if adContinue.exists { adContinue.tap() } else { swipeUpOnCard() }
                     Thread.sleep(forTimeInterval: 1)
                     dismissInterruptions()
                 }
@@ -95,7 +97,8 @@ final class WalkthroughUITests: XCTestCase {
             // 광고 카드(12장마다)가 나올 때까지 몇 장 건너뛴다.
             for _ in 0..<4 {
                 dismissInterruptions()
-                swipeUpOnCard()
+                let adContinue = app.buttons["deck.adContinue"]
+                if adContinue.exists { adContinue.tap() } else { swipeUpOnCard() }
                 Thread.sleep(forTimeInterval: 0.7)
             }
             screenshot("sort-after-skips")
@@ -346,7 +349,7 @@ final class WalkthroughUITests: XCTestCase {
         screenshot("tall-photo-banner-after-tap")
     }
 
-    /// 무료 플랜: 사진을 12장 넘기면 광고 카드가 나오고, 설정의 광고 상태(TestFlight·개발 빌드 전용)에 로드 결과가 보인다.
+    /// 무료 플랜: 사진을 12장 넘기면 광고 카드가 나오고, 설정의 광고 상태(버전 줄을 7번 누르면 보인다)에 로드 결과가 보인다.
     /// 광고를 켠 채(개발 빌드는 Google 테스트 광고) 사진이 13장 이상 있는 새 설치에서 돌린다.
     func testNativeAdCardAfterTwelvePhotos() throws {
         app.launch()
@@ -376,9 +379,13 @@ final class WalkthroughUITests: XCTestCase {
         // 12장째를 넘기면 광고가 다음 카드로 들어가므로, 한 장 더 넘기면 맨 위에 온다.
         XCTAssertLessThanOrEqual(passed, 13, "광고 카드는 사진 12장마다 나와야 한다")
 
+        // 광고 상태는 설정 화면의 버전 줄을 7번 눌러야 보인다.
         tab(4)
+        let version = app.descendants(matching: .any)["settings.version"]
+        for _ in 0..<8 where !version.isHittable { app.swipeUp() }
+        version.tap(withNumberOfTaps: 7, numberOfTouches: 1)
         let diagnostics = app.staticTexts["settings.adDiagnostics"]
-        for _ in 0..<6 where !diagnostics.exists { app.swipeUp() }
+        for _ in 0..<3 where !diagnostics.exists { app.swipeDown() }
         XCTAssertTrue(diagnostics.waitForExistence(timeout: 3), "설정에 광고 상태가 보여야 한다")
         XCTAssertTrue(diagnostics.label.contains("SDK started: yes"), diagnostics.label)
         screenshot("settings-ad-diagnostics")
@@ -402,9 +409,12 @@ final class WalkthroughUITests: XCTestCase {
     private func dismissInterruptions() {
         // Release 빌드: AdMob 콘솔의 추적 안내 메시지('Continue')가 ATT 창보다 먼저 뜬다.
         let explainer = app.buttons.matching(NSPredicate(format: "label == 'Continue' AND identifier != 'onboarding.primary'")).firstMatch
-        if explainer.exists, explainer.isHittable {
+        // 광고 카드의 버튼 이름도 'Continue'일 수 있으므로 안내 메시지는 한 번만 처리한다. (누르면 광고가 눌린다)
+        if !consentHandled, explainer.exists, explainer.isHittable {
             explainer.tap()
             dismissSystemAlerts(wait: 4)
+            // 안내 메시지를 닫은 뒤에 보이는 웹뷰는 광고의 것이다. 동의 메시지로 잘못 알고 누르면 광고가 눌린다.
+            consentHandled = true
         }
         // 광고 카드 안에도 웹뷰가 있을 수 있으므로 동의 메시지는 한 번만 처리한다.
         let consent = app.webViews.firstMatch

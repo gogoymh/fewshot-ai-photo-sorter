@@ -3,7 +3,7 @@ Fewshot lajittelee kuvakirjastosi valitsemiisi kategorioihin, kun olet ensin laj
 Näin se toimii
 • Pyyhkäise kuviasi yksi kerrallaan ja napauta kategoriaa: Ruoka, Lemmikit, Matkat, Asiakirjat tai mikä tahansa itse luomasi kategoria.
 • Kun jokaisessa kategoriassa on muutama esimerkki, iPhonesi tekoäly oppii, miltä kukin kategoria näyttää, ja lajittelee loput kuvakirjastostasi.
-• Tarkista tekoälyn valinnat pyyhkäisemällä. Pyyhkäise ylös, jos valinta on oikein, tai korjaa se napauttamalla toista kategoriaa. Jokainen tarkistus tekee siitä tarkemman.
+• Tekoälyn valinnat menevät suoraan omiin kategorioihinsa. Jos jokin on väärin, vaihda sen kategoria Galleria-välilehdellä. Jokainen korjaus tekee siitä tarkemman.
 
 Kuvaa suoraan kategoriaan
 Valitse kategoria Kamera-välilehdellä ja kuvaa sisäänrakennetulla kameralla. Kuvat tallentuvat kuvakirjastoosi valmiiksi lajiteltuina.
@@ -15,7 +15,7 @@ Toimii Kuvat-apin kanssa
 Jokaiselle kategorialle luodaan vastaava albumi Kuvat-appiin. Alkuperäisiä kuviasi ei koskaan siirretä eikä poisteta.
 
 Ilmainen ja Pro
-• Ilmainen: enintään 4 kategoriaa ja enintään 100 tekoälyn valintaa kerrallaan odottamassa tarkistusta. Lisää tulee sitä mukaa kuin tarkistat niitä. Kuvien välissä näytetään mainoksia.
+• Ilmainen: enintään 4 kategoriaa. Tekoäly lajittelee ensimmäisenä päivänä enintään 100 kuvaa ja sen jälkeen 10 päivässä, ja katsomalla mainoksen saat lajiteltua 20 lisää. Kuvien välissä näytetään mainoksia.
 • Pro: rajattomasti kategorioita, koko kuvakirjasto lajiteltuna kerralla, lajittelu taustalla iPhonen latautuessa eikä mainoksia. Valitse kuukausitilaus, vuositilaus 7 päivän ilmaisella kokeilulla tai kertaostos pysyvään käyttöön.
 
 Tilaukset uusiutuvat automaattisesti, ellei niitä peruta viimeistään 24 tuntia ennen kuluvan jakson päättymistä. Maksu veloitetaan Apple-tililtäsi. Voit hallita tilauksia tai perua ne milloin tahansa App Storen tiliasetuksissa.

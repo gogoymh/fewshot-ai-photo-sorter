@@ -3,7 +3,7 @@ O Fewshot classifica a tua fototeca nas categorias que escolheres. Só tens de c
 Como funciona
 • Passa pelas fotos uma a uma e toca numa categoria: Comida, Animais, Viagens, Documentos ou qualquer categoria que cries.
 • Assim que cada categoria tiver algumas amostras, a IA do teu iPhone aprende como é cada uma e classifica o resto da tua fototeca.
-• Revê as escolhas da IA a deslizar. Desliza para cima se estiver certo ou toca noutra categoria para corrigir. Cada revisão torna a IA mais precisa.
+• As escolhas da IA vão diretamente para as categorias. Se alguma estiver errada, muda a categoria no separador Galeria. Cada correção torna a IA mais precisa.
 
 Fotografa diretamente para uma categoria
 Escolhe uma categoria no separador Câmara e fotografa com a câmara integrada. As tuas fotos são guardadas na fototeca já classificadas.
@@ -15,7 +15,7 @@ Funciona com a app Fotos
 Cada categoria tem um álbum correspondente na app Fotos. As tuas fotos originais nunca são movidas nem apagadas.
 
 Gratuito e Pro
-• Gratuito: até 4 categorias e até 100 escolhas da IA à espera de revisão de cada vez. Chegam mais à medida que as revês. São apresentados anúncios entre as fotos.
+• Gratuito: até 4 categorias. A IA classifica até 100 fotos no primeiro dia e 10 por dia depois, e podes ver um anúncio para classificar mais 20. São apresentados anúncios entre as fotos.
 • Pro: categorias ilimitadas, toda a fototeca classificada de uma só vez, classificação em segundo plano enquanto o iPhone carrega e sem anúncios. Escolhe mensal, anual com 7 dias de teste gratuito ou uma compra única vitalícia.
 
 As subscrições são renovadas automaticamente, exceto se forem canceladas pelo menos 24 horas antes do fim do período atual. O pagamento é cobrado na tua Conta Apple. Podes gerir ou cancelar a qualquer momento nas definições da tua conta da App Store.
