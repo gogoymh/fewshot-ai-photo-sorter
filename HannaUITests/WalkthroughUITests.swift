@@ -346,6 +346,44 @@ final class WalkthroughUITests: XCTestCase {
         screenshot("tall-photo-banner-after-tap")
     }
 
+    /// 무료 플랜: 사진을 12장 넘기면 광고 카드가 나오고, 설정의 광고 상태(TestFlight·개발 빌드 전용)에 로드 결과가 보인다.
+    /// 광고를 켠 채(개발 빌드는 Google 테스트 광고) 사진이 13장 이상 있는 새 설치에서 돌린다.
+    func testNativeAdCardAfterTwelvePhotos() throws {
+        app.launch()
+        let primary = app.buttons["onboarding.primary"]
+        XCTAssertTrue(primary.waitForExistence(timeout: 5), "새 설치여야 한다")
+        primary.tap()
+        primary.tap()
+        dismissSystemAlerts(wait: 2)
+        XCTAssertTrue(app.buttons["suggestion.0"].waitForExistence(timeout: 5))
+        app.buttons["suggestion.0"].tap()
+        app.buttons["suggestion.1"].tap()
+        primary.tap()
+        primary.tap()
+        dismissSystemAlerts(wait: 2)
+        dismissInterruptions()
+
+        let adContinue = app.buttons["deck.adContinue"]
+        var passed = 0
+        while passed < 16, !adContinue.exists {
+            dismissInterruptions()
+            swipeUpOnCard()
+            passed += 1
+            Thread.sleep(forTimeInterval: 0.8)
+        }
+        screenshot("native-ad-card")
+        XCTAssertTrue(adContinue.waitForExistence(timeout: 3), "사진 12장을 넘기면 광고 카드가 나와야 한다")
+        // 12장째를 넘기면 광고가 다음 카드로 들어가므로, 한 장 더 넘기면 맨 위에 온다.
+        XCTAssertLessThanOrEqual(passed, 13, "광고 카드는 사진 12장마다 나와야 한다")
+
+        tab(4)
+        let diagnostics = app.staticTexts["settings.adDiagnostics"]
+        for _ in 0..<6 where !diagnostics.exists { app.swipeUp() }
+        XCTAssertTrue(diagnostics.waitForExistence(timeout: 3), "설정에 광고 상태가 보여야 한다")
+        XCTAssertTrue(diagnostics.label.contains("SDK started: yes"), diagnostics.label)
+        screenshot("settings-ad-diagnostics")
+    }
+
     // MARK: - 도우미
 
     private func tab(_ index: Int) {

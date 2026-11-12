@@ -110,6 +110,18 @@ struct SettingsView: View {
                     }
                 }
 
+                // 광고가 나오지 않을 때 원인을 기기에서 확인한다. TestFlight·개발 빌드의 무료 플랜에서만 보이고, 번역하지 않는다.
+                if ads.showsErrorDetail, engine.autoSortsLeftToday != nil {
+                    Section {
+                        Text(verbatim: ads.diagnostics)
+                            .font(.caption.monospaced())
+                            .textSelection(.enabled)
+                            .accessibilityIdentifier("settings.adDiagnostics")
+                    } header: {
+                        Text(verbatim: "Ads (TestFlight only)")
+                    }
+                }
+
                 Section("Privacy") {
                     if library.isLimited {
                         Button("Change Selected Photos") { presentLimitedPicker() }

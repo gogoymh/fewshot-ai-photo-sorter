@@ -22,7 +22,11 @@ final class AdManager: NSObject {
     @ObservationIgnored private var loader: AdLoader?
     @ObservationIgnored private var isStarting = false
     /// 분류·검토 탭에서 넘긴 사진 수를 합쳐 센다. 두 탭을 오가도 `AppConfig.Ads.cardInterval`장마다 광고가 나온다.
-    @ObservationIgnored private var photosSinceAd = 0
+    private var photosSinceAd = 0
+    /// 네이티브 광고 로드가 연달아 실패한 횟수. 실패하면 30초부터 두 배씩(최대 10분) 기다렸다가 다시 요청한다.
+    private var failedNativeLoads = 0
+    @ObservationIgnored private var nativeRetryAt: ContinuousClock.Instant?
+    @ObservationIgnored private var nativeRetry: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: AppConfig.bundleID, category: "Ads")
 
     var hasAd: Bool { loadedAdCount > 0 }
@@ -35,6 +39,7 @@ final class AdManager: NSObject {
         #endif
         isStarting = true
         defer { isStarting = false }
+        showsErrorDetail = await Self.isTestBuild()
 
         await gatherConsent()
 
@@ -52,7 +57,6 @@ final class AdManager: NSObject {
         _ = await MobileAds.shared.start()
         isStarted = true
         preload()
-        showsErrorDetail = await Self.isTestBuild()
     }
 
     /// 사진 카드 한 장을 넘겼을 때 (분류·검토 탭 공통)
@@ -62,7 +66,12 @@ final class AdManager: NSObject {
 
     /// 광고를 넣을 차례면 하나 꺼낸다. 아직 로드된 광고가 없으면 다음 장에서 다시 시도한다.
     func takeAdIfDue() -> NativeAd? {
-        guard photosSinceAd >= AppConfig.Ads.cardInterval, let ad = takeAd() else { return nil }
+        guard photosSinceAd >= AppConfig.Ads.cardInterval else { return nil }
+        guard let ad = takeAd() else {
+            // 넣을 차례인데 광고가 없으면 다시 요청한다. 실패 직후라면 기다리는 시간이 지난 뒤에만 요청한다.
+            preload()
+            return nil
+        }
         photosSinceAd = 0
         return ad
     }
@@ -82,6 +91,30 @@ final class AdManager: NSObject {
     private(set) var lastRewardedError: String?
     /// 광고 오류 내용을 사용자에게 보여 줘도 되는 빌드인지 (TestFlight, Xcode 개발 빌드)
     private(set) var showsErrorDetail = false
+    /// 마지막으로 네이티브 광고를 불러오지 못한 이유
+    private(set) var lastNativeError: String?
+
+    /// 광고가 나오지 않을 때 기기에서 원인을 확인하는 상태 요약. TestFlight·개발 빌드의 설정 화면에만 보여 준다.
+    var diagnostics: String {
+        let tracking: String
+        switch ATTrackingManager.trackingAuthorizationStatus {
+        case .authorized: tracking = "allowed"
+        case .denied: tracking = "denied"
+        case .restricted: tracking = "restricted"
+        case .notDetermined: tracking = "not asked"
+        @unknown default: tracking = "unknown"
+        }
+        return [
+            "SDK started: \(isStarted ? "yes" : "no")",
+            "Consent allows ads: \(ConsentInformation.shared.canRequestAds ? "yes" : "no")",
+            "Tracking: \(tracking)",
+            "Native ads ready: \(loadedAdCount)",
+            "Photos since last ad: \(photosSinceAd) / \(AppConfig.Ads.cardInterval)",
+            "Failed loads in a row: \(failedNativeLoads)",
+            "Last native ad error: \(lastNativeError ?? "none")",
+            "Last rewarded ad error: \(lastRewardedError ?? "none")",
+        ].joined(separator: "\n")
+    }
 
     /// 보상형 광고를 불러오거나 보여 주는 중
     private(set) var isShowingRewarded = false
@@ -196,6 +229,8 @@ final class AdManager: NSObject {
         queue.removeAll()
         loadedAdCount = 0
         rewardedAd = nil
+        nativeRetry?.cancel()
+        nativeRetry = nil
     }
 
     private func gatherConsent() async {
@@ -211,6 +246,7 @@ final class AdManager: NSObject {
 
     private func preload() {
         guard isStarted, queue.count < AppConfig.Ads.preloadCount, loader?.isLoading != true else { return }
+        if let nativeRetryAt, ContinuousClock.now < nativeRetryAt { return }
         let mediaOptions = NativeAdMediaAdLoaderOptions()
         mediaOptions.mediaAspectRatio = .any
         let loader = AdLoader(
@@ -257,10 +293,29 @@ extension AdManager: NativeAdLoaderDelegate {
     func adLoader(_ adLoader: AdLoader, didReceive nativeAd: NativeAd) {
         queue.append(nativeAd)
         loadedAdCount = queue.count
+        failedNativeLoads = 0
+        nativeRetryAt = nil
     }
 
+    /// 로드가 실패해도 앱을 다시 열 때까지 광고가 끊기지 않게, 기다렸다가 다시 요청한다.
+    /// (전에는 다시 요청하지 않아서 첫 요청이 실패하면 그 뒤로 광고 카드가 나오지 않았다)
     func adLoader(_ adLoader: AdLoader, didFailToReceiveAdWithError error: any Error) {
-        logger.error("광고 로드 실패: \(error.localizedDescription)")
+        failedNativeLoads += 1
+        let delay = Self.nativeRetryDelay(afterFailures: failedNativeLoads)
+        logger.error("광고 로드 실패 (\(self.failedNativeLoads)번째), \(delay)초 뒤 다시 요청: \(error.localizedDescription, privacy: .public)")
+        lastNativeError = error.localizedDescription
+        nativeRetryAt = .now + .seconds(delay)
+        nativeRetry?.cancel()
+        nativeRetry = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(delay))
+            guard !Task.isCancelled else { return }
+            self?.preload()
+        }
+    }
+
+    /// 30초, 60초, 120초 … 최대 10분
+    static func nativeRetryDelay(afterFailures failures: Int) -> Int {
+        min(600, 30 << min(max(failures - 1, 0), 5))
     }
 
     func adLoaderDidFinishLoading(_ adLoader: AdLoader) {

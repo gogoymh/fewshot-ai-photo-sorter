@@ -107,3 +107,12 @@ struct RewardedAutoSortTests {
         #expect(settings.rewardedAutoSorts(on: tomorrow, calendar: calendar) == bonus)
     }
 }
+
+/// 네이티브 광고 로드가 실패하면 기다렸다가 다시 요청한다. (전에는 첫 요청이 실패하면 앱을 다시 열 때까지 광고가 나오지 않았다)
+@MainActor
+struct NativeAdRetryTests {
+    @Test func retryDelayDoublesUpToTenMinutes() {
+        let delays = (1...8).map { AdManager.nativeRetryDelay(afterFailures: $0) }
+        #expect(delays == [30, 60, 120, 240, 480, 600, 600, 600])
+    }
+}
