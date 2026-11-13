@@ -1,12 +1,12 @@
 # 1.0 (9) 반려 답장 (App Store Connect › 앱 심사 메시지)
 
-빌드 1.0 (17)을 심사에 다시 제출하면서 아래 글을 답장으로 보낸다. 실제 기기에서 녹화한 ATT 영상을 첨부한다.
+빌드 1.0 (18)을 심사에 다시 제출하면서 아래 글을 답장으로 보낸다. 실제 기기에서 녹화한 ATT 영상을 첨부한다.
 답장은 App Store Connect 웹의 앱 심사 화면에서만 보낼 수 있다(App Store Connect API에는 심사 메시지 기능이 없다). 같은 내용은 심사 메모(`fastlane/metadata/review_information/notes.txt`)에도 들어 있다.
 
 ```
 Hello,
 
-Thank you for the review. We have submitted build 1.0 (17) with these changes.
+Thank you for the review. We have submitted build 1.0 (18) with these changes.
 
 Guideline 4 - Design
 The onboarding screens now fit the iPhone app window on iPad without cutting off any text or controls. We checked every onboarding step on iPad Air 11-inch.

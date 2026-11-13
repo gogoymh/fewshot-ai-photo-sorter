@@ -140,22 +140,29 @@ final class WalkthroughUITests: XCTestCase {
         }
     }
 
-    /// 한도(5장)에 닿으면 분류 탭 배너에 보상형 광고 버튼이 나오고, 광고를 끝까지 보면 AI가 더 분류한다.
+    /// 한도(5장)에 닿으면 검토 탭 배너에 보상형 광고 버튼이 나오고, 광고를 끝까지 보면 AI가 더 분류한다.
+    /// 분류 탭에는 이 버튼이 나오지 않는다.
     private func checkRewardedAd() {
         let rewarded = app.buttons["status.rewarded"]
+        tab(1)
         let deadline = Date().addingTimeInterval(300)
         while !rewarded.exists, Date() < deadline {
             dismissInterruptions()
             Thread.sleep(forTimeInterval: 2)
         }
-        XCTAssertTrue(rewarded.exists, "한도에 닿으면 보상형 광고 버튼이 나와야 한다")
-        screenshot("sort-limit-rewarded")
+        XCTAssertTrue(rewarded.exists, "한도에 닿으면 검토 탭에 보상형 광고 버튼이 나와야 한다")
+        screenshot("review-limit-rewarded")
+        tab(0)
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertFalse(rewarded.exists, "분류 탭에는 보상형 광고 버튼이 없어야 한다")
+        tab(1)
+        XCTAssertTrue(rewarded.waitForExistence(timeout: 5))
         rewarded.tap()
         Thread.sleep(forTimeInterval: 2)
         screenshot("rewarded-tapped")
 
-        // Google 테스트 보상형 광고: 광고가 뜬 뒤 끝까지 기다렸다가 닫기 버튼을 누른다. 광고가 닫히면 분류 칩이 다시 눌린다.
-        let chips = app.buttons["chip.0"]
+        // Google 테스트 보상형 광고: 광고가 뜬 뒤 끝까지 기다렸다가 닫기 버튼을 누른다. 광고가 닫히면 탭 막대가 다시 눌린다.
+        let chips = app.tabBars.buttons.element(boundBy: 4)
         Thread.sleep(forTimeInterval: 6)
         screenshot("rewarded-ad")
         // 영상이 끝나 보상이 주어질 때까지 기다린다. 그 전에 닫으면 보상을 받지 못한다.

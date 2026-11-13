@@ -103,7 +103,8 @@ struct SwipeDeckView: View {
             }
         case .review:
             if activation.isReady, modelStore.isReady {
-                EngineStatusBanner(stats: reviewStats, onUpgrade: { showPaywall = true })
+                // 오늘 한도를 다 쓰면 여기서 보상형 광고를 보고 AI 분류를 이어 간다. 분류 탭에는 사진 사이 광고만 나온다.
+                EngineStatusBanner(stats: reviewStats, offersRewarded: true, onUpgrade: { showPaywall = true })
             }
         }
     }
@@ -452,8 +453,9 @@ private struct ActivationBanner: View {
 /// 자동 분류 진행 상태 + 검수 대기 수 + 무료 플랜의 하루 한도
 private struct EngineStatusBanner: View {
     var stats: LabelStore.ReviewStats?
-    /// 무료 플랜에서 오늘 한도를 다 쓰면 무제한 자동 분류(Pro)로 안내하는 버튼과,
-    /// 보상형 광고를 보고 더 분류하는 버튼을 보여 준다.
+    /// 무료 플랜에서 오늘 한도를 다 썼을 때 보상형 광고를 보고 더 분류하는 버튼을 보여 줄지. 검토 탭만 켠다.
+    var offersRewarded = false
+    /// 무료 플랜에서 오늘 한도를 다 쓰면 무제한 자동 분류(Pro)로 안내하는 버튼을 보여 준다.
     var onUpgrade: (() -> Void)?
 
     @Environment(ClassificationEngine.self) private var engine
@@ -496,14 +498,14 @@ private struct EngineStatusBanner: View {
                         upgradeButton(onUpgrade)
                     }
                 }
-                if canWatchAd, ads.isRewardedReady || ads.isShowingRewarded {
+                if offersRewarded, canWatchAd, ads.isRewardedReady || ads.isShowingRewarded {
                     rewardedButton
                 }
             }
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
-        // 한도에 닿으면 광고를 미리 불러 두고, 광고가 준비된 뒤에 버튼을 보여 준다.
+        // 한도에 닿으면 어느 탭에서든 광고를 미리 불러 두고, 광고가 준비된 뒤에 검토 탭에서 버튼을 보여 준다.
         .task(id: canWatchAd) {
             if canWatchAd { ads.preloadRewarded() }
         }
