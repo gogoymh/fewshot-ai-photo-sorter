@@ -26,6 +26,9 @@ final class AssetRecord {
     var labelClassID: UUID?
     var labelSourceRaw: String?
     var labeledAt: Date?
+    /// AI가 검토 없이 확정한 시각. 무료 플랜의 하루 한도를 셀 때 쓴다.
+    /// 자동 탭에서 사용자가 확인해도 남기고(확인한다고 한도가 돌아오지 않게), 다른 클래스로 고치거나 되돌리면 지운다.
+    var autoSortedAt: Date?
 
     /// 분류 덱에서 건너뜀. 자동 분류 대상에는 남는다.
     var isSkipped: Bool
@@ -73,6 +76,12 @@ extension AssetRecord {
 
     var isPendingReview: Bool { labelClassID == nil && predictedClassID != nil }
 
+    /// 자동 탭에서 확인할 클래스: AI가 확정했고 아직 사용자가 확인하지 않은 클래스, 또는 수동 탭으로 되돌린 사진의 AI 예측
+    var reviewClassID: UUID? {
+        if labelSource == .auto { return labelClassID }
+        return labelClassID == nil && !isSkipped ? predictedClassID : nil
+    }
+
     /// 분류 덱에 다시 보여 줄 필요가 없는 상태
     var isHandledForLabeling: Bool { labelClassID != nil || isSkipped || predictedClassID != nil }
 
@@ -91,8 +100,14 @@ extension AssetRecord {
         labelClassID = classID
         labelSource = source
         labeledAt = .now
+        switch source {
+        case .auto: autoSortedAt = .now
+        case .reviewAccepted: break
+        case .manual, .reviewCorrected: autoSortedAt = nil
+        }
         predictedClassID = nil
-        predictionConfidence = 0
+        // AI가 확정한 사진은 자동 탭에서 확인할 때 신뢰도를 보여 주려고 남겨 둔다.
+        if source != .auto { predictionConfidence = 0 }
         predictedAt = nil
         isSkipped = false
     }
@@ -101,6 +116,7 @@ extension AssetRecord {
         labelClassID = nil
         labelSourceRaw = nil
         labeledAt = nil
+        autoSortedAt = nil
     }
 }
 
@@ -111,6 +127,7 @@ struct AssetRecordSnapshot {
     let labelClassID: UUID?
     let labelSourceRaw: String?
     let labeledAt: Date?
+    let autoSortedAt: Date?
     let isSkipped: Bool
     let predictedClassID: UUID?
     let predictionConfidence: Double
@@ -122,6 +139,7 @@ struct AssetRecordSnapshot {
         self.labelClassID = record?.labelClassID
         self.labelSourceRaw = record?.labelSourceRaw
         self.labeledAt = record?.labeledAt
+        self.autoSortedAt = record?.autoSortedAt
         self.isSkipped = record?.isSkipped ?? false
         self.predictedClassID = record?.predictedClassID
         self.predictionConfidence = record?.predictionConfidence ?? 0
@@ -132,6 +150,7 @@ struct AssetRecordSnapshot {
         record.labelClassID = labelClassID
         record.labelSourceRaw = labelSourceRaw
         record.labeledAt = labeledAt
+        record.autoSortedAt = autoSortedAt
         record.isSkipped = isSkipped
         record.predictedClassID = predictedClassID
         record.predictionConfidence = predictionConfidence

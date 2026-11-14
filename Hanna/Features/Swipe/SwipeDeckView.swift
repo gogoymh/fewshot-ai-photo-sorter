@@ -126,7 +126,7 @@ struct SwipeDeckView: View {
                                 .opacity(index == 0 ? 1 : 0.9)
                                 .overlay { if index == 0 { stampOverlay(for: card) } }
                                 // 광고 카드는 UIKit 뷰라 드래그를 광고 뷰 안에서 받는다. (NativeAdCardView)
-                                .gesture(index == 0 && !card.isAd ? dragGesture(for: card) : nil)
+                                .gesture(index == 0 && !card.isNativeAd ? dragGesture(for: card) : nil)
                                 .accessibilityIdentifier(index == 0 ? "deck.top" : "deck.next")
                                 .zIndex(index == 0 ? 1 : 0)
                                 .allowsHitTesting(index == 0)
@@ -153,6 +153,8 @@ struct SwipeDeckView: View {
                 onDragChanged: dragChanged,
                 onDragEnded: { dragEnded(card, translation: $0, predictedEnd: $1) }
             )
+        case .promo:
+            PromoCardView(onUpgrade: { showPaywall = true })
         }
     }
 
@@ -372,7 +374,7 @@ struct SwipeDeckView: View {
 
     private func swipeUp(_ card: DeckCard) {
         switch card {
-        case .ad:
+        case .ad, .promo:
             flyAway { deck?.dismissAd() }
         case .photo:
             if mode == .review, card.prediction != nil {
@@ -498,14 +500,15 @@ private struct EngineStatusBanner: View {
                         upgradeButton(onUpgrade)
                     }
                 }
-                if offersRewarded, canWatchAd, ads.isRewardedReady || ads.isShowingRewarded {
+                // 광고가 아직 준비되지 않았어도 버튼은 보여 준다. 누르면 광고를 불러온 뒤 보여 주고, 없으면 알려 준다.
+                if offersRewarded, canWatchAd {
                     rewardedButton
                 }
             }
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: Theme.panelRadius, style: .continuous).fill(Theme.surface))
-        // 한도에 닿으면 어느 탭에서든 광고를 미리 불러 두고, 광고가 준비된 뒤에 검토 탭에서 버튼을 보여 준다.
+        // 한도에 닿으면 어느 탭에서든 광고를 미리 불러 둔다. 버튼은 자동 탭에만 나온다.
         .task(id: canWatchAd) {
             if canWatchAd { ads.preloadRewarded() }
         }
@@ -618,8 +621,41 @@ private struct LimitedAccessBanner: View {
     }
 }
 
-/// 검수할 사진이 없을 때 이유와 할 일을 보여 준다.
-/// AI가 분류한 사진은 바로 클래스에 들어가므로, 검토 탭에는 사용자가 분류 탭으로 되돌린 사진만 나온다.
+/// AdMob 광고가 없을 때 광고 자리에 대신 나오는 Pro 안내 카드. 위로 넘기거나 버튼으로 요금제 화면을 연다.
+private struct PromoCardView: View {
+    let onUpgrade: () -> Void
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "sparkles")
+                .font(.system(size: 44, weight: .ultraLight))
+                .padding(.bottom, 4)
+            Text("Organize your photos with no ads and no limits")
+                .font(.display(.title2))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("No ads · Unlimited classes · Unlimited auto-sorting")
+                .font(.subheadline)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Upgrade to Pro", action: onUpgrade)
+                .buttonStyle(.inkCompact)
+                .padding(.top, 8)
+                .accessibilityIdentifier("promo.upgrade")
+        }
+        .padding(28)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.surface)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        .shadow(color: .black.opacity(0.2), radius: 16, y: 8)
+        .accessibilityIdentifier("deck.promo")
+    }
+}
+
+/// 자동 탭에 확인할 사진이 없을 때 이유와 할 일을 보여 준다.
+/// AI가 분류한 사진은 바로 클래스에 들어가고, 자동 탭에서 한 장씩 맞는지 확인한다.
 private struct ReviewEmptyState: View {
     @Environment(ClassificationEngine.self) private var engine
     @Environment(EmbeddingModelStore.self) private var modelStore

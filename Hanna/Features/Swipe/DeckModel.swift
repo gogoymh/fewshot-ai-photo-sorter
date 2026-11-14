@@ -6,7 +6,7 @@ import Photos
 enum DeckMode {
     /// 직접 분류: 칩 탭 = 분류, 위로 스와이프 = 건너뛰기
     case labeling
-    /// 검수: 위로 스와이프 = AI 예측 승인, 다른 칩 탭 = 수정
+    /// 확인: AI가 분류한 사진을 한 장씩 보여 준다. 위로 스와이프 = AI 분류가 맞음, 다른 칩 탭 = 수정
     case review
 }
 
@@ -18,11 +18,14 @@ struct DeckPrediction: Equatable {
 enum DeckCard: Identifiable {
     case photo(asset: PHAsset, prediction: DeckPrediction?)
     case ad(id: UUID, ad: NativeAd)
+    /// AdMob 광고가 없을 때 광고 자리에 대신 넣는 Pro 안내 카드
+    case promo(id: UUID)
 
     var id: String {
         switch self {
         case .photo(let asset, _): asset.localIdentifier
         case .ad(let id, _): id.uuidString
+        case .promo(let id): id.uuidString
         }
     }
 
@@ -36,7 +39,15 @@ enum DeckCard: Identifiable {
         return nil
     }
 
+    /// 사진이 아닌 카드 (AdMob 광고 또는 Pro 안내)
     var isAd: Bool {
+        switch self {
+        case .photo: false
+        case .ad, .promo: true
+        }
+    }
+
+    var isNativeAd: Bool {
         if case .ad = self { return true }
         return false
     }
@@ -133,8 +144,7 @@ final class DeckModel {
         let records = labels.records(for: ids)
         cards = cards.compactMap { card in
             guard case .photo(let asset, _) = card else { return card }
-            guard let record = records[asset.localIdentifier], record.isPendingReview,
-                  let classID = record.predictedClassID else { return nil }
+            guard let record = records[asset.localIdentifier], let classID = record.reviewClassID else { return nil }
             return .photo(asset: asset, prediction: DeckPrediction(classID: classID, confidence: record.predictionConfidence))
         }
         fill()
@@ -178,19 +188,26 @@ final class DeckModel {
             isExhausted = false
             return
         }
-        let shown = Set(cards.compactMap { $0.asset?.localIdentifier })
-        let records = labels.pendingReviewRecords(limit: needed + shown.count)
-            .filter { !shown.contains($0.assetID) }
-            .prefix(needed)
-        let assets = library.assets(ids: records.map(\.assetID))
-        for record in records {
-            guard let classID = record.predictedClassID else { continue }
-            guard let asset = assets[record.assetID] else {
-                // 보관함에서 지워진 사진
-                labels.clearPrediction(assetID: record.assetID)
-                continue
+        // 보관함에서 지워진 사진을 만나면 목록에서 빼고 그만큼 다시 가져온다.
+        for _ in 0..<5 {
+            let missing = Self.bufferSize - photoCount
+            guard missing > 0 else { break }
+            let shown = Set(cards.compactMap { $0.asset?.localIdentifier })
+            let records = labels.pendingReviewRecords(limit: missing + shown.count)
+                .filter { !shown.contains($0.assetID) }
+                .prefix(missing)
+            let assets = library.assets(ids: records.map(\.assetID))
+            var dropped = false
+            for record in records {
+                guard let classID = record.reviewClassID else { continue }
+                guard let asset = assets[record.assetID] else {
+                    labels.forgetMissingAsset(assetID: record.assetID)
+                    dropped = true
+                    continue
+                }
+                cards.append(.photo(asset: asset, prediction: DeckPrediction(classID: classID, confidence: record.predictionConfidence)))
             }
-            cards.append(.photo(asset: asset, prediction: DeckPrediction(classID: classID, confidence: record.predictionConfidence)))
+            if !dropped { break }
         }
         isExhausted = cards.isEmpty
     }
@@ -200,8 +217,13 @@ final class DeckModel {
         guard !purchases.isPro,
               !cards.isEmpty,
               !cards.contains(where: \.isAd),
-              let ad = ads.takeAdIfDue() else { return }
-        cards.insert(.ad(id: UUID(), ad: ad), at: min(1, cards.count))
+              let cardAd = ads.takeCardAdIfDue() else { return }
+        let card: DeckCard
+        switch cardAd {
+        case .native(let ad): card = .ad(id: UUID(), ad: ad)
+        case .promo: card = .promo(id: UUID())
+        }
+        cards.insert(card, at: min(1, cards.count))
     }
 
     // MARK: - 동작

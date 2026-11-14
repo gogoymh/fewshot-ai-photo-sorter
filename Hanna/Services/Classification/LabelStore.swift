@@ -44,14 +44,17 @@ final class LabelStore {
         return Dictionary(records.map { ($0.assetID, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
-    /// 검토 대기 사진 (신뢰도 높은 순). AI 예측은 검토 없이 확정하므로, 사용자가 분류 탭으로 되돌린 사진만 남는다.
-    /// 곧 자동 확정될 예측은 빼서 자동 분류 도중 검토 탭에 사진이 잠깐 나타났다 사라지지 않게 한다.
+    /// 자동 탭에서 확인할 사진: 수동 탭으로 되돌린 사진의 AI 예측(신뢰도 높은 순), 그다음 AI가 확정했고 아직 확인하지 않은 사진(최근 순).
+    /// AI가 확정한 사진은 이미 클래스와 갤러리에 들어가 있고, 여기서 맞는지 확인하거나 고친다.
+    /// 곧 자동 확정될 예측은 빼서 자동 분류 도중 사진이 잠깐 나타났다 사라지지 않게 한다.
     func pendingReviewRecords(limit: Int) -> [AssetRecord] {
+        let auto: String? = LabelSource.auto.rawValue
         var descriptor = FetchDescriptor<AssetRecord>(
             predicate: #Predicate {
-                $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort
+                $0.labelSourceRaw == auto
+                    || ($0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort)
             },
-            sortBy: [SortDescriptor(\.predictionConfidence, order: .reverse)]
+            sortBy: [SortDescriptor(\.predictionConfidence, order: .reverse), SortDescriptor(\.labeledAt, order: .reverse)]
         )
         descriptor.fetchLimit = limit
         return (try? context.fetch(descriptor)) ?? []
@@ -108,6 +111,17 @@ final class LabelStore {
 
     func clearPrediction(assetID: String) {
         guard let record = record(for: assetID) else { return }
+        record.predictedClassID = nil
+        record.predictionConfidence = 0
+        record.predictedAt = nil
+        save()
+        engine.updateCounts()
+    }
+
+    /// 보관함에서 지워진 사진의 라벨과 예측을 지워 자동 탭의 확인 목록에서 뺀다.
+    func forgetMissingAsset(assetID: String) {
+        guard let record = record(for: assetID) else { return }
+        record.clearLabel()
         record.predictedClassID = nil
         record.predictionConfidence = 0
         record.predictedAt = nil

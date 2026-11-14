@@ -40,6 +40,10 @@ final class WalkthroughUITests: XCTestCase {
         if environment["HANNA_UI_REWARDED"] == "1" {
             app.launchArguments += ["-freeAutoSortLimit", "\(freeLimit)"]
         }
+        // AdMob 광고가 내려오지 않는 상황: 광고 자리에 Pro 안내 카드가 나오는지 본다.
+        if environment["HANNA_UI_NO_FILL"] == "1" {
+            app.launchArguments.append("-noAdFill")
+        }
     }
 
     func testWalkthrough() throws {
@@ -115,10 +119,17 @@ final class WalkthroughUITests: XCTestCase {
         }
         dismissInterruptions()
 
-        // 검수 탭: AI가 분류한 사진은 플랜과 상관없이 바로 클래스로 들어가므로, 분류 탭으로 되돌린 사진이 없으면 비어 있다.
+        // 자동 탭: AI가 분류한 사진은 바로 클래스로 들어가고, 여기서 한 장씩 맞는지 확인한다.
         tab(1)
         Thread.sleep(forTimeInterval: 1.5)
         screenshot("review")
+        if environment["HANNA_UI_LABEL"] == "1" {
+            XCTAssertTrue(app.buttons["chip.0"].waitForExistence(timeout: 10), "자동 탭에 AI가 분류한 사진이 확인용으로 나와야 한다")
+            let adContinue = app.buttons["deck.adContinue"]
+            if adContinue.exists { adContinue.tap() } else { swipeUpOnCard() }
+            Thread.sleep(forTimeInterval: 1)
+            screenshot("review-after-accept")
+        }
 
         tab(2)
         Thread.sleep(forTimeInterval: 1)

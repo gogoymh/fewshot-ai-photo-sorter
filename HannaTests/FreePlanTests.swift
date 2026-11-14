@@ -19,6 +19,7 @@ struct FreePlanTests {
         if let source {
             record.applyLabel(UUID(), source: source)
             record.labeledAt = labeledAt
+            if record.autoSortedAt != nil { record.autoSortedAt = labeledAt }
         }
         context.insert(record)
     }
@@ -52,6 +53,23 @@ struct FreePlanTests {
         records[0].applyLabel(UUID(), source: .manual)
         try context.save()
         #expect(ClassificationEngine.autoSortedCount(since: start, upTo: 10, in: context) == 1)
+    }
+
+    @Test func acceptedAutoLabelStillCountsAndLeavesReview() throws {
+        let context = try makeContext()
+        let start = Calendar.current.startOfDay(for: .now)
+        insert(context, source: .auto, labeledAt: start.addingTimeInterval(60))
+        try context.save()
+        let record = try #require(try context.fetch(FetchDescriptor<AssetRecord>()).first)
+        let classID = try #require(record.labelClassID)
+        #expect(record.reviewClassID == classID)
+
+        // 자동 탭에서 맞다고 확인해도 오늘 한도는 돌아오지 않고, 확인 목록에서는 빠진다.
+        record.applyLabel(classID, source: .reviewAccepted)
+        try context.save()
+        #expect(ClassificationEngine.autoSortedCount(since: start, upTo: 10, in: context) == 1)
+        #expect(record.reviewClassID == nil)
+        #expect(record.isTrainingLabel)
     }
 
     @Test func splitsPredictionsAtLimit() {

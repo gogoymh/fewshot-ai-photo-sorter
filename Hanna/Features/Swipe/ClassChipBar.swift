@@ -55,7 +55,7 @@ struct ClassChipBar: View {
                 Text(photoClass.name)
                     .fontWeight(.semibold)
                     .lineLimit(1)
-                if isPredicted, let prediction, prediction.confidence < 0.999 {
+                if isPredicted, let prediction, prediction.confidence > 0, prediction.confidence < 0.999 {
                     Text(prediction.confidence, format: .percent.precision(.fractionLength(0)))
                         .font(.caption.weight(.semibold).width(.expanded))
                         .monospacedDigit()

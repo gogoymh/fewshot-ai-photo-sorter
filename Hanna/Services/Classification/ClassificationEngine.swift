@@ -30,7 +30,7 @@ final class ClassificationEngine {
 
     private(set) var phase: Phase = .idle
     private(set) var lastStopReason: StopReason?
-    /// 검수 대기 장수 (분류 탭으로 되돌린 사진 가운데 AI 예측이 있는 것)
+    /// 자동 탭에서 확인을 기다리는 장수 (AI가 확정했고 아직 확인하지 않은 사진 + 수동 탭으로 되돌린 사진의 AI 예측)
     private(set) var pendingReviewCount = 0
     /// 오늘 AI가 검토 없이 확정한 사진 수. 무료 한도 계산용이라 한도까지만 센다.
     private(set) var autoSortedToday = 0
@@ -108,11 +108,12 @@ final class ClassificationEngine {
         purchases.isPro ? nil : max(0, freeAutoSortLimit - autoSortedToday)
     }
 
-    /// 검토 대기 수와 오늘 자동 확정한 수를 다시 센다.
-    /// AI 예측은 플랜과 상관없이 검토 없이 확정하므로, 검토 대기는 사용자가 분류 탭으로 되돌린 사진만 남는다.
+    /// 확인 대기 수와 오늘 자동 확정한 수를 다시 센다.
     func updateCounts() {
+        let auto: String? = LabelSource.auto.rawValue
         let descriptor = FetchDescriptor<AssetRecord>(predicate: #Predicate {
-            $0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort
+            $0.labelSourceRaw == auto
+                || ($0.labelClassID == nil && $0.predictedClassID != nil && !$0.isSkipped && $0.excludedFromAutoSort)
         })
         pendingReviewCount = (try? context.fetchCount(descriptor)) ?? 0
         let today = Calendar.current.startOfDay(for: .now)
@@ -120,16 +121,16 @@ final class ClassificationEngine {
     }
 
     /// `start` 시각 이후 AI가 검토 없이 확정한 사진 수. 한도 계산에만 쓰므로 `limit`장까지만 센다.
-    /// 사용자가 다른 클래스로 고치거나 분류 탭으로 되돌린 사진은 빠진다. (AI가 틀린 사진은 한도에서 빼 준다)
+    /// 사용자가 다른 클래스로 고치거나 수동 탭으로 되돌린 사진은 빠진다. (AI가 틀린 사진은 한도에서 빼 준다)
+    /// 자동 탭에서 맞다고 확인한 사진은 그대로 센다.
     static func autoSortedCount(since start: Date, upTo limit: Int, in context: ModelContext) -> Int {
-        let auto: String? = LabelSource.auto.rawValue
         var descriptor = FetchDescriptor<AssetRecord>(
-            predicate: #Predicate { $0.labelSourceRaw == auto },
-            sortBy: [SortDescriptor(\.labeledAt, order: .reverse)]
+            predicate: #Predicate { $0.autoSortedAt != nil },
+            sortBy: [SortDescriptor(\.autoSortedAt, order: .reverse)]
         )
         descriptor.fetchLimit = limit
         let recent = (try? context.fetch(descriptor)) ?? []
-        return recent.filter { ($0.labeledAt ?? .distantPast) >= start }.count
+        return recent.filter { ($0.autoSortedAt ?? .distantPast) >= start }.count
     }
 
     /// 지금 자동 분류를 돌릴 수 있는 조건인지

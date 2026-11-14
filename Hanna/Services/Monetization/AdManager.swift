@@ -62,16 +62,31 @@ final class AdManager: NSObject {
         photosSinceAd += 1
     }
 
-    /// 광고를 넣을 차례면 하나 꺼낸다. 아직 로드된 광고가 없으면 다음 장에서 다시 시도한다.
-    func takeAdIfDue() -> NativeAd? {
-        guard photosSinceAd >= AppConfig.Ads.cardInterval else { return nil }
-        guard let ad = takeAd() else {
-            // 넣을 차례인데 광고가 없으면 다시 요청한다. 실패 직후라면 기다리는 시간이 지난 뒤에만 요청한다.
-            preload()
-            return nil
-        }
+    /// 사진 사이에 끼울 카드
+    enum CardAd {
+        case native(NativeAd)
+        /// AdMob 광고가 없을 때 대신 보여 주는 Pro 안내 카드
+        case promo
+    }
+
+    /// 스토어 스크린샷·UI 테스트에서 광고를 끈 개발 빌드인지. 이때는 Pro 안내 카드도 끼우지 않는다.
+    private static let isDisabledForTesting: Bool = {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-disableAds")
+        #else
+        false
+        #endif
+    }()
+
+    /// 광고를 넣을 차례면 카드를 하나 꺼낸다. 로드된 AdMob 광고가 없으면 Pro 안내 카드를 대신 넣어,
+    /// 광고가 내려오지 않을 때도 `AppConfig.Ads.cardInterval`장마다 카드가 나오게 한다.
+    func takeCardAdIfDue() -> CardAd? {
+        guard photosSinceAd >= AppConfig.Ads.cardInterval, !Self.isDisabledForTesting else { return nil }
         photosSinceAd = 0
-        return ad
+        if let ad = takeAd() { return .native(ad) }
+        // 다음 차례를 위해 다시 요청한다. 실패 직후라면 기다리는 시간이 지난 뒤에만 요청한다.
+        preload()
+        return .promo
     }
 
     // MARK: - 보상형 광고
@@ -124,7 +139,7 @@ final class AdManager: NSObject {
     @ObservationIgnored private var rewardedAd: RewardedAd? {
         didSet { isRewardedReady = rewardedAd != nil }
     }
-    /// 보상형 광고를 바로 보여 줄 수 있다. 광고가 준비됐을 때만 버튼을 보여 줘서, 눌렀는데 광고가 없는 일을 막는다.
+    /// 보상형 광고를 바로 보여 줄 수 있다. 준비되지 않았어도 버튼은 보여 주고, 누르면 불러온 뒤 보여 준다.
     private(set) var isRewardedReady = false
     @ObservationIgnored private var failedRewardedLoads = 0
     @ObservationIgnored private var rewardedRetry: Task<Void, Never>?
@@ -229,6 +244,10 @@ final class AdManager: NSObject {
 
     /// 광고 카드 하나를 꺼낸다. 꺼낸 뒤 다음 광고를 미리 로드한다.
     private func takeAd() -> NativeAd? {
+        #if DEBUG
+        // UI 테스트: AdMob 광고가 내려오지 않는 상황(출시 전 앱)을 흉내 내 Pro 안내 카드를 확인한다.
+        if ProcessInfo.processInfo.arguments.contains("-noAdFill") { return nil }
+        #endif
         guard !queue.isEmpty else { return nil }
         let ad = queue.removeFirst()
         loadedAdCount = queue.count
