@@ -15,7 +15,7 @@ Działa z aplikacją Zdjęcia
 Każda kategoria ma odpowiadający jej album w aplikacji Zdjęcia. Twoje oryginalne zdjęcia nigdy nie są przenoszone ani usuwane.
 
 Wersja bezpłatna i Pro
-• Bezpłatnie: do 4 kategorii. AI sortuje do 100 zdjęć pierwszego dnia, a potem 10 dziennie, a po obejrzeniu reklamy posortuje kolejnych 20. Między zdjęciami wyświetlane są reklamy.
+• Bezpłatnie: do 4 kategorii. AI sortuje do 30 zdjęć dziennie, a po każdej obejrzanej reklamie posortuje kolejnych 30. Między zdjęciami wyświetlane są reklamy.
 • Pro: nieograniczona liczba kategorii, cała biblioteka posortowana od razu, sortowanie w tle podczas ładowania iPhone’a i brak reklam. Wybierz plan miesięczny, roczny z 7-dniowym bezpłatnym okresem próbnym lub jednorazowy zakup dożywotni.
 
 Subskrypcje odnawiają się automatycznie, jeśli nie zostaną anulowane co najmniej 24 godziny przed końcem bieżącego okresu. Płatność jest pobierana z Twojego Konta Apple. Subskrypcjami możesz zarządzać lub anulować je w dowolnej chwili w ustawieniach konta App Store.

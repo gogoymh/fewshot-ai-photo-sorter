@@ -45,7 +45,7 @@ struct SwipeDeckView: View {
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 12)
-            .navigationTitle(mode == .labeling ? Text("Sort") : Text("Review"))
+            .navigationTitle(mode == .labeling ? Text("Manual") : Text("Auto"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
         }
@@ -580,14 +580,10 @@ private struct EngineStatusBanner: View {
     private var subtitle: String? {
         if let left = engine.autoSortsLeftToday {
             let limit = engine.freeAutoSortLimit
-            let daily = AppConfig.Free.dailyAutoSortLimit
             if left == 0, !engine.isRunning {
                 return String(localized: "Free plan: today's \(limit) photos are sorted. The AI continues tomorrow.")
             }
-            // 첫날은 넉넉한 한도와 다음 날부터의 한도를 함께 알린다.
-            return limit > daily
-                ? String(localized: "Free plan: the AI sorts up to \(limit) photos today, then \(daily) a day.")
-                : String(localized: "Free plan: the AI sorts up to \(limit) photos a day.")
+            return String(localized: "Free plan: the AI sorts up to \(limit) photos a day.")
         }
         if let accuracy = stats?.accuracy, let reviewed = stats?.reviewed, reviewed >= 5 {
             let percent = accuracy.formatted(.percent.precision(.fractionLength(0)))
@@ -635,7 +631,7 @@ private struct ReviewEmptyState: View {
             EmptyStateView(
                 symbol: "square.stack.3d.up",
                 title: "Not enough samples yet",
-                message: "Sort \(settings.minSamplesPerClass) photos into each class in the Sort tab, and the AI will sort the rest for you."
+                message: "Sort \(settings.minSamplesPerClass) photos into each class in the Manual tab, and the AI will sort the rest for you."
             )
         } else if !modelStore.isReady {
             VStack(spacing: 16) {

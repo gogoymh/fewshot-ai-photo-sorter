@@ -15,7 +15,7 @@ Fungerar med appen Bilder
 Varje kategori får ett motsvarande album i appen Bilder. Dina originalbilder flyttas eller raderas aldrig.
 
 Gratis och Pro
-• Gratis: upp till 4 kategorier. AI:n sorterar upp till 100 bilder första dagen och sedan 10 om dagen, och du kan titta på en annons för att sortera 20 till. Annonser visas mellan bilderna.
+• Gratis: upp till 4 kategorier. AI:n sorterar upp till 30 bilder om dagen, och varje annons du tittar på ger 30 till. Annonser visas mellan bilderna.
 • Pro: obegränsat antal kategorier, hela ditt bibliotek sorterat på en gång, sortering i bakgrunden medan din iPhone laddas och inga annonser. Välj månadsvis, årsvis med 7 dagars kostnadsfri provperiod eller ett engångsköp för livstid.
 
 Prenumerationer förnyas automatiskt om de inte sägs upp minst 24 timmar innan den aktuella perioden slutar. Betalningen debiteras ditt Apple-konto. Du kan när som helst hantera eller säga upp dem i dina kontoinställningar för App Store.

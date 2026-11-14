@@ -15,7 +15,7 @@ Funziona con l'app Foto
 Ogni categoria ha un album corrispondente nell'app Foto. Le foto originali non vengono mai spostate né eliminate.
 
 Gratis e Pro
-• Gratis: fino a 4 categorie. L'IA smista fino a 100 foto il primo giorno e poi 10 al giorno, e puoi guardare un annuncio per smistarne altre 20. Tra una foto e l'altra compaiono annunci pubblicitari.
+• Gratis: fino a 4 categorie. L'IA smista fino a 30 foto al giorno, e ogni annuncio che guardi ne smista altre 30. Tra una foto e l'altra compaiono annunci pubblicitari.
 • Pro: categorie illimitate, tutta la libreria smistata in una volta, smistamento in background mentre l'iPhone è in carica e nessuna pubblicità. Scegli tra abbonamento mensile, annuale con 7 giorni di prova gratuita o acquisto una tantum a vita.
 
 Gli abbonamenti si rinnovano automaticamente, a meno che non vengano disdetti almeno 24 ore prima della fine del periodo in corso. Il pagamento viene addebitato sull'Account Apple. Puoi gestire o disdire gli abbonamenti in qualsiasi momento nelle impostazioni del tuo account App Store.

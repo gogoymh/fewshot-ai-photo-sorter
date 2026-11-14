@@ -15,7 +15,7 @@ Radi s Appleovom aplikacijom za fotografije
 Svaka kategorija dobiva odgovarajući album u aplikaciji za fotografije. Vaše izvorne fotografije nikad se ne premještaju ni brišu.
 
 Besplatno i Pro
-• Besplatno: do 4 kategorije. AI razvrstava do 100 fotografija prvog dana, a zatim 10 dnevno, a možete pogledati oglas da razvrsta još 20. Između fotografija prikazuju se oglasi.
+• Besplatno: do 4 kategorije. AI razvrstava do 30 fotografija dnevno, a svaki pogledani oglas razvrstava još 30. Između fotografija prikazuju se oglasi.
 • Pro: neograničen broj kategorija, sve fotografije razvrstane odjednom, razvrstavanje u pozadini dok se iPhone puni i bez oglasa. Odaberite mjesečnu pretplatu, godišnju sa 7 dana besplatnog probnog razdoblja ili jednokratnu doživotnu kupnju.
 
 Pretplate se automatski obnavljaju ako se ne otkažu najmanje 24 sata prije kraja tekućeg razdoblja. Naplata se tereti vašem Apple računu. Pretplatama možete upravljati ili ih otkazati u bilo kojem trenutku u postavkama računa za App Store.

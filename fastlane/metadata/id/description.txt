@@ -15,7 +15,7 @@ Bekerja dengan app Foto
 Setiap kategori mendapatkan album yang sesuai di app Foto. Foto asli Anda tidak pernah dipindahkan atau dihapus.
 
 Gratis dan Pro
-• Gratis: hingga 4 kategori. AI memilah hingga 100 foto pada hari pertama lalu 10 foto per hari, dan Anda dapat menonton iklan untuk memilah 20 foto lagi. Iklan muncul di antara foto.
+• Gratis: hingga 4 kategori. AI memilah hingga 30 foto per hari, dan setiap iklan yang Anda tonton memilah 30 foto lagi. Iklan muncul di antara foto.
 • Pro: kategori tanpa batas, seluruh perpustakaan terpilah sekaligus, pemilahan di latar belakang saat iPhone diisi daya, dan tanpa iklan. Pilih paket bulanan, tahunan dengan uji coba gratis 7 hari, atau pembelian sekali seumur hidup.
 
 Langganan diperpanjang secara otomatis kecuali dibatalkan setidaknya 24 jam sebelum periode saat ini berakhir. Pembayaran ditagihkan ke Akun Apple Anda. Anda dapat mengelola atau membatalkannya kapan saja di pengaturan akun App Store Anda.

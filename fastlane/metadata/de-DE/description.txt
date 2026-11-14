@@ -15,7 +15,7 @@ Funktioniert mit der Fotos-App
 Für jede Kategorie wird ein passendes Album in der Fotos-App angelegt. Deine Originalfotos werden nie verschoben oder gelöscht.
 
 Kostenlos und Pro
-• Kostenlos: bis zu 4 Kategorien. Die KI sortiert am ersten Tag bis zu 100 Fotos und danach 10 pro Tag, und für ein Werbevideo sortiert sie 20 weitere. Zwischen den Fotos wird Werbung angezeigt.
+• Kostenlos: bis zu 4 Kategorien. Die KI sortiert bis zu 30 Fotos pro Tag, und für jedes Werbevideo sortiert sie 30 weitere. Zwischen den Fotos wird Werbung angezeigt.
 • Pro: unbegrenzt viele Kategorien, deine gesamte Mediathek auf einmal sortiert, Sortieren im Hintergrund, während dein iPhone lädt, und keine Werbung. Wähle ein Monatsabo, ein Jahresabo mit 7 Tagen kostenlosem Test oder einen einmaligen Kauf auf Lebenszeit.
 
 Abos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt werden. Die Zahlung wird über deinen Apple Account abgerechnet. Du kannst Abos jederzeit in den Einstellungen deines App Store-Accounts verwalten oder kündigen.

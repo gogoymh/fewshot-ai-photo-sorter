@@ -15,7 +15,7 @@ Werkt met de Foto's-app
 Elke categorie krijgt een bijbehorend album in de Foto's-app. Je originele foto's worden nooit verplaatst of verwijderd.
 
 Gratis en Pro
-• Gratis: tot 4 categorieën. De AI sorteert tot 100 foto's op de eerste dag en daarna 10 per dag, en je kunt een advertentie bekijken om er nog 20 te sorteren. Tussen de foto's verschijnen advertenties.
+• Gratis: tot 4 categorieën. De AI sorteert tot 30 foto's per dag, en voor elke advertentie die je bekijkt nog 30 extra. Tussen de foto's verschijnen advertenties.
 • Pro: onbeperkt aantal categorieën, je hele bibliotheek in één keer gesorteerd, sorteren op de achtergrond terwijl je iPhone oplaadt, en geen advertenties. Kies maandelijks, jaarlijks met een gratis proefperiode van 7 dagen, of een eenmalige aankoop voor altijd.
 
 Abonnementen worden automatisch verlengd, tenzij ze ten minste 24 uur voor het einde van de huidige periode worden opgezegd. De betaling wordt in rekening gebracht via je Apple Account. Je kunt je abonnement op elk moment beheren of opzeggen in de instellingen van je App Store-account.

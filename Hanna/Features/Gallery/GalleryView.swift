@@ -139,14 +139,14 @@ struct GalleryView: View {
             }
             .onChange(of: filter) { selection.removeAll() }
             .confirmationDialog(
-                Text("Return \(selection.count) photos to the Sort tab?"),
+                Text("Return \(selection.count) photos to the Manual tab?"),
                 isPresented: $confirmReturn,
                 titleVisibility: .visible
             ) {
-                Button("Return to Sort") { returnSelectionToSort() }
+                Button("Return to Manual") { returnSelectionToSort() }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Their sorting is removed and they show up in the Sort tab again.")
+                Text("Their sorting is removed and they show up in the Manual tab again.")
             }
             .alert("Couldn't prepare the photos for sharing.", isPresented: $shareFailed) {
                 Button("OK", role: .cancel) {}
@@ -413,7 +413,7 @@ struct GalleryView: View {
                 Button {
                     confirmReturn = true
                 } label: {
-                    Label("Return to Sort", systemImage: "arrow.uturn.backward")
+                    Label("Return to Manual", systemImage: "arrow.uturn.backward")
                 }
                 .buttonStyle(.rule)
                 .accessibilityIdentifier("gallery.returnToSort")
@@ -518,8 +518,8 @@ struct GalleryView: View {
         switch filter {
         case .all: ""
         case .sorted: "Photos you sort show up here, newest first. Tap one to change its class."
-        case .photoClass: "Photos you sort into this class in the Sort tab collect here."
-        case .pending: "Photos you move back to Sort show up here with the AI's suggestion until you review them."
+        case .photoClass: "Photos you sort into this class in the Manual tab collect here."
+        case .pending: "Photos you move back to Manual show up here with the AI's suggestion until you review them."
         case .skipped: "Photos you skip while sorting collect here."
         }
     }

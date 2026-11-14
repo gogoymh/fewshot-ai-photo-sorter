@@ -15,7 +15,7 @@ Fungerer med Bilder-appen
 Hver kategori får et tilsvarende album i Bilder-appen. Originalbildene dine blir aldri flyttet eller slettet.
 
 Gratis og Pro
-• Gratis: opptil 4 kategorier. KI-en sorterer opptil 100 bilder den første dagen og deretter 10 om dagen, og du kan se en annonse for å sortere 20 til. Det vises reklame mellom bildene.
+• Gratis: opptil 4 kategorier. KI-en sorterer opptil 30 bilder om dagen, og hver annonse du ser, gir 30 til. Det vises reklame mellom bildene.
 • Pro: ubegrensede kategorier, hele biblioteket sortert på én gang, sortering i bakgrunnen mens iPhonen lader, og ingen reklame. Velg månedlig, årlig med 7 dagers gratis prøveperiode eller et engangskjøp for livstid.
 
 Abonnementer fornyes automatisk med mindre de sies opp minst 24 timer før gjeldende periode utløper. Betalingen belastes Apple-kontoen din. Du kan når som helst administrere eller si opp abonnementer i kontoinnstillingene for App Store.

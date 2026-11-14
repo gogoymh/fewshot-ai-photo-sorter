@@ -15,7 +15,7 @@ Toimii Kuvat-apin kanssa
 Jokaiselle kategorialle luodaan vastaava albumi Kuvat-appiin. Alkuperäisiä kuviasi ei koskaan siirretä eikä poisteta.
 
 Ilmainen ja Pro
-• Ilmainen: enintään 4 kategoriaa. Tekoäly lajittelee ensimmäisenä päivänä enintään 100 kuvaa ja sen jälkeen 10 päivässä, ja katsomalla mainoksen saat lajiteltua 20 lisää. Kuvien välissä näytetään mainoksia.
+• Ilmainen: enintään 4 kategoriaa. Tekoäly lajittelee enintään 30 kuvaa päivässä, ja jokaisella katsotulla mainoksella saat lajiteltua 30 lisää. Kuvien välissä näytetään mainoksia.
 • Pro: rajattomasti kategorioita, koko kuvakirjasto lajiteltuna kerralla, lajittelu taustalla iPhonen latautuessa eikä mainoksia. Valitse kuukausitilaus, vuositilaus 7 päivän ilmaisella kokeilulla tai kertaostos pysyvään käyttöön.
 
 Tilaukset uusiutuvat automaattisesti, ellei niitä peruta viimeistään 24 tuntia ennen kuluvan jakson päättymistä. Maksu veloitetaan Apple-tililtäsi. Voit hallita tilauksia tai perua ne milloin tahansa App Storen tiliasetuksissa.

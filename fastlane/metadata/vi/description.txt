@@ -15,7 +15,7 @@ Hoạt động cùng ứng dụng Ảnh
 Mỗi danh mục có một album tương ứng trong ứng dụng Ảnh. Ảnh gốc của bạn không bao giờ bị di chuyển hay xóa.
 
 Miễn phí và Pro
-• Miễn phí: tối đa 4 danh mục. AI phân loại tối đa 100 ảnh trong ngày đầu và 10 ảnh mỗi ngày sau đó, và bạn có thể xem quảng cáo để phân loại thêm 20 ảnh. Quảng cáo xuất hiện giữa các ảnh.
+• Miễn phí: tối đa 4 danh mục. AI phân loại tối đa 30 ảnh mỗi ngày, và mỗi quảng cáo bạn xem sẽ phân loại thêm 30 ảnh. Quảng cáo xuất hiện giữa các ảnh.
 • Pro: không giới hạn danh mục, phân loại toàn bộ thư viện một lần, phân loại trong nền khi iPhone đang sạc và không có quảng cáo. Chọn gói tháng, gói năm với 7 ngày dùng thử miễn phí hoặc mua một lần dùng trọn đời.
 
 Gói đăng ký tự động gia hạn trừ khi bị hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc. Khoản thanh toán sẽ được tính vào Tài khoản Apple của bạn. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong cài đặt tài khoản App Store.

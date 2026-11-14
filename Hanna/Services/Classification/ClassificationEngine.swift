@@ -91,10 +91,9 @@ final class ClassificationEngine {
         return counts
     }
 
-    /// 오늘의 무료 자동 분류 한도. AI가 처음 자동 분류한 날은 `AppConfig.Free.firstDayAutoSortLimit`,
-    /// 보상형 광고를 볼 때마다 `AppConfig.Free.rewardedAutoSorts`장씩 늘어난다.
+    /// 오늘의 무료 자동 분류 한도. 보상형 광고를 볼 때마다 `AppConfig.Free.rewardedAutoSorts`장씩 늘어난다.
     var freeAutoSortLimit: Int {
-        AppConfig.Free.autoSortLimit(firstAutoSortDay: settings.firstAutoSortDay) + settings.rewardedAutoSorts()
+        AppConfig.Free.autoSortLimit + settings.rewardedAutoSorts()
     }
 
     /// 무료 플랜: 보상형 광고를 끝까지 보면 오늘 한도를 늘리고 바로 이어서 분류한다.
@@ -118,15 +117,6 @@ final class ClassificationEngine {
         pendingReviewCount = (try? context.fetchCount(descriptor)) ?? 0
         let today = Calendar.current.startOfDay(for: .now)
         autoSortedToday = Self.autoSortedCount(since: today, upTo: freeAutoSortLimit, in: context)
-        // 처음 자동 분류한 날을 기록한다. 오늘 자동 분류한 사진이 있으면 오늘이 첫날이고,
-        // 예전에만 있으면(예: Pro를 쓰다 이 버전으로 올라온 경우) 첫날은 이미 지난 것으로 둔다.
-        if settings.firstAutoSortDay == nil {
-            if autoSortedToday > 0 {
-                settings.firstAutoSortDay = today
-            } else if Self.autoSortedCount(since: .distantPast, upTo: 1, in: context) > 0 {
-                settings.firstAutoSortDay = .distantPast
-            }
-        }
     }
 
     /// `start` 시각 이후 AI가 검토 없이 확정한 사진 수. 한도 계산에만 쓰므로 `limit`장까지만 센다.

@@ -64,27 +64,6 @@ struct FreePlanTests {
     }
 }
 
-/// 첫날 한도: AI가 처음 자동 분류한 날만 넉넉하게, 다음 날부터 하루 한도
-struct FreePlanLimitTests {
-    private let calendar = Calendar(identifier: .gregorian)
-
-    @Test func firstDayGetsLargerLimit() throws {
-        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 2, hour: 15)))
-        let today = calendar.startOfDay(for: now)
-        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: today))
-        let first = AppConfig.Free.firstDayAutoSortLimit
-        let daily = AppConfig.Free.dailyAutoSortLimit
-        #expect(first > daily)
-        // 아직 자동 분류한 적이 없으면 첫날 한도
-        #expect(AppConfig.Free.autoSortLimit(firstAutoSortDay: nil, now: now, calendar: calendar) == first)
-        // 처음 자동 분류한 날 안에서는 첫날 한도
-        #expect(AppConfig.Free.autoSortLimit(firstAutoSortDay: today, now: now, calendar: calendar) == first)
-        // 다음 날부터, 또는 예전에 이미 자동 분류한 적이 있으면 하루 한도
-        #expect(AppConfig.Free.autoSortLimit(firstAutoSortDay: yesterday, now: now, calendar: calendar) == daily)
-        #expect(AppConfig.Free.autoSortLimit(firstAutoSortDay: .distantPast, now: now, calendar: calendar) == daily)
-    }
-}
-
 /// 보상형 광고: 볼 때마다 오늘 한도가 늘고, 날이 바뀌면 다시 0부터
 struct RewardedAutoSortTests {
     private let calendar = Calendar(identifier: .gregorian)

@@ -15,7 +15,7 @@ Funcționează cu aplicația Poze
 Fiecare categorie primește un album corespunzător în aplicația Poze. Pozele originale nu sunt niciodată mutate sau șterse.
 
 Gratuit și Pro
-• Gratuit: până la 4 categorii. AI-ul sortează până la 100 de poze în prima zi, apoi 10 pe zi, și poți urmări o reclamă ca să mai sortezi 20. Între poze apar reclame.
+• Gratuit: până la 4 categorii. AI-ul sortează până la 30 de poze pe zi, iar fiecare reclamă urmărită mai sortează 30. Între poze apar reclame.
 • Pro: categorii nelimitate, toată biblioteca sortată dintr-odată, sortare în fundal cât timp iPhone-ul se încarcă și fără reclame. Alege abonament lunar, anual cu 7 zile de probă gratuită sau o achiziție unică pe viață.
 
 Abonamentele se reînnoiesc automat dacă nu sunt anulate cu cel puțin 24 de ore înainte de sfârșitul perioadei curente. Plata se încasează din contul tău Apple. Le poți gestiona sau anula oricând din configurările contului App Store.

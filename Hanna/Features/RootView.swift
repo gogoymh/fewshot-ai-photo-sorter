@@ -46,10 +46,10 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $tab) {
             SwipeDeckView(mode: .labeling)
-                .tabItem { Label("Sort", systemImage: "square.stack.fill") }
+                .tabItem { Label("Manual", systemImage: "square.stack.fill") }
                 .tag(Tab.labeling)
             SwipeDeckView(mode: .review)
-                .tabItem { Label("Review", systemImage: "checkmark.seal.fill") }
+                .tabItem { Label("Auto", systemImage: "checkmark.seal.fill") }
                 .badge(engine.pendingReviewCount)
                 .tag(Tab.review)
             CameraTabView()

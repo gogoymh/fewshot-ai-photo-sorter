@@ -36,12 +36,6 @@ final class AppSettings {
         didSet { defaults.set(seenTutorialVersion, forKey: Keys.tutorialVersion) }
     }
 
-    /// AI가 처음으로 사진을 자동 분류한 날 (그날 0시). 무료 플랜은 이날만 한도를 넉넉하게 준다.
-    /// 플랜과 상관없이 기록해, Pro를 쓰다 무료로 돌아와도 첫날 한도를 다시 받지 않게 한다.
-    var firstAutoSortDay: Date? {
-        didSet { defaults.set(firstAutoSortDay, forKey: Keys.firstAutoSortDay) }
-    }
-
     /// 보상형 광고로 늘린 자동 분류 장수와 그 날짜 (그날 0시). 날이 바뀌면 0부터 다시 센다.
     var rewardedAutoSortsDay: Date? {
         didSet { defaults.set(rewardedAutoSortsDay, forKey: Keys.rewardedDay) }
@@ -72,7 +66,6 @@ final class AppSettings {
         albumSyncEnabled = defaults.object(forKey: Keys.albumSync) as? Bool ?? true
         hasIntroducedAds = defaults.bool(forKey: Keys.adsIntroduced)
         seenTutorialVersion = defaults.integer(forKey: Keys.tutorialVersion)
-        firstAutoSortDay = defaults.object(forKey: Keys.firstAutoSortDay) as? Date
         rewardedAutoSortsDay = defaults.object(forKey: Keys.rewardedDay) as? Date
         rewardedAutoSortsCount = defaults.integer(forKey: Keys.rewardedCount)
         // 예전 버전의 하루 자동 분류 사용량 기록은 더 이상 쓰지 않는다.
@@ -87,7 +80,6 @@ final class AppSettings {
         static let albumSync = "albumSyncEnabled"
         static let adsIntroduced = "hasIntroducedAds"
         static let tutorialVersion = "seenTutorialVersion"
-        static let firstAutoSortDay = "firstAutoSortDay"
         static let rewardedDay = "rewardedAutoSortsDay"
         static let rewardedCount = "rewardedAutoSortsCount"
     }

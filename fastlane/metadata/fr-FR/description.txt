@@ -15,7 +15,7 @@ Fonctionne avec l’app Photos
 Chaque catégorie dispose d’un album correspondant dans l’app Photos. Vos photos d’origine ne sont jamais déplacées ni supprimées.
 
 Gratuit et Pro
-• Gratuit : jusqu’à 4 catégories. L’IA trie jusqu’à 100 photos le premier jour, puis 10 par jour, et vous pouvez regarder une publicité pour en trier 20 de plus. Des publicités s’affichent entre les photos.
+• Gratuit : jusqu’à 4 catégories. L’IA trie jusqu’à 30 photos par jour, et chaque publicité regardée permet d’en trier 30 de plus. Des publicités s’affichent entre les photos.
 • Pro : catégories illimitées, toute votre photothèque triée d’un coup, tri en arrière-plan pendant que votre iPhone se recharge, et aucune publicité. Choisissez l’abonnement mensuel, l’abonnement annuel avec 7 jours d’essai gratuit, ou un achat unique à vie.
 
 Les abonnements sont renouvelés automatiquement, sauf s’ils sont annulés au moins 24 heures avant la fin de la période en cours. Le paiement est débité de votre compte Apple. Vous pouvez gérer ou annuler votre abonnement à tout moment dans les réglages de votre compte App Store.

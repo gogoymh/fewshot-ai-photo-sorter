@@ -15,7 +15,7 @@ Works with the Photos app
 Each class gets a matching album in the Photos app. Your original photos are never moved or deleted.
 
 Free and Pro
-• Free: up to 4 classes. The AI sorts up to 100 photos on the first day and 10 a day after that, and you can watch an ad to sort 20 more. Ads appear between photos.
+• Free: up to 4 classes. The AI sorts up to 30 photos a day, and each ad you watch lets it sort 30 more. Ads appear between photos.
 • Pro: unlimited classes, your whole library sorted at once, background sorting while your iPhone charges, and no ads. Choose monthly, yearly with a 7-day free trial, or a one-time lifetime purchase.
 
 Subscriptions renew automatically unless canceled at least 24 hours before the current period ends. Payment is charged to your Apple Account. You can manage or cancel anytime in your App Store account settings.

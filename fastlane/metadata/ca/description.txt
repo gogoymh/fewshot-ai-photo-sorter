@@ -15,7 +15,7 @@ Funciona amb l'app Fotos
 Cada categoria té un àlbum corresponent a l'app Fotos. Les fotos originals mai no es mouen ni s'eliminen.
 
 Gratis i Pro
-• Gratis: fins a 4 categories. La IA classifica fins a 100 fotos el primer dia i 10 al dia després, i pots mirar un anunci per classificar-ne 20 més. Apareixen anuncis entre les fotos.
+• Gratis: fins a 4 categories. La IA classifica fins a 30 fotos al dia, i cada anunci que mires permet classificar-ne 30 més. Apareixen anuncis entre les fotos.
 • Pro: categories il·limitades, tota la fototeca classificada de cop, classificació en segon pla mentre l'iPhone es carrega i sense anuncis. Tria mensual, anual amb 7 dies de prova gratuïta o una compra única vitalícia.
 
 Les subscripcions es renoven automàticament tret que es cancel·lin com a mínim 24 hores abans que acabi el període actual. El pagament es carrega al teu compte d'Apple. Pots gestionar-les o cancel·lar-les en qualsevol moment a la configuració del teu compte de l'App Store.

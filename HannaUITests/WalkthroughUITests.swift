@@ -19,8 +19,7 @@ final class WalkthroughUITests: XCTestCase {
     private var consentHandled = false
 
     private var language: String { environment["HANNA_UI_LANG"] ?? "en" }
-    /// HANNA_UI_REWARDED 확인에서 쓸 무료 한도. 개발 빌드는 -freeAutoSortLimit로 줄이고,
-    /// Release 빌드(옵션이 없다)는 첫날이 지난 것으로 설정해 하루 한도(10)로 확인한다.
+    /// HANNA_UI_REWARDED 확인에서 쓸 무료 한도. 개발 빌드는 -freeAutoSortLimit로 줄인다.
     private var freeLimit: Int { Int(environment["HANNA_UI_FREE_LIMIT"] ?? "") ?? 5 }
     private var classIndices: [Int] {
         (environment["HANNA_UI_CLASSES"] ?? "3,6,7").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
@@ -105,9 +104,9 @@ final class WalkthroughUITests: XCTestCase {
             if environment["HANNA_UI_REWARDED"] == "1" {
                 checkRewardedAd()
             } else {
-                // 무료 플랜 첫날: AI가 하루 한도(10장)보다 많이, 첫날 한도까지 바로 클래스로 확정한다.
+                // 무료 플랜: AI가 하루 한도(30장) 안에서 남은 사진을 바로 클래스로 확정한다.
                 tab(4)
-                XCTAssertTrue(waitForAutoSorted(moreThan: 10, timeout: 300), "첫날에는 AI가 10장보다 많이 자동 분류해야 한다")
+                XCTAssertTrue(waitForAutoSorted(moreThan: 10, timeout: 300), "AI가 10장보다 많이 자동 분류해야 한다")
                 screenshot("settings-after-auto")
                 tab(0)
                 Thread.sleep(forTimeInterval: 1)
@@ -140,8 +139,8 @@ final class WalkthroughUITests: XCTestCase {
         }
     }
 
-    /// 한도(5장)에 닿으면 검토 탭 배너에 보상형 광고 버튼이 나오고, 광고를 끝까지 보면 AI가 더 분류한다.
-    /// 분류 탭에는 이 버튼이 나오지 않는다.
+    /// 한도(5장)에 닿으면 자동 탭 배너에 보상형 광고 버튼이 나오고, 광고를 끝까지 보면 AI가 더 분류한다.
+    /// 수동 탭에는 이 버튼이 나오지 않는다.
     private func checkRewardedAd() {
         let rewarded = app.buttons["status.rewarded"]
         tab(1)
@@ -150,11 +149,11 @@ final class WalkthroughUITests: XCTestCase {
             dismissInterruptions()
             Thread.sleep(forTimeInterval: 2)
         }
-        XCTAssertTrue(rewarded.exists, "한도에 닿으면 검토 탭에 보상형 광고 버튼이 나와야 한다")
+        XCTAssertTrue(rewarded.exists, "한도에 닿으면 자동 탭에 보상형 광고 버튼이 나와야 한다")
         screenshot("review-limit-rewarded")
         tab(0)
         Thread.sleep(forTimeInterval: 1)
-        XCTAssertFalse(rewarded.exists, "분류 탭에는 보상형 광고 버튼이 없어야 한다")
+        XCTAssertFalse(rewarded.exists, "수동 탭에는 보상형 광고 버튼이 없어야 한다")
         tab(1)
         XCTAssertTrue(rewarded.waitForExistence(timeout: 5))
         rewarded.tap()

@@ -52,23 +52,18 @@ nonisolated enum AppConfig {
     enum Free {
         static let maxClasses = 4
         /// AI가 검토 없이 클래스로 확정하는 사진 수 (하루, 기기 시간으로 자정에 다시 채워진다)
-        static let dailyAutoSortLimit = 10
-        /// AI가 처음 자동 분류한 날의 한도. 직접 분류한 몇 장보다 AI가 훨씬 많이 정리하는 것을 첫날 보여 준다.
-        static let firstDayAutoSortLimit = 100
+        static let dailyAutoSortLimit = 30
 
         /// 보상형 광고를 한 번 끝까지 보면 오늘 더 자동 분류하는 장수. 하루에 볼 수 있는 횟수는 제한하지 않는다.
-        static let rewardedAutoSorts = 20
+        static let rewardedAutoSorts = 30
 
-        /// 오늘의 무료 자동 분류 한도 (광고 보상 제외). 아직 자동 분류한 적이 없거나 처음 자동 분류한 날이면 첫날 한도를 쓴다.
-        static func autoSortLimit(firstAutoSortDay: Date?, now: Date = .now, calendar: Calendar = .current) -> Int {
+        /// 오늘의 무료 자동 분류 한도 (광고 보상 제외)
+        static var autoSortLimit: Int {
             #if DEBUG
             // 개발 빌드 확인용: 한도에 닿는 상황을 사진 몇 장으로 만든다. (-freeAutoSortLimit 5)
             let override = UserDefaults.standard.integer(forKey: "freeAutoSortLimit")
             if override > 0 { return override }
             #endif
-            guard let firstAutoSortDay, !calendar.isDate(firstAutoSortDay, inSameDayAs: now) else {
-                return firstDayAutoSortLimit
-            }
             return dailyAutoSortLimit
         }
     }

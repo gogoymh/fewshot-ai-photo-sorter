@@ -15,7 +15,7 @@ Funguje s aplikací Fotky
 Každá kategorie dostane odpovídající album v aplikaci Fotky. Vaše původní fotky se nikdy nepřesouvají ani nemažou.
 
 Zdarma a Pro
-• Zdarma: až 4 kategorie. AI roztřídí první den až 100 fotek a poté 10 denně, a po zhlédnutí reklamy roztřídí dalších 20. Mezi fotkami se zobrazují reklamy.
+• Zdarma: až 4 kategorie. AI roztřídí až 30 fotek denně a po každé zhlédnuté reklamě roztřídí dalších 30. Mezi fotkami se zobrazují reklamy.
 • Pro: neomezený počet kategorií, celá knihovna roztříděná najednou, třídění na pozadí během nabíjení iPhonu a žádné reklamy. Vyberte si měsíční předplatné, roční se 7denní zkušební verzí zdarma nebo jednorázový doživotní nákup.
 
 Předplatné se automaticky obnovuje, pokud ho nezrušíte alespoň 24 hodin před koncem aktuálního období. Platba bude stržena z vašeho Apple Účtu. Předplatné můžete kdykoli spravovat nebo zrušit v nastavení účtu App Store.

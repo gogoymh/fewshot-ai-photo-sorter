@@ -15,7 +15,7 @@ Funciona com a app Fotos
 Cada categoria tem um álbum correspondente na app Fotos. As tuas fotos originais nunca são movidas nem apagadas.
 
 Gratuito e Pro
-• Gratuito: até 4 categorias. A IA classifica até 100 fotos no primeiro dia e 10 por dia depois, e podes ver um anúncio para classificar mais 20. São apresentados anúncios entre as fotos.
+• Gratuito: até 4 categorias. A IA classifica até 30 fotos por dia, e cada anúncio que vês classifica mais 30. São apresentados anúncios entre as fotos.
 • Pro: categorias ilimitadas, toda a fototeca classificada de uma só vez, classificação em segundo plano enquanto o iPhone carrega e sem anúncios. Escolhe mensal, anual com 7 dias de teste gratuito ou uma compra única vitalícia.
 
 As subscrições são renovadas automaticamente, exceto se forem canceladas pelo menos 24 horas antes do fim do período atual. O pagamento é cobrado na tua Conta Apple. Podes gerir ou cancelar a qualquer momento nas definições da tua conta da App Store.
