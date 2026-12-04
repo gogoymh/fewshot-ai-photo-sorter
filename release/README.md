@@ -39,7 +39,7 @@ scripts/release_preflight.sh --archive
 ### 3. 업로드
 App Store Connect API 키 하나로 빌드와 스토어 자료(35개 언어 문구, 스크린샷 210장, 심사 정보)를 올린다. 심사 제출은 App Store Connect에서 직접 누른다.
 - [ ] **API 키**: App Store Connect › 사용자 및 액세스 › 통합 › App Store Connect API › 키 생성(역할 "앱 관리"). Issuer ID, 키 ID, `.p8` 파일(한 번만 받을 수 있음)을 보관한다. `.p8`은 git에 넣지 않는다(`.gitignore`).
-- [ ] **심사 연락처 전화번호**: `fastlane/metadata/review_information/phone_number.txt` (App Store Connect 필수 항목, 예: `+82 10-1234-5678`).
+- [ ] **심사 연락처 전화번호**: `fastlane/metadata/review_information/phone_number.txt`를 로컬에만 만든다 (App Store Connect 필수 항목, 예: `+82 10-1234-5678`). 이 파일은 git에 넣지 않는다.
 - [ ] fastlane 설치: `brew install fastlane`
 - 서명: 키체인의 **Apple Distribution** 인증서(Xcode › Settings › Accounts › Manage Certificates에서 생성)와 API로 만든 App Store 프로파일 **"Albumate App Store"**(2027-10-18 만료)로 직접 서명한다(`release/ExportOptions.plist`). 앱 관리 역할의 API 키로는 Xcode 자동 서명(클라우드 인증서·프로파일 자동 생성)이 막혀 있기 때문이다.
 ```bash

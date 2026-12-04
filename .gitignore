@@ -24,3 +24,6 @@ fastlane/screenshots/
 *.p8
 fastlane/report.xml
 fastlane/Preview.html
+
+# 심사 연락처 전화번호. 로컬에만 두고 커밋하지 않는다.
+fastlane/metadata/review_information/phone_number.txt
