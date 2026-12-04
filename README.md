@@ -54,16 +54,12 @@ Auto-sorting starts when at least two classes each have enough labeled photos. T
 
 Fewshot uses Google's EmbeddingGemma 2 model. It runs on the iPhone through LiteRT and turns each photo into a vector. A new photo is compared with the photos you already sorted.
 
-```mermaid
-flowchart LR
-  labeled["Photos you sort"] --> gemma["Google EmbeddingGemma 2"]
-  incoming["A new photo"] --> gemma
-  gemma --> vectors["Vectors on the phone"]
-  vectors --> nearest["Mean cosine similarity of the 5 nearest samples in each class"]
-  nearest --> softmax["Softmax at temperature 0.05"]
-  softmax --> filed["Filed when confidence meets the strictness you picked"]
-  softmax --> manual["Stays on Manual when confidence is under that line"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/how-it-works-dark.png">
+    <img src="docs/how-it-works.png" width="900" alt="Photos you sort and a new photo pass through Google EmbeddingGemma 2 on the iPhone. Each class is scored by the mean cosine of its 5 nearest samples, then a softmax at temperature 0.05. The photo is filed when confidence meets the strictness you set, and stays on Manual under that line.">
+  </picture>
+</p>
 
 1. The model turns a photo into an embedding. A video contributes up to 4 frames, spaced across the clip, as one input. The long side of an image is capped at 768 pixels.
 2. Each class is scored by the mean cosine similarity of its 5 nearest samples. A fixed number of neighbors keeps a class with a larger sample set from winning on size alone. The classifier keeps the 300 most recent samples of each class.

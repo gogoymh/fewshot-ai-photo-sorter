@@ -1,0 +1,374 @@
+<!doctype html>
+<!-- Source of the How it works figure. Render at 1180×560, device scale 2:
+     how-it-works.html → how-it-works.png
+     how-it-works.html#dark → how-it-works-dark.png -->
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8">
+<title>How Fewshot files a photo</title>
+<script>
+  document.documentElement.className = location.hash === "#dark" ? "dark" : "light";
+</script>
+<style>
+  html.light {
+    --ink: #161513;
+    --paper: #f3f0e8;
+    --muted: rgba(22, 21, 19, 0.56);
+    --rule: rgba(22, 21, 19, 0.22);
+    --faint: rgba(22, 21, 19, 0.45);
+  }
+  html.dark {
+    --ink: #f3f0e8;
+    --paper: #11110f;
+    --muted: rgba(243, 240, 232, 0.62);
+    --rule: rgba(243, 240, 232, 0.24);
+    --faint: rgba(243, 240, 232, 0.5);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); }
+  body {
+    width: 1180px;
+    height: 560px;
+    color: var(--ink);
+    font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .plate {
+    width: 1180px;
+    height: 560px;
+    padding: 26px 36px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .mast {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 10px;
+  }
+  .mast b {
+    font-weight: 650;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .mast span {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .machine {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 292px 36px 312px 36px 1fr;
+    grid-template-rows: auto 236px;
+    align-items: center;
+  }
+  .kicker {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    grid-row: 1;
+    align-self: end;
+    padding-bottom: 8px;
+  }
+  .k1 { grid-column: 1; }
+  .k2 { grid-column: 3; }
+  .k3 { grid-column: 5; }
+  .join {
+    grid-row: 2;
+    height: 1px;
+    background: var(--ink);
+    position: relative;
+  }
+  .j1 { grid-column: 2; }
+  .j2 { grid-column: 4; }
+  .join::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3.5px;
+    border-left: 7px solid var(--ink);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+  .inputs {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    height: 236px;
+    align-items: end;
+  }
+  .pile, .one { display: contents; }
+  .stack {
+    position: relative;
+    width: 104px;
+    height: 128px;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    margin-bottom: 18px;
+  }
+  .pile .cap { grid-column: 1; grid-row: 2; }
+  .one .cap { grid-column: 2; grid-row: 2; }
+  .sheet {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+  }
+  .sheet.back { transform: translate(-10px, -8px) rotate(-7deg); opacity: 0.32; }
+  .sheet.mid { transform: translate(9px, -6px) rotate(5deg); opacity: 0.55; }
+  .sheet.front { display: flex; align-items: flex-end; padding: 10px; }
+  .ticks { display: flex; gap: 5px; }
+  .ticks i { width: 3px; height: 18px; background: var(--ink); display: block; }
+  .fresh {
+    width: 92px;
+    height: 112px;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    margin-bottom: 28px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    display: grid;
+    place-items: center;
+  }
+  .probe {
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .probe i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: block; }
+  .cap {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 640;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .model {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: stretch;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 26px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+  .model h2 {
+    margin: 8px 0 0;
+    font-size: 27px;
+    line-height: 1.02;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .model .meta {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    opacity: 0.82;
+  }
+  .space {
+    grid-column: 5;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .space svg { width: 286px; height: 196px; display: block; }
+  .figure-cap {
+    margin: 0;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .decision {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 18px;
+    align-items: end;
+    padding-top: 8px;
+  }
+  .decision .kicker { padding-bottom: 6px; }
+  .decision h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  .formula {
+    margin: 3px 0 0;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .ruler svg { width: 100%; height: 108px; display: block; }
+  .outcome {
+    margin: 0;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .outcome b { color: var(--ink); font-weight: 650; }
+</style>
+</head>
+<body>
+<article class="plate">
+  <header class="mast">
+    <b>How a photo is filed</b>
+    <span>On the iPhone</span>
+  </header>
+
+  <div class="machine">
+    <p class="kicker k1">01 · You</p>
+    <p class="kicker k2">02 · Model</p>
+    <p class="kicker k3">03 · Compare</p>
+
+    <div class="inputs">
+      <div class="pile">
+        <div class="stack" aria-hidden="true">
+          <div class="sheet back"></div>
+          <div class="sheet mid"></div>
+          <div class="sheet front"><div class="ticks"><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <p class="cap">Photos you sort</p>
+      </div>
+      <div class="one">
+        <div class="fresh" aria-hidden="true"><div class="probe"><i></i></div></div>
+        <p class="cap">A new photo</p>
+      </div>
+    </div>
+
+    <div class="join j1" aria-hidden="true"></div>
+
+    <section class="model">
+      <div>
+        <div class="brand">Google</div>
+        <h2>EmbeddingGemma 2</h2>
+      </div>
+      <p class="meta">LiteRT, on this iPhone.<br>Each photo becomes a vector.<br>The vectors stay on the phone.</p>
+    </section>
+
+    <div class="join j2" aria-hidden="true"></div>
+
+    <div class="space">
+      <svg viewBox="0 0 300 214" aria-hidden="true">
+        <g fill="none" stroke="var(--ink)" stroke-width="1.25">
+          <circle cx="78" cy="58" r="34" opacity="0.35"/>
+          <circle cx="214" cy="96" r="38"/>
+          <circle cx="108" cy="162" r="34" opacity="0.35"/>
+        </g>
+        <g fill="var(--ink)">
+          <circle cx="66" cy="46" r="3"/><circle cx="88" cy="44" r="3.3"/><circle cx="74" cy="62" r="2.7"/>
+          <circle cx="94" cy="60" r="3.1"/><circle cx="68" cy="74" r="3.2"/><circle cx="90" cy="76" r="2.6"/>
+          <circle cx="58" cy="60" r="2.5"/><circle cx="82" cy="54" r="2.9"/><circle cx="100" cy="50" r="2.4"/>
+
+          <circle cx="94" cy="150" r="2.9"/><circle cx="118" cy="146" r="3.2"/><circle cx="90" cy="168" r="2.6"/>
+          <circle cx="114" cy="166" r="3"/><circle cx="102" cy="180" r="2.7"/><circle cx="126" cy="174" r="3.2"/>
+          <circle cx="80" cy="156" r="2.5"/><circle cx="128" cy="156" r="2.4"/><circle cx="106" cy="156" r="2.9"/>
+          <circle cx="118" cy="188" r="2.5"/>
+
+          <circle cx="196" cy="78" r="2.3" opacity="0.4"/>
+          <circle cx="236" cy="112" r="2.3" opacity="0.4"/>
+          <circle cx="228" cy="80" r="2.3" opacity="0.4"/>
+          <circle cx="198" cy="92" r="4.2"/>
+          <circle cx="214" cy="104" r="3.9"/>
+          <circle cx="196" cy="112" r="4.4"/>
+          <circle cx="216" cy="120" r="3.7"/>
+          <circle cx="232" cy="96" r="4.1"/>
+
+          <circle cx="188" cy="52" r="1.8" opacity="0.75"/>
+          <circle cx="196" cy="62" r="1.8" opacity="0.75"/>
+          <circle cx="204" cy="72" r="1.8" opacity="0.75"/>
+          <circle cx="212" cy="82" r="1.8" opacity="0.75"/>
+
+          <circle cx="176" cy="28" r="8.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="176" cy="28" r="3.1"/>
+        </g>
+      </svg>
+      <p class="figure-cap">Mean cosine of the 5 nearest<br>samples in each class.</p>
+    </div>
+  </div>
+
+  <section class="decision">
+    <div>
+      <p class="kicker">04 · Decide</p>
+      <h2>Softmax</h2>
+      <p class="formula">τ = 0.05</p>
+    </div>
+    <div>
+      <div class="ruler">
+        <svg viewBox="0 0 900 78" role="img" aria-label="Strictness marks at 0.50 relaxed, 0.65 balanced, and 0.80 strict">
+          <line x1="12" y1="22" x2="888" y2="22" stroke="var(--rule)" stroke-width="1.25"/>
+          <g stroke="var(--ink)">
+            <line x1="12" y1="22" x2="12" y2="8" stroke-width="1.3"/>
+            <line x1="888" y1="22" x2="888" y2="8" stroke-width="1.3"/>
+            <g stroke-width="1.05" opacity="0.35">
+              <line x1="55.8" y1="22" x2="55.8" y2="14"/>
+              <line x1="99.6" y1="22" x2="99.6" y2="14"/>
+              <line x1="143.4" y1="22" x2="143.4" y2="14"/>
+              <line x1="187.2" y1="22" x2="187.2" y2="14"/>
+              <line x1="231" y1="22" x2="231" y2="14"/>
+              <line x1="274.8" y1="22" x2="274.8" y2="14"/>
+              <line x1="318.6" y1="22" x2="318.6" y2="14"/>
+              <line x1="362.4" y1="22" x2="362.4" y2="14"/>
+              <line x1="406.2" y1="22" x2="406.2" y2="14"/>
+              <line x1="493.8" y1="22" x2="493.8" y2="14"/>
+              <line x1="537.6" y1="22" x2="537.6" y2="14"/>
+              <line x1="625.2" y1="22" x2="625.2" y2="14"/>
+              <line x1="669" y1="22" x2="669" y2="14"/>
+              <line x1="756.6" y1="22" x2="756.6" y2="14"/>
+              <line x1="800.4" y1="22" x2="800.4" y2="14"/>
+              <line x1="844.2" y1="22" x2="844.2" y2="14"/>
+            </g>
+            <line x1="450" y1="22" x2="450" y2="2" stroke-width="1.6"/>
+            <line x1="581.4" y1="22" x2="581.4" y2="2" stroke-width="1.6"/>
+            <line x1="712.8" y1="22" x2="712.8" y2="2" stroke-width="1.6"/>
+          </g>
+          <g fill="var(--ink)" font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="13" text-anchor="middle">
+            <text x="450" y="44">0.50</text>
+            <text x="581.4" y="44">0.65</text>
+            <text x="712.8" y="44">0.80</text>
+          </g>
+          <g fill="var(--muted)" font-family="SF Pro Text, SF Pro Display, -apple-system, Helvetica Neue, sans-serif" font-size="11" font-weight="650" letter-spacing="1.4" text-anchor="middle">
+            <text x="450" y="62">RELAXED</text>
+            <text x="581.4" y="62">BALANCED</text>
+            <text x="712.8" y="62">STRICT</text>
+          </g>
+          <g fill="var(--faint)" font-family="SF Pro Text, SF Pro Display, -apple-system, Helvetica Neue, sans-serif" font-size="11" font-weight="650" letter-spacing="1.2" text-anchor="middle">
+            <text x="581.4" y="76">DEFAULT</text>
+          </g>
+        </svg>
+      </div>
+      <p class="outcome"><b>Filed</b> when confidence meets the mark you set. <b>Manual</b> when it stays under that line.</p>
+    </div>
+  </section>
+</article>
+</body>
+</html>
