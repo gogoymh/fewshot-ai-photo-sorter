@@ -1,8 +1,10 @@
+# Fewshot: AI Photo Sorter
+
+[Download for iOS](https://apps.apple.com/app/fewshot-ai-photo-sorter/id6824167683)
+
 <p align="center">
   <img src="Fewshot/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="160" alt="Fewshot app icon">
 </p>
-
-<h1 align="center">Fewshot</h1>
 
 <p align="center">
   <strong>Sort a few photos. The AI on your iPhone sorts the rest.</strong><br>
@@ -51,6 +53,19 @@ The name is the method. A few labeled photos are enough to sort a library, and t
 ## How it works
 
 Auto-sorting starts when at least two classes each have enough labeled photos. The default is 5 per class. In Settings you can choose any number from 3 to 20.
+
+Fewshot uses Google's EmbeddingGemma 2 model. It runs on the iPhone through LiteRT and turns each photo into a vector. A new photo is compared with the photos you already sorted.
+
+```mermaid
+flowchart LR
+  labeled["Photos you sort"] --> gemma["Google EmbeddingGemma 2"]
+  incoming["A new photo"] --> gemma
+  gemma --> vectors["Vectors on the phone"]
+  vectors --> nearest["Mean cosine similarity of the 5 nearest samples in each class"]
+  nearest --> softmax["Softmax at temperature 0.05"]
+  softmax --> filed["Filed when confidence meets the strictness you picked"]
+  softmax --> manual["Stays on Manual when confidence is under that line"]
+```
 
 1. The model turns a photo into an embedding. A video contributes up to 4 frames, spaced across the clip, as one input. The long side of an image is capped at 768 pixels.
 2. Each class is scored by the mean cosine similarity of its 5 nearest samples. A fixed number of neighbors keeps a class with a larger sample set from winning on size alone. The classifier keeps the 300 most recent samples of each class.
