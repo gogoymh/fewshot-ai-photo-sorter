@@ -14,6 +14,11 @@ if git ls-files | grep -qi "$term"; then
   exit 1
 fi
 
+if git ls-files | grep -q '^\.claude/'; then
+  echo "the agent settings directory is still tracked" >&2
+  exit 1
+fi
+
 base=""
 if git show-ref --verify --quiet refs/heads/preconquer-gogoymh; then
   base=$(git merge-base HEAD preconquer-gogoymh)
