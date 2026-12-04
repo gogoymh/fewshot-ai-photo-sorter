@@ -1,6 +1,6 @@
 # Fewshot 출시 준비
 
-Fewshot: AI Photo Sorter (번들 ID `com.minhyeong.albumate`, 이전 이름 Hanna) 1.0을 App Store에 올리기 위한 자료와 순서.
+Fewshot: AI Photo Sorter (번들 ID `com.minhyeong.albumate`) 1.0을 App Store에 올리기 위한 자료와 순서.
 자동으로 만드는 것은 스크립트로, 계정이 필요한 것은 수동 체크리스트로 나눴다.
 
 | 자료 | 위치 | 만드는 방법 |
@@ -21,7 +21,7 @@ Fewshot: AI Photo Sorter (번들 ID `com.minhyeong.albumate`, 이전 이름 Hann
 - [ ] **App Store Connect › 앱 추가**: 이름 `Fewshot: AI Photo Sorter`, 기본 언어 영어(미국), 번들 ID `com.minhyeong.albumate`, SKU `albumate-ios`.
   이름이 이미 쓰이면 `Fewshot – AI Photo Sorter`처럼 바꾸고 `fastlane/metadata/*/name.txt`도 맞춘다.
 - [ ] **계약·세금·은행** (유료 앱 계약). 인앱 결제에 필요하다.
-- [ ] **인앱 결제 상품** (`Config/Hanna.storekit`과 같게)
+- [ ] **인앱 결제 상품** (`Config/Fewshot.storekit`과 같게)
   - 구독 그룹 `Fewshot Pro`: `com.minhyeong.albumate.pro.monthly` (월 ₩2,900), `com.minhyeong.albumate.pro.yearly` (연 ₩19,000, 7일 무료 체험)
   - 비소모품: `com.minhyeong.albumate.pro.lifetime` (₩39,000)
   - 상품마다 표시 이름·설명과 심사용 스크린샷(Pro 화면)을 넣는다.
@@ -75,4 +75,4 @@ scripts/upload_appstore.sh metadata   # fastlane deliver (fastlane/Deliverfile)
 | 5.2.5 상표 | 부제에 'iPhone' | ja·th·vi·zh-Hans·zh-Hant 부제에서 뺐다. `scripts/check_metadata.py`가 이름·부제·키워드의 Apple 제품명을 막는다 |
 | 2.1 ATT | ATT 요청을 찾지 못함 | 튜토리얼이 끝나면 바로 묻는다. 실제 기기에서 새로 설치해 ATT가 뜨는 화면을 녹화해 답장에 첨부한다 |
 
-확인: `xcodebuild test -scheme Hanna -destination 'platform=iOS Simulator,name=iPad Air 11-inch (M4)' -only-testing:HannaUITests/WalkthroughUITests/testDeniedPhotoAccessThenTrackingPrompt` (앱을 지운 상태에서)
+확인: `xcodebuild test -scheme Fewshot -destination 'platform=iOS Simulator,name=iPad Air 11-inch (M4)' -only-testing:FewshotUITests/WalkthroughUITests/testDeniedPhotoAccessThenTrackingPrompt` (앱을 지운 상태에서)

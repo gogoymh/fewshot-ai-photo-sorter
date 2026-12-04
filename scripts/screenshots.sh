@@ -62,7 +62,7 @@ xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --b
 xcrun simctl ui "$SIM" appearance light
 
 # 2. 한 번만 빌드
-xcodebuild -project "$ROOT/Hanna.xcodeproj" -scheme Hanna -destination "id=$SIM" \
+xcodebuild -project "$ROOT/Fewshot.xcodeproj" -scheme Fewshot -destination "id=$SIM" \
   -derivedDataPath "$DERIVED" build-for-testing -quiet
 APP=$(find "$DERIVED/Build/Products" -maxdepth 2 -name "*.app" -path "*iphonesimulator*" ! -name "*Runner*" | head -1)
 
@@ -81,14 +81,14 @@ for LANG_CODE in $LANGS; do
   mkdir -p "$DATA/Library/Application Support/Models"
   cp "$MODEL" "$DATA/Library/Application Support/Models/"
 
-  TEST_RUNNER_HANNA_UI_LANG="$LANG_CODE" \
-  TEST_RUNNER_HANNA_UI_CLASSES="$CLASSES" \
-  TEST_RUNNER_HANNA_UI_LABEL=1 \
-  TEST_RUNNER_HANNA_UI_NO_ADS=1 \
-  TEST_RUNNER_HANNA_SCREENSHOT_DIR="$RAW" \
-  xcodebuild -project "$ROOT/Hanna.xcodeproj" -scheme Hanna -destination "id=$SIM" \
+  TEST_RUNNER_FEWSHOT_UI_LANG="$LANG_CODE" \
+  TEST_RUNNER_FEWSHOT_UI_CLASSES="$CLASSES" \
+  TEST_RUNNER_FEWSHOT_UI_LABEL=1 \
+  TEST_RUNNER_FEWSHOT_UI_NO_ADS=1 \
+  TEST_RUNNER_FEWSHOT_SCREENSHOT_DIR="$RAW" \
+  xcodebuild -project "$ROOT/Fewshot.xcodeproj" -scheme Fewshot -destination "id=$SIM" \
     -derivedDataPath "$DERIVED" test-without-building \
-    -only-testing:HannaUITests/WalkthroughUITests/testWalkthrough -quiet || echo "!! $LANG_CODE: UI 테스트 실패 (캡처된 화면만 사용)"
+    -only-testing:FewshotUITests/WalkthroughUITests/testWalkthrough -quiet || echo "!! $LANG_CODE: UI 테스트 실패 (캡처된 화면만 사용)"
 
   rm -rf "${OUT:?}/$DIR" && mkdir -p "$OUT/$DIR"
   for item in $CURATED; do

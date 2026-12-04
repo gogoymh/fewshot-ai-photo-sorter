@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Hanna
+@testable import Fewshot
 
 struct ClassifierTests {
     private let cats = UUID()

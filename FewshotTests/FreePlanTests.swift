@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
-@testable import Hanna
+@testable import Fewshot
 
 /// 무료 플랜의 하루 자동 분류 한도: 오늘 확정한 장수 세기와, 한도를 넘친 예측 나누기
 @MainActor

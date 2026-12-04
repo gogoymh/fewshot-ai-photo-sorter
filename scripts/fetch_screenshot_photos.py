@@ -10,7 +10,7 @@
    python3 -I scripts/fetch_screenshot_photos.py assemble OUT_DIR food=3,5,8 pets=1,2,9 scenery=4,6,7
 
    클래스 순서(food, pets, scenery)대로 최신순 "food, pets, scenery, food, ..."가 되도록 촬영 날짜(EXIF)를 다시 쓴다.
-   UI 테스트(HANNA_UI_CLASSES)가 칩을 같은 순서로 돌아가며 누르기 때문이다.
+   UI 테스트(FEWSHOT_UI_CLASSES)가 칩을 같은 순서로 돌아가며 누르기 때문이다.
 
 출력: OUT_DIR/final/NN.jpg (01이 가장 최신), OUT_DIR/final/credits.json
 """

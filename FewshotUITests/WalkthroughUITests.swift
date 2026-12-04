@@ -4,25 +4,25 @@ import XCTest
 ///
 /// 언어와 상관없이 돌도록 접근성 식별자와 탭 순서로만 조작한다.
 /// 환경 변수 (xcodebuild에서는 TEST_RUNNER_ 접두어를 붙여 넘긴다):
-/// - HANNA_UI_LANG: 앱 언어 (기본 en)
-/// - HANNA_UI_CLASSES: 온보딩에서 고를 추천 클래스 번호, 쉼표로 구분 (기본 "3,6,7" = 풍경, 스크린샷, 문서)
-/// - HANNA_UI_LABEL=1: 분류 덱에서 카드 9장을 고른 클래스 순서대로 돌아가며 분류한다
+/// - FEWSHOT_UI_LANG: 앱 언어 (기본 en)
+/// - FEWSHOT_UI_CLASSES: 온보딩에서 고를 추천 클래스 번호, 쉼표로 구분 (기본 "3,6,7" = 풍경, 스크린샷, 문서)
+/// - FEWSHOT_UI_LABEL=1: 분류 덱에서 카드 9장을 고른 클래스 순서대로 돌아가며 분류한다
 ///   (보관함에 최신 사진부터 이 순서로 사진을 넣어 둔 경우에만 의미가 있다. scripts/screenshots.sh 참고)
-/// - HANNA_SCREENSHOT_DIR: 스크린샷 PNG를 저장할 폴더
-/// - HANNA_UI_NO_ADS=1: 광고와 광고 동의 창을 띄우지 않는다 (스토어 스크린샷용, 개발 빌드에서만 동작)
-/// - HANNA_UI_REWARDED=1: 무료 한도를 5장으로 줄이고(개발 빌드의 -freeAutoSortLimit), 한도에 닿으면 보상형 테스트 광고를 끝까지 본 뒤
-///   AI가 더 분류하는지 확인한다. HANNA_UI_LABEL=1과 함께 쓰고, 광고가 나와야 하므로 HANNA_UI_NO_ADS는 쓰지 않는다.
+/// - FEWSHOT_SCREENSHOT_DIR: 스크린샷 PNG를 저장할 폴더
+/// - FEWSHOT_UI_NO_ADS=1: 광고와 광고 동의 창을 띄우지 않는다 (스토어 스크린샷용, 개발 빌드에서만 동작)
+/// - FEWSHOT_UI_REWARDED=1: 무료 한도를 5장으로 줄이고(개발 빌드의 -freeAutoSortLimit), 한도에 닿으면 보상형 테스트 광고를 끝까지 본 뒤
+///   AI가 더 분류하는지 확인한다. FEWSHOT_UI_LABEL=1과 함께 쓰고, 광고가 나와야 하므로 FEWSHOT_UI_NO_ADS는 쓰지 않는다.
 final class WalkthroughUITests: XCTestCase {
     private let environment = ProcessInfo.processInfo.environment
     private var app: XCUIApplication!
     private var shotIndex = 0
     private var consentHandled = false
 
-    private var language: String { environment["HANNA_UI_LANG"] ?? "en" }
-    /// HANNA_UI_REWARDED 확인에서 쓸 무료 한도. 개발 빌드는 -freeAutoSortLimit로 줄인다.
-    private var freeLimit: Int { Int(environment["HANNA_UI_FREE_LIMIT"] ?? "") ?? 5 }
+    private var language: String { environment["FEWSHOT_UI_LANG"] ?? "en" }
+    /// FEWSHOT_UI_REWARDED 확인에서 쓸 무료 한도. 개발 빌드는 -freeAutoSortLimit로 줄인다.
+    private var freeLimit: Int { Int(environment["FEWSHOT_UI_FREE_LIMIT"] ?? "") ?? 5 }
     private var classIndices: [Int] {
-        (environment["HANNA_UI_CLASSES"] ?? "3,6,7").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+        (environment["FEWSHOT_UI_CLASSES"] ?? "3,6,7").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
     }
 
     override func setUp() {
@@ -34,14 +34,14 @@ final class WalkthroughUITests: XCTestCase {
             // 튜토리얼 오버레이가 화면을 가리지 않게 본 것으로 둔다.
             "-seenTutorialVersion", "999",
         ]
-        if environment["HANNA_UI_NO_ADS"] == "1" {
+        if environment["FEWSHOT_UI_NO_ADS"] == "1" {
             app.launchArguments.append("-disableAds")
         }
-        if environment["HANNA_UI_REWARDED"] == "1" {
+        if environment["FEWSHOT_UI_REWARDED"] == "1" {
             app.launchArguments += ["-freeAutoSortLimit", "\(freeLimit)"]
         }
         // AdMob 광고가 내려오지 않는 상황: 광고 자리에 Pro 안내 카드가 나오는지 본다.
-        if environment["HANNA_UI_NO_FILL"] == "1" {
+        if environment["FEWSHOT_UI_NO_FILL"] == "1" {
             app.launchArguments.append("-noAdFill")
         }
     }
@@ -77,7 +77,7 @@ final class WalkthroughUITests: XCTestCase {
         XCTAssertTrue(app.buttons["chip.0"].waitForExistence(timeout: 15), "분류 덱이 보여야 한다")
         screenshot("sort")
 
-        if environment["HANNA_UI_LABEL"] == "1" {
+        if environment["FEWSHOT_UI_LABEL"] == "1" {
             // 클래스마다 기본값(5장)씩 분류해야 AI가 시작한다. 온보딩 문구도 이 값("사진 5장만")으로 찍힌다.
             for step in 0..<(5 * classIndices.count) {
                 dismissInterruptions()
@@ -105,7 +105,7 @@ final class WalkthroughUITests: XCTestCase {
                 Thread.sleep(forTimeInterval: 0.7)
             }
             screenshot("sort-after-skips")
-            if environment["HANNA_UI_REWARDED"] == "1" {
+            if environment["FEWSHOT_UI_REWARDED"] == "1" {
                 checkRewardedAd()
             } else {
                 // 무료 플랜: AI가 하루 한도(30장) 안에서 남은 사진을 바로 클래스로 확정한다.
@@ -123,7 +123,7 @@ final class WalkthroughUITests: XCTestCase {
         tab(1)
         Thread.sleep(forTimeInterval: 1.5)
         screenshot("review")
-        if environment["HANNA_UI_LABEL"] == "1" {
+        if environment["FEWSHOT_UI_LABEL"] == "1" {
             XCTAssertTrue(app.buttons["chip.0"].waitForExistence(timeout: 10), "자동 탭에 AI가 분류한 사진이 확인용으로 나와야 한다")
             let adContinue = app.buttons["deck.adContinue"]
             if adContinue.exists { adContinue.tap() } else { swipeUpOnCard() }
@@ -472,7 +472,7 @@ final class WalkthroughUITests: XCTestCase {
         attachment.name = fileName
         attachment.lifetime = .keepAlways
         add(attachment)
-        if let directory = environment["HANNA_SCREENSHOT_DIR"] {
+        if let directory = environment["FEWSHOT_SCREENSHOT_DIR"] {
             let url = URL(fileURLWithPath: directory).appendingPathComponent("\(fileName).png")
             try? image.pngRepresentation.write(to: url)
         }

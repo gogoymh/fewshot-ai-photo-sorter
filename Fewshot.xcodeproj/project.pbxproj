@@ -18,52 +18,52 @@
 			containerPortal = AA00000000000000000000A1 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = AA00000000000000000000E1;
-			remoteInfo = Hanna;
+			remoteInfo = Fewshot;
 		};
 		AA0000000000000000000103 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AA00000000000000000000A1 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = AA00000000000000000000E1;
-			remoteInfo = Hanna;
+			remoteInfo = Fewshot;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		AA00000000000000000000D1 /* Hanna.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hanna.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA00000000000000000000D2 /* HannaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HannaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000D1 /* Fewshot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fewshot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000D2 /* FewshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FewshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA00000000000000000000D3 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
-		AA00000000000000000000D4 /* Hanna.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Hanna.storekit; sourceTree = "<group>"; };
-		AA00000000000000000000D5 /* HannaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HannaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000D4 /* Fewshot.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Fewshot.storekit; sourceTree = "<group>"; };
+		AA00000000000000000000D5 /* FewshotUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FewshotUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AA00000000000000000000C3 /* Exceptions for "Hanna" folder in "Hanna" target */ = {
+		AA00000000000000000000C3 /* Exceptions for "Fewshot" folder in "Fewshot" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = AA00000000000000000000E1 /* Hanna */;
+			target = AA00000000000000000000E1 /* Fewshot */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		AA00000000000000000000C1 /* Hanna */ = {
+		AA00000000000000000000C1 /* Fewshot */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AA00000000000000000000C3 /* Exceptions for "Hanna" folder in "Hanna" target */,
+				AA00000000000000000000C3 /* Exceptions for "Fewshot" folder in "Fewshot" target */,
 			);
-			path = Hanna;
+			path = Fewshot;
 			sourceTree = "<group>";
 		};
-		AA00000000000000000000C2 /* HannaTests */ = {
+		AA00000000000000000000C2 /* FewshotTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = HannaTests;
+			path = FewshotTests;
 			sourceTree = "<group>";
 		};
-		AA00000000000000000000C4 /* HannaUITests */ = {
+		AA00000000000000000000C4 /* FewshotUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = HannaUITests;
+			path = FewshotUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -99,9 +99,9 @@
 		AA00000000000000000000B1 = {
 			isa = PBXGroup;
 			children = (
-				AA00000000000000000000C1 /* Hanna */,
-				AA00000000000000000000C2 /* HannaTests */,
-				AA00000000000000000000C4 /* HannaUITests */,
+				AA00000000000000000000C1 /* Fewshot */,
+				AA00000000000000000000C2 /* FewshotTests */,
+				AA00000000000000000000C4 /* FewshotUITests */,
 				AA00000000000000000000B3 /* Config */,
 				AA00000000000000000000B2 /* Products */,
 			);
@@ -110,9 +110,9 @@
 		AA00000000000000000000B2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AA00000000000000000000D1 /* Hanna.app */,
-				AA00000000000000000000D2 /* HannaTests.xctest */,
-				AA00000000000000000000D5 /* HannaUITests.xctest */,
+				AA00000000000000000000D1 /* Fewshot.app */,
+				AA00000000000000000000D2 /* FewshotTests.xctest */,
+				AA00000000000000000000D5 /* FewshotUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -121,7 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				AA00000000000000000000D3 /* App.xcconfig */,
-				AA00000000000000000000D4 /* Hanna.storekit */,
+				AA00000000000000000000D4 /* Fewshot.storekit */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -129,9 +129,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AA00000000000000000000E1 /* Hanna */ = {
+		AA00000000000000000000E1 /* Fewshot */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0000000000000000000302 /* Build configuration list for PBXNativeTarget "Hanna" */;
+			buildConfigurationList = AA0000000000000000000302 /* Build configuration list for PBXNativeTarget "Fewshot" */;
 			buildPhases = (
 				AA00000000000000000000F1 /* Sources */,
 				AA00000000000000000000F2 /* Frameworks */,
@@ -142,21 +142,21 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				AA00000000000000000000C1 /* Hanna */,
+				AA00000000000000000000C1 /* Fewshot */,
 			);
-			name = Hanna;
+			name = Fewshot;
 			packageProductDependencies = (
 				AA0000000000000000000211 /* GoogleMobileAds */,
 				AA0000000000000000000212 /* GoogleUserMessagingPlatform */,
 				AA0000000000000000000213 /* LiteRTLM */,
 			);
-			productName = Hanna;
-			productReference = AA00000000000000000000D1 /* Hanna.app */;
+			productName = Fewshot;
+			productReference = AA00000000000000000000D1 /* Fewshot.app */;
 			productType = "com.apple.product-type.application";
 		};
-		AA00000000000000000000E2 /* HannaTests */ = {
+		AA00000000000000000000E2 /* FewshotTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0000000000000000000303 /* Build configuration list for PBXNativeTarget "HannaTests" */;
+			buildConfigurationList = AA0000000000000000000303 /* Build configuration list for PBXNativeTarget "FewshotTests" */;
 			buildPhases = (
 				AA00000000000000000000F4 /* Sources */,
 				AA00000000000000000000F5 /* Frameworks */,
@@ -168,18 +168,18 @@
 				AA0000000000000000000102 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				AA00000000000000000000C2 /* HannaTests */,
+				AA00000000000000000000C2 /* FewshotTests */,
 			);
-			name = HannaTests;
+			name = FewshotTests;
 			packageProductDependencies = (
 			);
-			productName = HannaTests;
-			productReference = AA00000000000000000000D2 /* HannaTests.xctest */;
+			productName = FewshotTests;
+			productReference = AA00000000000000000000D2 /* FewshotTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		AA00000000000000000000E3 /* HannaUITests */ = {
+		AA00000000000000000000E3 /* FewshotUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0000000000000000000304 /* Build configuration list for PBXNativeTarget "HannaUITests" */;
+			buildConfigurationList = AA0000000000000000000304 /* Build configuration list for PBXNativeTarget "FewshotUITests" */;
 			buildPhases = (
 				AA00000000000000000000F7 /* Sources */,
 				AA00000000000000000000F8 /* Frameworks */,
@@ -191,13 +191,13 @@
 				AA0000000000000000000104 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				AA00000000000000000000C4 /* HannaUITests */,
+				AA00000000000000000000C4 /* FewshotUITests */,
 			);
-			name = HannaUITests;
+			name = FewshotUITests;
 			packageProductDependencies = (
 			);
-			productName = HannaUITests;
-			productReference = AA00000000000000000000D5 /* HannaUITests.xctest */;
+			productName = FewshotUITests;
+			productReference = AA00000000000000000000D5 /* FewshotUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -223,7 +223,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AA0000000000000000000301 /* Build configuration list for PBXProject "Hanna" */;
+			buildConfigurationList = AA0000000000000000000301 /* Build configuration list for PBXProject "Fewshot" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -276,9 +276,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AA00000000000000000000E1 /* Hanna */,
-				AA00000000000000000000E2 /* HannaTests */,
-				AA00000000000000000000E3 /* HannaUITests */,
+				AA00000000000000000000E1 /* Fewshot */,
+				AA00000000000000000000E2 /* FewshotTests */,
+				AA00000000000000000000E3 /* FewshotUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -334,12 +334,12 @@
 /* Begin PBXTargetDependency section */
 		AA0000000000000000000102 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = AA00000000000000000000E1 /* Hanna */;
+			target = AA00000000000000000000E1 /* Fewshot */;
 			targetProxy = AA0000000000000000000101 /* PBXContainerItemProxy */;
 		};
 		AA0000000000000000000104 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = AA00000000000000000000E1 /* Hanna */;
+			target = AA00000000000000000000E1 /* Fewshot */;
 			targetProxy = AA0000000000000000000103 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -477,7 +477,7 @@
 				CURRENT_PROJECT_VERSION = 20;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Hanna/Info.plist;
+				INFOPLIST_FILE = Fewshot/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -514,7 +514,7 @@
 				CURRENT_PROJECT_VERSION = 20;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Hanna/Info.plist;
+				INFOPLIST_FILE = Fewshot/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_DISPLAY_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -558,7 +558,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hanna.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hanna";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fewshot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fewshot";
 			};
 			name = Debug;
 		};
@@ -578,7 +578,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hanna.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hanna";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fewshot.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fewshot";
 			};
 			name = Release;
 		};
@@ -597,7 +597,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_TARGET_NAME = Hanna;
+				TEST_TARGET_NAME = Fewshot;
 			};
 			name = Debug;
 		};
@@ -616,14 +616,14 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_TARGET_NAME = Hanna;
+				TEST_TARGET_NAME = Fewshot;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AA0000000000000000000301 /* Build configuration list for PBXProject "Hanna" */ = {
+		AA0000000000000000000301 /* Build configuration list for PBXProject "Fewshot" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA0000000000000000000311 /* Debug */,
@@ -632,7 +632,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AA0000000000000000000302 /* Build configuration list for PBXNativeTarget "Hanna" */ = {
+		AA0000000000000000000302 /* Build configuration list for PBXNativeTarget "Fewshot" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA0000000000000000000321 /* Debug */,
@@ -641,7 +641,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AA0000000000000000000303 /* Build configuration list for PBXNativeTarget "HannaTests" */ = {
+		AA0000000000000000000303 /* Build configuration list for PBXNativeTarget "FewshotTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA0000000000000000000331 /* Debug */,
@@ -650,7 +650,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AA0000000000000000000304 /* Build configuration list for PBXNativeTarget "HannaUITests" */ = {
+		AA0000000000000000000304 /* Build configuration list for PBXNativeTarget "FewshotUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA0000000000000000000341 /* Debug */,
