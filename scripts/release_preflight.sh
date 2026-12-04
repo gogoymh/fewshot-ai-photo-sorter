@@ -21,7 +21,7 @@ echo "  · 이름 $NAME, 번들 ID $BUNDLE_ID"
 [[ "$BUNDLE_ID" == com.example.* ]] && fail "번들 ID가 예시 값이다" || ok "번들 ID"
 # 출시 빌드의 AdMob ID. Google 공식 테스트 ID(ca-app-pub-3940256099942544)로는 수익이 나지 않는다.
 # 개발 빌드는 일부러 테스트 ID를 쓰므로 Release 설정만 본다.
-RELEASE_SETTINGS=$(xcodebuild -project Hanna.xcodeproj -scheme Hanna -configuration Release -showBuildSettings 2>/dev/null)
+RELEASE_SETTINGS=$(xcodebuild -project Fewshot.xcodeproj -scheme Fewshot -configuration Release -showBuildSettings 2>/dev/null)
 release_setting() { echo "$RELEASE_SETTINGS" | awk -F' = ' -v key="$1" '$1 ~ "^ +"key"$" {print $2; exit}'; }
 GAD_APP=$(release_setting GAD_APPLICATION_ID)
 GAD_UNIT=$(release_setting GAD_NATIVE_AD_UNIT_ID)
@@ -41,28 +41,28 @@ if [[ "$GAD_REWARDED" == ca-app-pub-*/* && "$GAD_REWARDED" != *3940256099942544*
 else
   fail "Release 빌드의 보상형 광고 단위 ID가 아직 테스트 값이다 (Config/App.xcconfig의 GAD_REWARDED_AD_UNIT_ID[config=Release])"
 fi
-VERSION=$(grep -m1 "MARKETING_VERSION" Hanna.xcodeproj/project.pbxproj | sed 's/.*= \(.*\);/\1/')
-BUILD=$(grep -m1 "CURRENT_PROJECT_VERSION" Hanna.xcodeproj/project.pbxproj | sed 's/.*= \(.*\);/\1/')
+VERSION=$(grep -m1 "MARKETING_VERSION" Fewshot.xcodeproj/project.pbxproj | sed 's/.*= \(.*\);/\1/')
+BUILD=$(grep -m1 "CURRENT_PROJECT_VERSION" Fewshot.xcodeproj/project.pbxproj | sed 's/.*= \(.*\);/\1/')
 echo "  · 버전 $VERSION ($BUILD). 같은 버전으로 다시 올릴 때는 빌드 번호를 올린다."
 
 echo "Info.plist·개인정보"
 for key in NSPhotoLibraryUsageDescription NSPhotoLibraryAddUsageDescription NSCameraUsageDescription \
            NSMicrophoneUsageDescription NSUserTrackingUsageDescription ITSAppUsesNonExemptEncryption SKAdNetworkItems; do
-  grep -q "<key>$key</key>" Hanna/Info.plist && ok "$key" || fail "$key 없음"
+  grep -q "<key>$key</key>" Fewshot/Info.plist && ok "$key" || fail "$key 없음"
 done
-[ -f Hanna/PrivacyInfo.xcprivacy ] && ok "PrivacyInfo.xcprivacy" || fail "PrivacyInfo.xcprivacy 없음"
+[ -f Fewshot/PrivacyInfo.xcprivacy ] && ok "PrivacyInfo.xcprivacy" || fail "PrivacyInfo.xcprivacy 없음"
 
-echo "인앱 결제 (Config/Hanna.storekit)"
+echo "인앱 결제 (Config/Fewshot.storekit)"
 for product in pro.monthly pro.yearly pro.lifetime; do
-  grep -q "\"$BUNDLE_ID.$product\"" Config/Hanna.storekit && ok "$BUNDLE_ID.$product" \
+  grep -q "\"$BUNDLE_ID.$product\"" Config/Fewshot.storekit && ok "$BUNDLE_ID.$product" \
     || fail "$BUNDLE_ID.$product 가 StoreKit 설정에 없음 (App Store Connect에도 같은 ID로 만든다)"
 done
 
 echo "번역"
-python3 -I scripts/check_strings.py Hanna/Localizable.xcstrings Hanna/InfoPlist.xcstrings | sed 's/^/  /' \
+python3 -I scripts/check_strings.py Fewshot/Localizable.xcstrings Fewshot/InfoPlist.xcstrings | sed 's/^/  /' \
   && ok "문자열 카탈로그" || fail "번역이 빠진 문자열이 있다"
 ACK="Pseudo Lab No-More-Slops"
-grep -q "No-More-Slops" Hanna/Localizable.xcstrings && ok "앱 안 Acknowledgement" || fail "앱 안에 Acknowledgement가 없다"
+grep -q "No-More-Slops" Fewshot/Localizable.xcstrings && ok "앱 안 Acknowledgement" || fail "앱 안에 Acknowledgement가 없다"
 
 echo "App Store 메타데이터 (fastlane/metadata)"
 python3 -I scripts/check_metadata.py fastlane/metadata --expect 35 | sed 's/^/  /' \
@@ -104,7 +104,7 @@ done
 
 if [ "${1:-}" = "--archive" ]; then
   echo "Release 아카이브"
-  if xcodebuild -project Hanna.xcodeproj -scheme Hanna -configuration Release -destination 'generic/platform=iOS' \
+  if xcodebuild -project Fewshot.xcodeproj -scheme Fewshot -configuration Release -destination 'generic/platform=iOS' \
        -archivePath build/Fewshot.xcarchive -allowProvisioningUpdates archive -quiet; then
     ok "build/Fewshot.xcarchive (Xcode Organizer에서 App Store Connect로 업로드)"
   else

@@ -1,6 +1,8 @@
-# 사진 자동 분류 앱
+# Fewshot: AI Photo Sorter
 
-동작 방식 및 필수 기능
+> App Store: [Fewshot: AI Photo Sorter](https://apps.apple.com/app/fewshot-ai-photo-sorter/id6824167683)
+
+사진 자동 분류 앱 — 동작 방식 및 필수 기능
 0. 기본적으로 사진 갤러리 앱이다.
 1. 틴더처럼, 내 아이폰 갤러리에 있는 사진을 위로 한장씩 넘기면서 본다.
 2. 한장한장 넘길 때마다, 미리 지정해 놓은 클래스로 분류한다. (클래스는 여러개일 수 있으니 이 부분이 틴더랑 다름)
@@ -18,8 +20,8 @@
 # 구현 노트
 
 ## 실행
-1. `Hanna.xcodeproj`를 Xcode 26 이상으로 연다. 패키지(AdMob, UMP, LiteRT-LM)는 자동으로 받아진다.
-2. `Hanna` 스킴으로 실행한다. 인앱 결제는 `Config/Hanna.storekit`로 로컬 테스트된다.
+1. `Fewshot.xcodeproj`를 Xcode 26 이상으로 연다. 패키지(AdMob, UMP, LiteRT-LM)는 자동으로 받아진다.
+2. `Fewshot` 스킴으로 실행한다. 인앱 결제는 `Config/Fewshot.storekit`로 로컬 테스트된다.
 3. 앱 이름, 번들 ID, AdMob ID는 **`Config/App.xcconfig` 한 곳**에서 바꾼다. 지금은 Google 테스트 광고 ID가 들어 있다.
 
 ## 동작
@@ -34,9 +36,9 @@
 - **임베딩**: `google/embeddinggemma-2`의 Google 공식 LiteRT 변환본(텍스트+비전 440M, int4, 388MB)을 처음 한 번 내려받아 **기기 안에서** 실행한다. 사진은 기기 밖으로 나가지 않는다. 동영상은 최대 4프레임을 한 입력으로 넣는다.
 - **분류기**: 클래스별로 가장 비슷한 샘플 5개의 코사인 유사도 평균 → softmax 신뢰도. 신뢰도가 기준(느슨 0.5 / 보통 0.65 / 엄격 0.8) 이상이면 검토 없이 클래스로 확정하고(`.auto`, 학습 샘플로는 쓰지 않는다), 아니면 분류 덱에 남는다. 무료 플랜은 하루 한도만큼 신뢰도 높은 순으로 확정하고 넘친 예측은 지워 분류 덱에 돌려놓는다. 임베딩은 남아 있어 다음 날 다시 예측한다. 라벨이 5개 쌓일 때마다 예측을 다시 계산해서 분류할수록 정확해진다.
 - **사진 앱 연동**: 클래스마다 같은 이름의 앨범을 만들고 분류 결과를 넣는다. 원본은 옮기거나 지우지 않는다.
-- **튜토리얼**: 처음 켜면 실제 화면을 비추며 8단계로 안내한다 (`Hanna/Features/Tutorial`). 설정에서 다시 볼 수 있다.
-- **디자인**: 흑백 '측정 기기' 톤. 색·글꼴·버튼·눈금자는 `Hanna/Shared/Theme.swift` 한 곳에 있다.
-- **다국어**: 영어(기본) + App Store가 지원하는 34개 언어. `Hanna/Localizable.xcstrings`, `Hanna/InfoPlist.xcstrings`.
+- **튜토리얼**: 처음 켜면 실제 화면을 비추며 8단계로 안내한다 (`Fewshot/Features/Tutorial`). 설정에서 다시 볼 수 있다.
+- **디자인**: 흑백 '측정 기기' 톤. 색·글꼴·버튼·눈금자는 `Fewshot/Shared/Theme.swift` 한 곳에 있다.
+- **다국어**: 영어(기본) + App Store가 지원하는 34개 언어. `Fewshot/Localizable.xcstrings`, `Fewshot/InfoPlist.xcstrings`.
 
 ## 수익 모델 (README 9번 제안)
 | | 무료 | Pro |
@@ -52,12 +54,12 @@
 ## 테스트
 ```bash
 # 단위 + UI 테스트
-xcodebuild test -scheme Hanna -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+xcodebuild test -scheme Fewshot -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 
 # 실제 모델 few-shot 정확도 (모델 파일과 클래스별 사진 폴더 필요)
-TEST_RUNNER_HANNA_MODEL_PATH=/path/embeddinggemma-2-text-vision-440m.litertlm \
-TEST_RUNNER_HANNA_SAMPLES_DIR=/path/samples \
-xcodebuild test -scheme Hanna -destination '...' -only-testing:HannaTests/EmbeddingIntegrationTests
+TEST_RUNNER_FEWSHOT_MODEL_PATH=/path/embeddinggemma-2-text-vision-440m.litertlm \
+TEST_RUNNER_FEWSHOT_SAMPLES_DIR=/path/samples \
+xcodebuild test -scheme Fewshot -destination '...' -only-testing:FewshotTests/EmbeddingIntegrationTests
 ```
 
 ## 출시

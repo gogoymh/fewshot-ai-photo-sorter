@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Xcode 문자열 카탈로그(.xcstrings)에서 번역이 빠진 문자열을 찾는다.
 
-사용: python3 -I scripts/check_strings.py Hanna/Localizable.xcstrings Hanna/InfoPlist.xcstrings
+사용: python3 -I scripts/check_strings.py Fewshot/Localizable.xcstrings Fewshot/InfoPlist.xcstrings
 기준 언어 목록은 카탈로그에서 가장 많이 쓰인 언어 집합으로 잡는다. 종료 코드 0 = 빠진 것 없음.
 """
 import collections

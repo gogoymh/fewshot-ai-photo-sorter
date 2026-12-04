@@ -27,5 +27,5 @@ App Store Connect › 앱 개인정보에 입력할 내용. 개발자는 서버�
 - Pro 사용자는 광고 SDK가 시작되지 않는다(`AdManager.startIfNeeded`). 라벨은 앱 단위라 그대로 둔다.
 
 ## 개인정보 매니페스트
-- 앱: `Hanna/PrivacyInfo.xcprivacy` — 추적 안 함, UserDefaults(CA92.1)·파일 시각(C617.1) 사용 사유.
+- 앱: `Fewshot/PrivacyInfo.xcprivacy` — 추적 안 함, UserDefaults(CA92.1)·파일 시각(C617.1) 사용 사유.
 - Google Mobile Ads·UMP SDK는 자체 매니페스트를 포함하고, 아카이브 시 Xcode가 합친다 (Organizer › Generate Privacy Report로 확인).

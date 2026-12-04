@@ -28,7 +28,7 @@ nonisolated enum AppConfig {
         static let testNativeAdUnitID = "ca-app-pub-3940256099942544/3986624511"
 
         static var nativeAdUnitID: String {
-            let value = Bundle.main.object(forInfoDictionaryKey: "HannaNativeAdUnitID") as? String
+            let value = Bundle.main.object(forInfoDictionaryKey: "FewshotNativeAdUnitID") as? String
             guard let value, !value.isEmpty, !value.hasPrefix("$(") else { return testNativeAdUnitID }
             return value
         }
@@ -37,7 +37,7 @@ nonisolated enum AppConfig {
         static let testRewardedAdUnitID = "ca-app-pub-3940256099942544/1712485313"
 
         static var rewardedAdUnitID: String {
-            let value = Bundle.main.object(forInfoDictionaryKey: "HannaRewardedAdUnitID") as? String
+            let value = Bundle.main.object(forInfoDictionaryKey: "FewshotRewardedAdUnitID") as? String
             guard let value, !value.isEmpty, !value.hasPrefix("$(") else { return testRewardedAdUnitID }
             return value
         }
