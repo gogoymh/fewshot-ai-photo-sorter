@@ -1,6 +1,6 @@
 # 인앱 결제 상품 등록 (App Store Connect)
 
-App Store Connect › 앱 › 수익화 › 인앱 구입 / 구독에서 만든다. **상품 ID는 코드(`AppConfig.Products`)와 `Config/Hanna.storekit`과 정확히 같아야 한다.**
+App Store Connect › 앱 › 수익화 › 인앱 구입 / 구독에서 만든다. **상품 ID는 코드(`AppConfig.Products`)와 `Config/Fewshot.storekit`과 정확히 같아야 한다.**
 설명은 45자, 표시 이름은 30자 제한. 첫 버전은 상품을 **앱 버전과 함께 심사 제출**해야 한다.
 
 ## 구독 그룹

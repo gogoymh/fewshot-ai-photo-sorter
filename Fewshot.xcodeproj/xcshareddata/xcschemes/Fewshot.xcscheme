@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AA00000000000000000000E1"
-               BuildableName = "Hanna.app"
-               BlueprintName = "Hanna"
-               ReferencedContainer = "container:Hanna.xcodeproj">
+               BuildableName = "Fewshot.app"
+               BlueprintName = "Fewshot"
+               ReferencedContainer = "container:Fewshot.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -36,9 +36,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AA00000000000000000000E2"
-               BuildableName = "HannaTests.xctest"
-               BlueprintName = "HannaTests"
-               ReferencedContainer = "container:Hanna.xcodeproj">
+               BuildableName = "FewshotTests.xctest"
+               BlueprintName = "FewshotTests"
+               ReferencedContainer = "container:Fewshot.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -46,9 +46,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AA00000000000000000000E3"
-               BuildableName = "HannaUITests.xctest"
-               BlueprintName = "HannaUITests"
-               ReferencedContainer = "container:Hanna.xcodeproj">
+               BuildableName = "FewshotUITests.xctest"
+               BlueprintName = "FewshotUITests"
+               ReferencedContainer = "container:Fewshot.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -68,13 +68,13 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AA00000000000000000000E1"
-            BuildableName = "Hanna.app"
-            BlueprintName = "Hanna"
-            ReferencedContainer = "container:Hanna.xcodeproj">
+            BuildableName = "Fewshot.app"
+            BlueprintName = "Fewshot"
+            ReferencedContainer = "container:Fewshot.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <StoreKitConfigurationFileReference
-         identifier = "../../Config/Hanna.storekit">
+         identifier = "../../Config/Fewshot.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
@@ -88,9 +88,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AA00000000000000000000E1"
-            BuildableName = "Hanna.app"
-            BlueprintName = "Hanna"
-            ReferencedContainer = "container:Hanna.xcodeproj">
+            BuildableName = "Fewshot.app"
+            BlueprintName = "Fewshot"
+            ReferencedContainer = "container:Fewshot.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

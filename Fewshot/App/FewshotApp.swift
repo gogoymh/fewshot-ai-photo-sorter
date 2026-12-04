@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 @main
-struct HannaApp: App {
+struct FewshotApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
 

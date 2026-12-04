@@ -1,25 +1,25 @@
 import Foundation
 import Testing
 import UIKit
-@testable import Hanna
+@testable import Fewshot
 
 /// 실제 embeddinggemma-2 모델로 few-shot 분류 정확도를 잰다.
 ///
 /// 모델과 샘플 폴더가 있을 때만 돈다:
 /// ```
-/// TEST_RUNNER_HANNA_MODEL_PATH=/path/embeddinggemma-2-text-vision-440m.litertlm \
-/// TEST_RUNNER_HANNA_SAMPLES_DIR=/path/samples \
-/// xcodebuild test -scheme Hanna -only-testing:HannaTests/EmbeddingIntegrationTests ...
+/// TEST_RUNNER_FEWSHOT_MODEL_PATH=/path/embeddinggemma-2-text-vision-440m.litertlm \
+/// TEST_RUNNER_FEWSHOT_SAMPLES_DIR=/path/samples \
+/// xcodebuild test -scheme Fewshot -only-testing:FewshotTests/EmbeddingIntegrationTests ...
 /// ```
 /// 샘플 폴더에는 클래스별 하위 폴더(예: landscape/, document/)에 JPEG를 넣는다.
 struct EmbeddingIntegrationTests {
     nonisolated private static let environment = ProcessInfo.processInfo.environment
-    nonisolated private static let modelPath = environment["HANNA_MODEL_PATH"]
-    nonisolated private static let samplesDir = environment["HANNA_SAMPLES_DIR"]
+    nonisolated private static let modelPath = environment["FEWSHOT_MODEL_PATH"]
+    nonisolated private static let samplesDir = environment["FEWSHOT_SAMPLES_DIR"]
 
     @Test(.enabled(if: modelPath != nil && samplesDir != nil), .timeLimit(.minutes(15)))
     func fewShotAccuracyImprovesWithSamples() async throws {
-        let cacheDirectory = Self.environment["HANNA_CACHE_DIR"].map { URL(fileURLWithPath: $0) }
+        let cacheDirectory = Self.environment["FEWSHOT_CACHE_DIR"].map { URL(fileURLWithPath: $0) }
         let runtime = EmbeddingRuntime(modelURL: URL(fileURLWithPath: try #require(Self.modelPath)), cacheDirectory: cacheDirectory)
         let root = URL(fileURLWithPath: try #require(Self.samplesDir))
         let classNames = try FileManager.default.contentsOfDirectory(atPath: root.path)
@@ -83,7 +83,7 @@ struct EmbeddingIntegrationTests {
             ]
         }
 
-        if let reportPath = Self.environment["HANNA_REPORT_PATH"] {
+        if let reportPath = Self.environment["FEWSHOT_REPORT_PATH"] {
             let data = try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
             try data.write(to: URL(fileURLWithPath: reportPath))
         }
