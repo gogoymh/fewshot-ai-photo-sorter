@@ -1,7 +1,5 @@
 # Fewshot: AI Photo Sorter
 
-[Download for iOS](https://apps.apple.com/app/fewshot-ai-photo-sorter/id6824167683)
-
 <p align="center">
   <img src="Fewshot/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="160" alt="Fewshot app icon">
 </p>
